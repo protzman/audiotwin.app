@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
-import { Share2 } from "lucide-react";
 import { toast } from "sonner";
 import Page from "@/components/Page";
 import NameSettings from "@/components/NameSettings";
@@ -11,18 +10,6 @@ import { useAuth } from "@/lib/auth";
 import { reportPair } from "@/lib/chat";
 import { track } from "@/lib/firebase";
 import { usePair, useUserCard } from "@/lib/live";
-
-async function share(text: string) {
-  const data = { title: "AudioTwin", text, url: "https://audiotwin.app" };
-  track("share");
-  try {
-    if (navigator.share) return await navigator.share(data);
-    await navigator.clipboard.writeText(`${text} https://audiotwin.app`);
-    toast.success("Copied — paste it anywhere");
-  } catch {
-    /* user cancelled */
-  }
-}
 
 export default function Me() {
   const { user } = useAuth();
@@ -56,15 +43,7 @@ export default function Me() {
         </h1>
         <p className="mt-3 text-muted-foreground">
           Leave this page whenever — the moment they lock in a matching card, your chat opens.
-          Sharing AudioTwin is the fastest way to get them here.
         </p>
-        <Button
-          size="lg"
-          className="mt-6 h-12 rounded-full font-bold"
-          onClick={() => share(`Looking for my Spotify Audio Twin in ${c.twinGeo.name} 👀`)}
-        >
-          <Share2 /> Help them find me
-        </Button>
       </section>
 
       <div className="grid gap-4">

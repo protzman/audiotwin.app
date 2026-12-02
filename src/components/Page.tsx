@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { Share2 } from "lucide-react";
 import DitherMap from "@/components/map/DitherMap";
 import TipLink from "@/components/TipLink";
 import AccountMenu from "@/components/AccountMenu";
 import { cn } from "@/lib/utils";
 import { openConsentSettings } from "@/lib/consent";
+import { shareSite } from "@/lib/share";
 import type { City } from "@/lib/match/schema";
 
 type MapProps = {
@@ -72,6 +74,13 @@ export default function Page({
             </button>
             <TipLink variant="text" />
           </nav>
+          <button
+            type="button"
+            onClick={() => void shareSite()}
+            className="mt-3 inline-flex items-center gap-1.5 hover:text-foreground"
+          >
+            <Share2 className="size-3.5" aria-hidden="true" /> Share AudioTwin
+          </button>
           <p className="mt-2">Not affiliated with Spotify.</p>
         </footer>
       )}
