@@ -69,6 +69,7 @@ export type TrackEvent =
   | "upload_screenshot"
   | "ocr_done"
   | "card_submitted"
+  | "start_over"
   | "matched"
   | "message_sent"
   | "share"

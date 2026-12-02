@@ -46,7 +46,9 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
       const found = Object.keys(result.fields).length;
       track("ocr_done", { fields: found });
       if (!found) {
-        setError("We couldn't read anything. Try clearer screenshots, or type it in.");
+        setError(
+          "We couldn't read that screenshot. If it isn't in English, type the details in instead — your match will still work.",
+        );
         return;
       }
       onResult(
@@ -75,6 +77,11 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
             </li>
           </ol>
           <p className="mt-2 text-xs text-zinc-400">Select both at once (up to {MAX_FILES}).</p>
+          <p className="mt-2 text-xs text-zinc-400">
+            🌍 AudioTwin is learning new languages! For now, screenshot reading works best in
+            English. If your Wrapped is in another language, tap "Type it in instead" — your match
+            works exactly the same.
+          </p>
         </div>
 
         <input

@@ -29,6 +29,8 @@ export default defineConfig({
       },
     ],
   },
+  // The Firebase browser key only allows http://localhost:5173, so never drift to another port.
+  server: { port: 5173, strictPort: true },
   plugins: lazyPlugins(() => [react(), tailwindcss()]),
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname, "./src") },

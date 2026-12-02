@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
+import Connecting from "@/components/Connecting";
 import { ArrowRight, Lock } from "lucide-react";
 import { toast } from "sonner";
 import Page from "@/components/Page";
@@ -19,7 +20,7 @@ import {
 import { useAuth } from "@/lib/auth";
 import { db, track } from "@/lib/firebase";
 import { useUserCard } from "@/lib/live";
-import { LISTENING_DECADES, ZODIAC, minimumAge } from "@/lib/match/fields";
+import { LISTENING_DECADES, ZODIAC, ZODIAC_SYMBOL, minimumAge } from "@/lib/match/fields";
 import { loadChunkFor, searchCities } from "@/lib/cities";
 import {
   cardInputSchema,
@@ -91,12 +92,7 @@ export default function Submit() {
 
   useEffect(() => () => previews.forEach((u) => URL.revokeObjectURL(u)), [previews]);
 
-  if (card.loading)
-    return (
-      <Page center map="keep">
-        Loading…
-      </Page>
-    );
+  if (card.loading) return <Connecting />;
   if (card.data) return <Navigate to="/me" replace />;
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
@@ -243,10 +239,17 @@ export default function Submit() {
               onChange={(e) => set("artistB", e.target.value)}
             />
           </div>
+          <p className="text-xs text-muted-foreground">
+            Type them exactly as they appear on your screenshot.
+          </p>
         </div>
 
         <div className="grid gap-2">
           <Label>Listening age</Label>
+          <p className="-mt-1 text-xs text-muted-foreground">
+            The decade from your Wrapped — on your "How you're connected" slide or your Listening
+            Age slide.
+          </p>
           <div
             className={cn(
               "flex flex-wrap gap-2",
@@ -269,7 +272,7 @@ export default function Submit() {
         </div>
 
         <div className="grid gap-2">
-          <Label htmlFor="genre">Top genre</Label>
+          <Label htmlFor="genre">Top genre (optional)</Label>
           <Input
             id="genre"
             placeholder="e.g. Indie Pop"
@@ -277,105 +280,100 @@ export default function Submit() {
             aria-invalid={err("topGenre")}
             onChange={(e) => set("topGenre", e.target.value)}
           />
+          <p className="text-xs text-muted-foreground">
+            Not needed to match. If your slide shows a shared genre, add it exactly as written — it
+            helps you find a twin who signed up before Dec 3.
+          </p>
         </div>
 
-        <div className={cn("grid gap-2", err("twinCity") && "rounded-lg ring-2 ring-destructive")}>
-          <CityPicker
-            label="Your twin's city (from your slide)"
-            value={draft.twinCity}
-            onChange={(c) => set("twinCity", c)}
-            placeholder="Where is your twin?"
-          />
-          {twinHint && (
-            <p className="text-xs text-muted-foreground">Your slide says: “{twinHint}”</p>
-          )}
-        </div>
-
-        <div className="grid gap-2">
-          <Label>Your twin (from your slide)</Label>
+        <fieldset className="grid gap-3 rounded-2xl border border-border p-4">
+          <legend className="px-1 text-sm font-semibold">Your twin — copy from your slide</legend>
+          <p className="-mt-1 text-xs text-muted-foreground">
+            Your "audio twin is close to…" slide shows these about your twin.
+          </p>
+          <div
+            className={cn("grid gap-2", err("twinCity") && "rounded-lg ring-2 ring-destructive")}
+          >
+            <CityPicker
+              label="Twin's city"
+              value={draft.twinCity}
+              onChange={(c) => set("twinCity", c)}
+              placeholder="Where is your twin?"
+            />
+            {twinHint && (
+              <p className="text-xs text-muted-foreground">Your slide says: “{twinHint}”</p>
+            )}
+          </div>
           <div className="grid grid-cols-2 gap-2">
             <Input
               aria-label="Twin's age"
               inputMode="numeric"
-              placeholder="Age"
+              placeholder="Twin's age"
               maxLength={3}
               className="h-12"
               value={draft.twinAge}
               aria-invalid={err("twinAge")}
               onChange={(e) => set("twinAge", e.target.value.replace(/\D/g, ""))}
             />
-            <select
-              aria-label="Twin's star sign"
-              value={draft.twinStarSign ?? ""}
-              onChange={(e) => set("twinStarSign", e.target.value || undefined)}
-              className={cn(
-                "h-12 rounded-md border border-input bg-background px-3 text-sm capitalize",
-                err("twinStarSign") && "ring-2 ring-destructive",
-              )}
-            >
-              <option value="">Star sign</option>
-              {ZODIAC.map((z) => (
-                <option key={z} value={z}>
-                  {z}
-                </option>
-              ))}
-            </select>
+            <ZodiacSelect
+              label="Twin's star sign"
+              value={draft.twinStarSign}
+              invalid={err("twinStarSign")}
+              onChange={(v) => set("twinStarSign", v)}
+            />
           </div>
-        </div>
+        </fieldset>
 
-        <div className="grid gap-2">
-          <Label>You</Label>
+        <fieldset className="grid gap-3 rounded-2xl border border-border p-4">
+          <legend className="px-1 text-sm font-semibold">About you</legend>
+          <p className="-mt-1 text-xs text-muted-foreground">
+            Your twin's slide shows these about you, so enter them as Spotify has them — your age on
+            Dec 3, when Wrapped came out.
+          </p>
+          <p className="text-xs text-muted-foreground/80">
+            🔒 Along with your artists, listening age and cities, we use your age and star sign to
+            verify the match once your twin enters theirs — they have to line up with what their
+            slide says about you. Your age and sign are scrambled into a match code on your phone
+            and never stored.
+          </p>
           <div className="grid grid-cols-2 gap-2">
             <Input
               aria-label="Your age"
               inputMode="numeric"
-              placeholder="Age"
+              placeholder="Your age"
               maxLength={3}
               className="h-12"
               value={draft.selfAge}
               aria-invalid={err("selfAge")}
               onChange={(e) => set("selfAge", e.target.value.replace(/\D/g, ""))}
             />
-            <select
-              aria-label="Your star sign"
-              value={draft.selfStarSign ?? ""}
-              onChange={(e) => set("selfStarSign", e.target.value || undefined)}
-              className={cn(
-                "h-12 rounded-md border border-input bg-background px-3 text-sm capitalize",
-                err("selfStarSign") && "ring-2 ring-destructive",
-              )}
-            >
-              <option value="">Star sign</option>
-              {ZODIAC.map((z) => (
-                <option key={z} value={z}>
-                  {z}
-                </option>
-              ))}
-            </select>
+            <ZodiacSelect
+              label="Your star sign"
+              value={draft.selfStarSign}
+              invalid={err("selfStarSign")}
+              onChange={(v) => set("selfStarSign", v)}
+            />
           </div>
-          <p className="text-xs text-muted-foreground">
-            Your twin's slide shows your age and sign, so this is how we know you're really each
-            other's twin. Only used to compute the match code — never stored.
-          </p>
           {tooYoung && (
             <p role="alert" className="text-sm text-destructive">
               Sorry — you need to be at least {minimumAge(draft.selfCity!.cc)} to use AudioTwin.
             </p>
           )}
-        </div>
-
-        <div className={cn("grid gap-2", err("selfCity") && "rounded-lg ring-2 ring-destructive")}>
-          <CityPicker
-            label="Your city"
-            value={draft.selfCity}
-            onChange={(c) => set("selfCity", c)}
-            placeholder="Where are you?"
-          />
-          <p className="text-xs text-muted-foreground">
-            Where you actually live. Spotify may have shown your twin a nearby bigger city — that's
-            fine, we match anything within ~100 km.
-          </p>
-        </div>
+          <div
+            className={cn("grid gap-2", err("selfCity") && "rounded-lg ring-2 ring-destructive")}
+          >
+            <CityPicker
+              label="Your city"
+              value={draft.selfCity}
+              onChange={(c) => set("selfCity", c)}
+              placeholder="Where are you?"
+            />
+            <p className="text-xs text-muted-foreground">
+              Where you actually live. Spotify may have shown your twin a nearby bigger city —
+              that's fine, we match anything within ~100 km.
+            </p>
+          </div>
+        </fieldset>
 
         <div className="grid gap-2">
           <Label htmlFor="name">
@@ -441,17 +439,25 @@ export default function Submit() {
               </dd>
               <dt className="text-muted-foreground">Age</dt>
               <dd>{parsed.data.listeningDecade}s</dd>
-              <dt className="text-muted-foreground">Genre</dt>
-              <dd>{parsed.data.topGenre}</dd>
+              {parsed.data.topGenre && (
+                <>
+                  <dt className="text-muted-foreground">Genre</dt>
+                  <dd>{parsed.data.topGenre}</dd>
+                </>
+              )}
               <dt className="text-muted-foreground">You</dt>
               <dd>
                 {parsed.data.selfCity.name}, {parsed.data.selfCity.cc} · {parsed.data.selfAge} ·{" "}
-                <span className="capitalize">{parsed.data.selfStarSign}</span>
+                <span className="capitalize">
+                  {ZODIAC_SYMBOL[parsed.data.selfStarSign]} {parsed.data.selfStarSign}
+                </span>
               </dd>
               <dt className="text-muted-foreground">Twin</dt>
               <dd>
                 {parsed.data.twinCity.name}, {parsed.data.twinCity.cc} · {parsed.data.twinAge} ·{" "}
-                <span className="capitalize">{parsed.data.twinStarSign}</span>
+                <span className="capitalize">
+                  {ZODIAC_SYMBOL[parsed.data.twinStarSign]} {parsed.data.twinStarSign}
+                </span>
               </dd>
             </dl>
           )}
@@ -466,5 +472,36 @@ export default function Submit() {
         </DialogContent>
       </Dialog>
     </Page>
+  );
+}
+
+function ZodiacSelect({
+  label,
+  value,
+  invalid,
+  onChange,
+}: {
+  label: string;
+  value?: string;
+  invalid: boolean;
+  onChange: (v: string | undefined) => void;
+}) {
+  return (
+    <select
+      aria-label={label}
+      value={value ?? ""}
+      onChange={(e) => onChange(e.target.value || undefined)}
+      className={cn(
+        "h-12 rounded-md border border-input bg-background px-3 text-sm capitalize",
+        invalid && "ring-2 ring-destructive",
+      )}
+    >
+      <option value="">{label}</option>
+      {ZODIAC.map((z) => (
+        <option key={z} value={z}>
+          {ZODIAC_SYMBOL[z]} {z}
+        </option>
+      ))}
+    </select>
   );
 }

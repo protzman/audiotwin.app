@@ -1,11 +1,21 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
+import Connecting from "@/components/Connecting";
 import { toast } from "sonner";
 import Page from "@/components/Page";
 import NameSettings from "@/components/NameSettings";
 import TipLink from "@/components/TipLink";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { AlreadyMatchedError, startOver } from "@/lib/deleteData";
 import { useAuth } from "@/lib/auth";
 import { reportPair } from "@/lib/chat";
 import { track } from "@/lib/firebase";
@@ -37,12 +47,7 @@ export default function Me() {
     if (connected && !alreadySeen) track("matched");
   }, [connected, alreadySeen]);
 
-  if (card.loading)
-    return (
-      <Page center map="keep">
-        Loading…
-      </Page>
-    );
+  if (card.loading) return <Connecting />;
   if (!card.data) return <Navigate to="/submit" replace />;
 
   const c = card.data;
@@ -100,6 +105,7 @@ export default function Me() {
       <div className="grid gap-4">
         <TipLink variant="card" />
         <NameSettings uid={uid} card={c} />
+        <StartOver />
       </div>
     </Page>
   );
@@ -139,6 +145,62 @@ function Conflict({ uid, pairKey }: { uid: string; pairKey: string }) {
           </Button>
         </div>
       )}
+      <div className="mt-6 w-full">
+        <StartOver />
+      </div>
     </Page>
+  );
+}
+
+/** Delete my waiting card so I can enter it again (typo fixes, or moving to the new match key). */
+function StartOver() {
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const go = async () => {
+    setBusy(true);
+    try {
+      await startOver();
+      track("start_over");
+      void navigate("/submit", { replace: true });
+    } catch (e) {
+      setBusy(false);
+      setOpen(false);
+      if (e instanceof AlreadyMatchedError) toast.success("Your twin just found you!");
+      else toast.error("Couldn't start over. Check your connection and try again.");
+    }
+  };
+  return (
+    <>
+      <div className="rounded-2xl border border-border bg-card/70 p-4 text-sm backdrop-blur">
+        <p className="font-semibold">Made a mistake on your card?</p>
+        <p className="mt-1 text-muted-foreground">
+          Start over to enter it again. Your account stays — only your card is removed.
+        </p>
+        <Button variant="outline" size="sm" className="mt-3" onClick={() => setOpen(true)}>
+          Start over
+        </Button>
+      </div>
+      <Dialog open={open} onOpenChange={(o) => !busy && setOpen(o)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Start over?</DialogTitle>
+            <DialogDescription>
+              Your current card is deleted and you'll fill it in again. If your twin hasn't joined
+              yet, you won't lose them — they'll find your new card as long as it matches their
+              slide.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2">
+            <Button variant="outline" disabled={busy} onClick={() => setOpen(false)}>
+              Keep my card
+            </Button>
+            <Button disabled={busy} onClick={go}>
+              {busy ? "Deleting…" : "Delete and start over"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 import Page from "@/components/Page";
+import Connecting from "@/components/Connecting";
 import ChatRoom from "@/components/chat/ChatRoom";
 import NameSettings from "@/components/NameSettings";
 import TipLink from "@/components/TipLink";
@@ -26,12 +27,7 @@ export default function Twin() {
 
   if (!validKey || pair.error || (!pair.loading && !pair.data))
     return <NotFound message="This chat doesn't exist, or it isn't yours." />;
-  if (pair.loading || me.loading || !pair.data || !me.data)
-    return (
-      <Page center map="keep">
-        Loading…
-      </Page>
-    );
+  if (pair.loading || me.loading || !pair.data || !me.data) return <Connecting />;
 
   const p = pair.data;
   const twinName =

@@ -29,7 +29,8 @@ export const cardInputSchema = z
       .number()
       .int()
       .refine((n) => (LISTENING_DECADES as readonly number[]).includes(n), "Pick a decade"),
-    topGenre: text(80),
+    // Optional: not in the v5 key. If given, also used to find pre-v5 (genre-hashed) cards.
+    topGenre: z.string().trim().max(80).default(""),
     selfAge: age,
     selfStarSign: sign,
     selfCity: citySchema,

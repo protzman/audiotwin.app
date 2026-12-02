@@ -79,7 +79,6 @@ describe("pair key", () => {
     const variants = [
       { ...shared, artistA: "Drake" },
       { ...shared, listeningDecade: 30 },
-      { ...shared, topGenre: "pop" },
     ];
     for (const v of variants)
       expect(await computePairKey({ ...v, selfCity: austin, twinCity: lisbon })).not.toBe(base);
@@ -98,9 +97,27 @@ describe("pair key", () => {
     expect(b).toBe(a);
   });
 
+  it("ignores the genre (v5): translated or missing genres can't block a match", async () => {
+    const base = await computePairKey({ ...shared, selfCity: austin, twinCity: lisbon });
+    for (const topGenre of ["pop", "", "Hiphop", undefined])
+      expect(
+        await computePairKey({ ...shared, topGenre, selfCity: austin, twinCity: lisbon }),
+      ).toBe(base);
+  });
+
   it("has a stable canonical form", () => {
     expect(canonicalPairString({ ...shared, selfCity: lisbon, twinCity: austin })).toBe(
+      "audiotwin-v5|beyonce|weeknd|20|30|leo|PT|30|leo|US",
+    );
+  });
+
+  it("keeps the legacy v4 and v3 forms byte-for-byte (waiting cards depend on them)", () => {
+    const card = { ...shared, selfCity: lisbon, twinCity: austin };
+    expect(canonicalPairString(card, "v4")).toBe(
       "audiotwin-v4|beyonce|weeknd|20|r and b|30|leo|PT|30|leo|US",
+    );
+    expect(canonicalPairString(card, "v3")).toBe(
+      "audiotwin-v3|weeknd|beyonce|20|r and b|30|leo|PT|30|leo|US",
     );
   });
 });
@@ -160,6 +177,11 @@ describe("cardInputSchema", () => {
   it("accepts a valid card", () => expect(cardInputSchema.safeParse(valid).success).toBe(true));
   it("rejects a non-decade age", () =>
     expect(cardInputSchema.safeParse({ ...valid, listeningDecade: 25 }).success).toBe(false));
+  it("accepts a missing or empty genre", () => {
+    const { topGenre: _, ...noGenre } = valid;
+    expect(cardInputSchema.safeParse(noGenre).success).toBe(true);
+    expect(cardInputSchema.safeParse({ ...valid, topGenre: "  " }).success).toBe(true);
+  });
   it("rejects empty artists", () =>
     expect(cardInputSchema.safeParse({ ...valid, artistA: "   " }).success).toBe(false));
   it("rejects a bad city", () =>

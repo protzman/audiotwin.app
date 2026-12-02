@@ -120,7 +120,7 @@ describe("submitCard", () => {
     const { computePairKey } = await import("./pairKey");
     for (const [i, flipped] of [false, true].entries()) {
       store.clear();
-      const legacy = `${await computePairKey(me, true)}-0`;
+      const legacy = `${await computePairKey(me, "v3")}-0`;
       store.set(`users/old${i}`, { pairKey: legacy, role: "A" });
       store.set(`pairs/${legacy}`, {
         memberA: `old${i}`,
@@ -133,6 +133,42 @@ describe("submitCard", () => {
       const r = await submitCard(db, `new${i}`, t);
       expect(r).toMatchObject({ role: "B", pairKey: legacy });
     }
+  });
+
+  it("joins a waiting v4 card (genre-hashed) when the same genre is entered", async () => {
+    const { computePairKey } = await import("./pairKey");
+    const legacy = `${await computePairKey(me, "v4")}-0`;
+    store.set("users/old", { pairKey: legacy, role: "A" });
+    store.set(`pairs/${legacy}`, {
+      memberA: "old",
+      memberB: null,
+      aSelfGeo: me.selfCity,
+      aTwinGeo: me.twinCity,
+      status: "waiting",
+    });
+    const r = await submitCard(db, "new", { ...twin, topGenre: "r & b" });
+    expect(r).toMatchObject({ role: "B", pairKey: legacy });
+  });
+
+  it("without a genre, skips legacy keys and waits under the v5 key", async () => {
+    const { computePairKey } = await import("./pairKey");
+    const legacy = `${await computePairKey(me, "v4")}-0`;
+    store.set(`pairs/${legacy}`, {
+      memberA: "old",
+      memberB: null,
+      aSelfGeo: me.selfCity,
+      aTwinGeo: me.twinCity,
+      status: "waiting",
+    });
+    const r = await submitCard(db, "new", { ...twin, topGenre: "" });
+    expect(r.role).toBe("A");
+    expect(r.pairKey).toBe(`${await computePairKey(twin)}-0`);
+  });
+
+  it("matches twins who typed different genres, or none (genre isn't in the v5 key)", async () => {
+    const a = await submitCard(db, "me", { ...me, topGenre: "Hiphop" });
+    const b = await submitCard(db, "twin", { ...twin, topGenre: "" });
+    expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
   });
 
   it("works in either order", async () => {

@@ -164,6 +164,19 @@ export function previewConflict() {
   if (me) previewUpdate(`users/${ME}`, { role: "conflict" });
 }
 
+/** "Start over": drop my card and my waiting pair, keep me signed in. */
+export function previewStartOver() {
+  const me = state.docs[`users/${ME}`] as UserDoc | undefined;
+  if (!me) return;
+  const pair = state.docs[`pairs/${me.pairKey}`] as PairDoc | undefined;
+  if (pair?.memberB) throw new Error("already-matched");
+  clearTimeout(joinTimer);
+  const docs = { ...state.docs };
+  delete docs[`users/${ME}`];
+  if (pair?.memberA === ME) delete docs[`pairs/${me.pairKey}`];
+  commit({ docs });
+}
+
 export function previewReset() {
   clearTimeout(joinTimer);
   commit({ signedIn: state.signedIn, docs: {}, messages: {} });
