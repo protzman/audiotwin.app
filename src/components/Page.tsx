@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Share2 } from "lucide-react";
 import { useStageMap, type StageMap } from "@/components/map/MapStage";
 import TipLink from "@/components/TipLink";
+import { Button } from "@/components/ui/button";
 import AccountMenu from "@/components/AccountMenu";
 import { cn } from "@/lib/utils";
 import { openConsentSettings } from "@/lib/consent";
@@ -60,6 +61,13 @@ export default function Page({
 
       {!bare && (
         <footer className="px-5 pt-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-xs text-muted-foreground">
+          <Button
+            type="button"
+            onClick={() => void shareSite()}
+            className="mb-5 h-11 rounded-full px-6 font-bold"
+          >
+            <Share2 aria-hidden="true" /> Share AudioTwin
+          </Button>
           <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2">
             <Link to="/privacy" className="hover:text-foreground">
               Privacy
@@ -72,14 +80,6 @@ export default function Page({
             </button>
             <TipLink variant="text" />
           </nav>
-          <button
-            type="button"
-            onClick={() => void shareSite()}
-            className="mt-3 inline-flex items-center gap-1.5 hover:text-foreground"
-          >
-            <Share2 className="size-3.5" aria-hidden="true" /> Share AudioTwin
-          </button>
-          <p className="mt-2">Not affiliated with Spotify.</p>
         </footer>
       )}
     </div>

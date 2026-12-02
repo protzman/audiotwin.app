@@ -23,7 +23,8 @@ export default function Privacy() {
       <p>
         AudioTwin pairs people whose Spotify Wrapped 2026 Audio Twin slides mirror each other and
         lets them chat. This notice explains how we handle personal data under the GDPR, UK GDPR,
-        and applicable California privacy law.
+        and applicable California privacy law. AudioTwin is an independent project and is not
+        affiliated with, endorsed by, or sponsored by Spotify.
       </p>
       <nav
         aria-label="Privacy notice contents"
