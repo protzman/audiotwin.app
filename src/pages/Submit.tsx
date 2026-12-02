@@ -188,8 +188,7 @@ export default function Submit() {
     <Page>
       <h1 className="mt-6 text-3xl font-black">Check every detail</h1>
       <p className="mt-2 text-muted-foreground">
-        It has to match your slide <em>exactly</em> — your twin's card is matched against it. Once
-        you lock it in, it can't be changed.
+        Make sure it matches your slide exactly. Your twin's card is matched against it.
       </p>
 
       {previews.length > 0 && (
@@ -242,16 +241,15 @@ export default function Submit() {
               onChange={(e) => set("artistB", e.target.value)}
             />
           </div>
-          <p className="text-xs text-muted-foreground">
-            Type them exactly as they appear on your screenshot.
+          <p className="text-sm text-muted-foreground">
+            Type them exactly as they appear on your slide.
           </p>
         </div>
 
         <div className="grid gap-2">
           <Label>Listening age</Label>
-          <p className="-mt-1 text-xs text-muted-foreground">
-            The decade from your Wrapped — on your "How you're connected" slide or your Listening
-            Age slide.
+          <p className="-mt-1 text-sm text-muted-foreground">
+            It's on your "How you're connected" slide or your Listening Age slide.
           </p>
           <div
             className={cn(
@@ -283,17 +281,14 @@ export default function Submit() {
             aria-invalid={err("topGenre")}
             onChange={(e) => set("topGenre", e.target.value)}
           />
-          <p className="text-xs text-muted-foreground">
-            Not needed to match. If your slide shows a shared genre, add it exactly as written — it
-            helps you find a twin who signed up before Dec 3.
+          <p className="text-sm text-muted-foreground">
+            Not needed to match. Helps you find twins who joined before Dec 3.
           </p>
         </div>
 
         <fieldset className="grid gap-3 rounded-2xl border border-border p-4">
-          <legend className="px-1 text-sm font-semibold">Your twin — copy from your slide</legend>
-          <p className="-mt-1 text-xs text-muted-foreground">
-            Your "audio twin is close to…" slide shows these about your twin.
-          </p>
+          <legend className="px-1 text-base font-semibold">Your twin</legend>
+          <p className="-mt-1 text-sm text-muted-foreground">Copy these from your slide.</p>
           <div
             className={cn("grid gap-2", err("twinCity") && "rounded-lg ring-2 ring-destructive")}
           >
@@ -304,7 +299,7 @@ export default function Submit() {
               placeholder="Where is your twin?"
             />
             {twinHint && (
-              <p className="text-xs text-muted-foreground">Your slide says: “{twinHint}”</p>
+              <p className="text-sm text-muted-foreground">Your slide says: “{twinHint}”</p>
             )}
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -328,13 +323,9 @@ export default function Submit() {
         </fieldset>
 
         <fieldset className="grid gap-3 rounded-2xl border border-border p-4">
-          <legend className="px-1 text-sm font-semibold">About you</legend>
-          <p className="-mt-1 text-xs text-muted-foreground">
-            Your twin's slide shows these about you, so enter them as Spotify has them — your age on
-            Dec 3, when Wrapped came out. Had a birthday since? That's fine, we allow for it.
-          </p>
-          <p className="text-xs text-muted-foreground/80">
-            🔒 Your age and sign are scrambled into a match code on your phone and never stored.{" "}
+          <legend className="px-1 text-base font-semibold">About you</legend>
+          <p className="-mt-1 text-sm text-muted-foreground">
+            Use your age and sign as Spotify has them. They're never stored.{" "}
             <a href="/faq" target="_blank" className="underline">
               How matching works
             </a>
@@ -359,7 +350,7 @@ export default function Submit() {
           </div>
           {tooYoung && (
             <p role="alert" className="text-sm text-destructive">
-              Sorry — you need to be at least {minimumAge(draft.selfCity!.cc)} to use AudioTwin.
+              Sorry, you need to be at least {minimumAge(draft.selfCity!.cc)} to use AudioTwin.
             </p>
           )}
           <div
@@ -371,17 +362,14 @@ export default function Submit() {
               onChange={(c) => set("selfCity", c)}
               placeholder="Where are you?"
             />
-            <p className="text-xs text-muted-foreground">
-              Where you actually live. Spotify may have shown your twin a nearby bigger city —
-              that's fine, we match anything within ~100 km.
+            <p className="text-sm text-muted-foreground">
+              Where you actually live. We match anything within about 100 km.
             </p>
           </div>
         </fieldset>
 
         <div className="grid gap-2">
-          <Label htmlFor="name">
-            Display name (optional — only shown if you choose to reveal it)
-          </Label>
+          <Label htmlFor="name">Display name</Label>
           <Input
             id="name"
             placeholder="Anonymous"
@@ -389,22 +377,25 @@ export default function Submit() {
             value={draft.displayName}
             onChange={(e) => set("displayName", e.target.value)}
           />
+          <p className="text-sm text-muted-foreground">
+            Optional. Only shown if you choose to reveal it.
+          </p>
         </div>
 
         <label
           className={cn(
-            "flex items-start gap-3 text-sm",
+            "flex items-start gap-2.5 text-xs leading-5 text-muted-foreground",
             err("ageOk") && "rounded-lg ring-2 ring-destructive",
           )}
         >
           <input
             type="checkbox"
-            className="mt-0.5 size-5 accent-primary"
+            className="mt-0.5 size-4 shrink-0 accent-primary"
             checked={draft.ageOk}
             onChange={(e) => set("ageOk", e.target.checked)}
           />
           <span>
-            I'm 13 or older (16 or older in the EU, EEA, UK or Switzerland) and agree to the{" "}
+            I'm 13 or older, or 16 or older in the EU, EEA, UK or Switzerland, and agree to the{" "}
             <a href="/terms" target="_blank" className="underline">
               Terms
             </a>{" "}

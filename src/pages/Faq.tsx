@@ -46,12 +46,12 @@ const FAQ: QA[] = [
     q: "Is my age and star sign stored anywhere?",
     a: (
       <>
-        No. Your phone mixes your details into a <em>match code</em> — a long scrambled string —
-        before anything is sent. The code can't be turned back into your age or sign; it can only be
-        compared with another code. Your twin's phone builds the same code from their side, and
-        that's how we spot the match. Your artists, listening age, genre and cities are saved with
-        your card; other users can't browse them, and only your matched twin sees them. See the{" "}
-        <Link to="/privacy">privacy policy</Link> for the details.
+        No. Your phone mixes your details into a <em>match code</em>, a long scrambled string,
+        before anything is sent. The code doesn't contain your age or sign in readable form, and
+        only you and your twin can ever see it. Your twin's phone builds the same code from their
+        side, and that's how we spot the match. Your artists, listening age, genre and cities are
+        saved with your card; other users can't browse them, and only your matched twin sees them.
+        See the <Link to="/privacy">privacy policy</Link> for the details.
       </>
     ),
   },

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Flag, MoreHorizontal, ShieldBan, Sparkles } from "lucide-react";
+import { Flag, MoreHorizontal, ShieldAlert, ShieldBan, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   blockPair,
@@ -119,6 +119,7 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
           <MoreHorizontal />
         </Button>
       </header>
+      <SafetyNote pairKey={pairKey} />
       {disabled && (
         <p
           role="status"
@@ -249,5 +250,32 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
         </DialogContent>
       </Dialog>
     </section>
+  );
+}
+
+/** One-line safety reminder at the top of every chat; dismissible per chat. */
+function SafetyNote({ pairKey }: { pairKey: string }) {
+  const key = `audiotwin-safety-seen:${pairKey}`;
+  const [hidden, setHidden] = useState(() => localStorage.getItem(key) === "1");
+  if (hidden) return null;
+  return (
+    <div className="flex shrink-0 items-start gap-2 border-b border-white/10 bg-amber-300/10 px-4 py-2 text-xs text-amber-100">
+      <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden="true" />
+      <p className="flex-1">
+        Stay safe: don't click links or share personal details like your phone number, address or
+        passwords. Report anything suspicious from the ⋯ menu.
+      </p>
+      <button
+        type="button"
+        aria-label="Dismiss safety tip"
+        className="-m-1 p-1 text-amber-200/70 hover:text-amber-100"
+        onClick={() => {
+          localStorage.setItem(key, "1");
+          setHidden(true);
+        }}
+      >
+        <X className="size-4" />
+      </button>
+    </div>
   );
 }

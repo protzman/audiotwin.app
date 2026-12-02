@@ -47,7 +47,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
       track("ocr_done", { fields: found });
       if (!found) {
         setError(
-          "We couldn't read that screenshot. If it isn't in English, type the details in instead — your match will still work.",
+          "We couldn't read that screenshot. If it isn't in English, type the details in instead. Your match will still work.",
         );
         return;
       }
@@ -76,12 +76,10 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
               <span className="font-mono text-lime-300">2</span> "How you're connected"
             </li>
           </ol>
-          <p className="mt-2 text-xs text-zinc-400">Select both at once (up to {MAX_FILES}).</p>
-          <p className="mt-2 text-xs text-zinc-400">
-            🌍 <span className="font-semibold text-zinc-300">AudioTwin is going global.</span> We're
-            teaching it to read Wrapped in every language. Until then, screenshot scanning works
-            best in English — if yours is in another language, just tap "Type it in instead." Your
-            match works exactly the same.
+          <p className="mt-2 text-sm text-zinc-400">Select both at once (up to {MAX_FILES}).</p>
+          <p className="mt-2 text-sm text-zinc-400">
+            Screenshots work best in English right now, but we're working on other languages too.
+            You can also tap "Type it in instead" below.
           </p>
         </div>
 
@@ -114,9 +112,8 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
         >
           <ImagePlus className="size-9" aria-hidden="true" />
           <span className="text-base font-semibold">
-            {files.length ? "Choose different screenshots" : "Tap to choose screenshots"}
+            {files.length ? "Choose different screenshots" : "Tap to upload screenshots"}
           </span>
-          <span className="text-sm text-zinc-400">or drop them here</span>
         </Button>
 
         {running && (
@@ -156,7 +153,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
           </div>
         )}
 
-        <p className="flex items-start gap-2 text-xs leading-relaxed text-zinc-400">
+        <p className="flex items-start gap-2 text-sm leading-relaxed text-zinc-400">
           <ShieldCheck className="size-4 shrink-0 text-lime-300" aria-hidden="true" />
           Your screenshots are read on your phone and never uploaded.
         </p>

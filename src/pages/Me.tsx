@@ -71,8 +71,7 @@ export default function Me() {
             {revealed ? `${revealed} is here.` : `Your Audio Twin from ${c.twinGeo.name} is here.`}
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Your twin locked in a matching card. Say hi — you can stay anonymous as long as you
-            like.
+            Your twin locked in a matching card. Say hi! You can stay anonymous as long as you like.
           </p>
           <Button
             size="lg"
@@ -98,8 +97,9 @@ export default function Me() {
           Your twin in {c.twinGeo.name} hasn't shown up yet.
         </h1>
         <p className="mt-3 text-muted-foreground">
-          Leave this page whenever — the moment they lock in a matching card, your chat opens.
+          You can leave this page. Your chat opens as soon as they lock in a matching card.
         </p>
+        <UpgradeBanner createdAt={c.createdAt} />
       </section>
 
       <div className="grid gap-4">
@@ -119,10 +119,10 @@ function Conflict({ uid, pairKey }: { uid: string; pairKey: string }) {
       <h1 className="text-3xl font-black">Your twin's seat is taken.</h1>
       <p className="mt-3 text-muted-foreground">
         Someone already matched with a card identical to yours. If you think they're not the real
-        twin, tell us — we review every report.
+        twin, tell us. We review every report.
       </p>
       {sent ? (
-        <p className="mt-6 text-primary">Thanks — we'll take a look.</p>
+        <p className="mt-6 text-primary">Thanks, we'll take a look.</p>
       ) : (
         <div className="mt-6 grid w-full gap-3">
           <Textarea
@@ -152,10 +152,72 @@ function Conflict({ uid, pairKey }: { uid: string; pairKey: string }) {
   );
 }
 
+/** Cards created before the v5 match key went live (3:16 PM ET, 2 Dec 2026, plus slack for
+ *  tabs still running the old app) were hashed with the genre and may be missed by new twins. */
+const V5_LIVE_MS = Date.parse("2026-12-02T20:45:00Z");
+const UPGRADE_DISMISSED = "audiotwin-upgrade-dismissed";
+
+/** Dismissible nudge for pre-v5 cards to re-enter their card under the improved matching. */
+function UpgradeBanner({ createdAt }: { createdAt?: { toMillis(): number } | null }) {
+  const [hidden, setHidden] = useState(() => localStorage.getItem(UPGRADE_DISMISSED) === "1");
+  const [open, setOpen] = useState(false);
+  if (hidden || !createdAt || createdAt.toMillis() >= V5_LIVE_MS) return null;
+  const dismiss = () => {
+    localStorage.setItem(UPGRADE_DISMISSED, "1");
+    setHidden(true);
+  };
+  return (
+    <>
+      <div
+        role="status"
+        className="mt-4 rounded-2xl border border-lime-300/40 bg-lime-300/10 p-4 text-sm backdrop-blur"
+      >
+        <p className="font-semibold text-lime-200">We've improved matching</p>
+        <p className="mt-1 text-muted-foreground">
+          Your card was made with our earlier matching. Re-enter it so new twins can find you. It
+          only takes a minute.
+        </p>
+        <div className="mt-3 flex gap-2">
+          <Button size="sm" onClick={() => setOpen(true)}>
+            Update my card
+          </Button>
+          <Button size="sm" variant="ghost" onClick={dismiss}>
+            Not now
+          </Button>
+        </div>
+      </div>
+      <StartOverDialog open={open} onOpenChange={setOpen} />
+    </>
+  );
+}
+
 /** Delete my waiting card so I can enter it again (typo fixes, or moving to the new match key). */
 function StartOver() {
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  return (
+    <>
+      <div className="rounded-2xl border border-border bg-card/70 p-4 text-sm backdrop-blur">
+        <p className="font-semibold">Made a mistake on your card?</p>
+        <p className="mt-1 text-muted-foreground">
+          Start over to enter it again. Your account stays, only your card is removed.
+        </p>
+        <Button variant="outline" size="sm" className="mt-3" onClick={() => setOpen(true)}>
+          Start over
+        </Button>
+      </div>
+      <StartOverDialog open={open} onOpenChange={setOpen} />
+    </>
+  );
+}
+
+function StartOverDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const go = async () => {
     setBusy(true);
@@ -165,42 +227,30 @@ function StartOver() {
       void navigate("/submit", { replace: true });
     } catch (e) {
       setBusy(false);
-      setOpen(false);
+      onOpenChange(false);
       if (e instanceof AlreadyMatchedError) toast.success("Your twin just found you!");
       else toast.error("Couldn't start over. Check your connection and try again.");
     }
   };
   return (
-    <>
-      <div className="rounded-2xl border border-border bg-card/70 p-4 text-sm backdrop-blur">
-        <p className="font-semibold">Made a mistake on your card?</p>
-        <p className="mt-1 text-muted-foreground">
-          Start over to enter it again. Your account stays — only your card is removed.
-        </p>
-        <Button variant="outline" size="sm" className="mt-3" onClick={() => setOpen(true)}>
-          Start over
-        </Button>
-      </div>
-      <Dialog open={open} onOpenChange={(o) => !busy && setOpen(o)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Start over?</DialogTitle>
-            <DialogDescription>
-              Your current card is deleted and you'll fill it in again. If your twin hasn't joined
-              yet, you won't lose them — they'll find your new card as long as it matches their
-              slide.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter className="gap-2">
-            <Button variant="outline" disabled={busy} onClick={() => setOpen(false)}>
-              Keep my card
-            </Button>
-            <Button disabled={busy} onClick={go}>
-              {busy ? "Deleting…" : "Delete and start over"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
+    <Dialog open={open} onOpenChange={(o) => !busy && onOpenChange(o)}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Start over?</DialogTitle>
+          <DialogDescription>
+            Your current card is deleted and you'll fill it in again. If your twin hasn't joined
+            yet, you won't lose them. They'll find your new card as long as it matches their slide.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter className="gap-2">
+          <Button variant="outline" disabled={busy} onClick={() => onOpenChange(false)}>
+            Keep my card
+          </Button>
+          <Button disabled={busy} onClick={go}>
+            {busy ? "Deleting…" : "Delete and start over"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
