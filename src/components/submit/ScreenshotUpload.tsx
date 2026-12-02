@@ -78,9 +78,10 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
           </ol>
           <p className="mt-2 text-xs text-zinc-400">Select both at once (up to {MAX_FILES}).</p>
           <p className="mt-2 text-xs text-zinc-400">
-            🌍 AudioTwin is learning new languages! For now, screenshot reading works best in
-            English. If your Wrapped is in another language, tap "Type it in instead" — your match
-            works exactly the same.
+            🌍 <span className="font-semibold text-zinc-300">AudioTwin is going global.</span> We're
+            teaching it to read Wrapped in every language. Until then, screenshot scanning works
+            best in English — if yours is in another language, just tap "Type it in instead." Your
+            match works exactly the same.
           </p>
         </div>
 
