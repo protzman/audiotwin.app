@@ -70,7 +70,7 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
         ? 0
         : a || b
           ? Math.sin(elapsed / 18000) * 5
-          : (elapsed / 1000) * 1.5;
+          : (elapsed / 1000) * 2.5;
       const step = Math.round(drift / 0.75) * 0.75;
       const projection = (globe ? geoOrthographic() : geoEqualEarth()).rotate([
         -center[0] + step,
