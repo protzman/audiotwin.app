@@ -108,9 +108,7 @@ function Room({ pairKey, uid, twinName, status }: ChatRoomProps) {
           <Sparkles />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-bold tracking-[0.25em] text-lime-300 uppercase">
-            Same sound. New connection.
-          </p>
+          <p className="text-sm font-bold text-lime-300">Same sound. New connection.</p>
           <h1 className="truncate text-xl font-bold">{twinName}</h1>
         </div>
         <Button

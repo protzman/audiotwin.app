@@ -12,9 +12,7 @@ export default function MapDemo() {
       />
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-5xl flex-col justify-between gap-8 p-6 sm:p-10">
         <header>
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-lime-300">
-            AudioTwin / Map lab
-          </p>
+          <p className="font-mono text-xs text-sm text-lime-300">AudioTwin / Map lab</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
             Same sound.
             <br />

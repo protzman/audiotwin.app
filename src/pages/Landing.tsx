@@ -31,7 +31,7 @@ export default function Landing() {
   return (
     <Page>
       <section className="flex min-h-[62dvh] flex-col justify-end pb-8">
-        <p className="font-mono text-xs tracking-[0.25em] text-primary uppercase">Wrapped 2026</p>
+        <p className="font-mono text-sm font-semibold text-primary">Wrapped 2026</p>
         <h1 className="mt-3 text-5xl leading-[0.95] font-black tracking-tight text-balance sm:text-6xl">
           Somewhere out there is your Audio Twin.
         </h1>

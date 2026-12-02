@@ -39,7 +39,7 @@ export default function Twin() {
       <div className="grid h-[calc(100dvh-3.5rem)] min-h-0 gap-4 md:grid-cols-[1fr_20rem] md:pb-4">
         <div className="flex min-h-0 flex-col">
           <div className="py-3">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
+            <p className="font-mono text-sm font-semibold text-primary">
               {me.data.selfGeo.name} ⟷ {me.data.twinGeo.name}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">

@@ -203,7 +203,7 @@ export default function Submit() {
 
       {twinFacts && (
         <div className="mt-4 rounded-2xl border border-border bg-card/70 p-4 text-sm backdrop-blur">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
+          <p className="font-mono text-sm font-semibold text-primary">
             Your slide says your twin is
           </p>
           <p className="mt-1">

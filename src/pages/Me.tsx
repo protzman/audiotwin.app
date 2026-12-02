@@ -3,13 +3,11 @@ import { Navigate, useNavigate } from "react-router";
 import { Share2 } from "lucide-react";
 import { toast } from "sonner";
 import Page from "@/components/Page";
-import AdSlot from "@/components/ads/AdSlot";
 import NameSettings from "@/components/NameSettings";
 import TipLink from "@/components/TipLink";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/lib/auth";
-import { AD_SLOTS } from "@/lib/ads";
 import { reportPair } from "@/lib/chat";
 import { track } from "@/lib/firebase";
 import { usePair, useUserCard } from "@/lib/live";
@@ -52,9 +50,7 @@ export default function Me() {
   return (
     <Page map={{ state: "waiting", self: c.selfGeo, twin: c.twinGeo }}>
       <section className="flex min-h-[55dvh] flex-col justify-end pb-6">
-        <p className="font-mono text-xs tracking-[0.25em] text-primary uppercase">
-          Card locked · waiting
-        </p>
+        <p className="font-mono text-sm font-semibold text-primary">Card locked · waiting</p>
         <h1 className="mt-3 text-4xl leading-tight font-black text-balance">
           Your twin in {c.twinGeo.name} hasn't shown up yet.
         </h1>
@@ -72,7 +68,6 @@ export default function Me() {
       </section>
 
       <div className="grid gap-4">
-        <AdSlot slot={AD_SLOTS.waiting} />
         <TipLink variant="card" />
         <NameSettings uid={uid} card={c} />
       </div>
