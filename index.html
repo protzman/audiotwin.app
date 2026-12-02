@@ -34,51 +34,29 @@
         window.dataLayer.push(arguments);
       }
       gtag("consent", "default", {
-        ad_storage: "granted",
-        ad_user_data: "granted",
-        ad_personalization: "granted",
-        analytics_storage: "granted",
-      });
-      gtag("consent", "default", {
+        analytics_storage: "denied",
         ad_storage: "denied",
         ad_user_data: "denied",
         ad_personalization: "denied",
-        analytics_storage: "denied",
-        region: [
-          "AT",
-          "BE",
-          "BG",
-          "HR",
-          "CY",
-          "CZ",
-          "DK",
-          "EE",
-          "FI",
-          "FR",
-          "DE",
-          "GR",
-          "HU",
-          "IS",
-          "IE",
-          "IT",
-          "LV",
-          "LI",
-          "LT",
-          "LU",
-          "MT",
-          "NL",
-          "NO",
-          "PL",
-          "PT",
-          "RO",
-          "SK",
-          "SI",
-          "ES",
-          "SE",
-          "GB",
-          "CH",
-        ],
+        wait_for_update: 500,
       });
+      try {
+        var choice = JSON.parse(localStorage.getItem("audiotwin-consent-v1") || "null");
+        if (
+          choice &&
+          typeof choice.analytics === "boolean" &&
+          typeof choice.ads === "boolean" &&
+          typeof choice.at === "string" &&
+          Number.isFinite(Date.parse(choice.at))
+        ) {
+          gtag("consent", "update", {
+            analytics_storage: choice.analytics ? "granted" : "denied",
+            ad_storage: choice.ads ? "granted" : "denied",
+            ad_user_data: choice.ads ? "granted" : "denied",
+            ad_personalization: choice.ads ? "granted" : "denied",
+          });
+        }
+      } catch {}
     </script>
   </head>
   <body>

@@ -1,47 +1,64 @@
 export default function Terms() {
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-5 py-12 text-base leading-7 text-foreground [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_a]:text-lime-400 [&_a]:underline">
+    <main className="mx-auto max-w-2xl space-y-5 px-5 py-12 text-base leading-7 text-foreground [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_a]:text-lime-400 [&_a]:underline">
       <h1 className="text-3xl font-bold tracking-tight">Terms of use</h1>
-      <p className="text-sm text-muted-foreground">December 2, 2026</p>
-      <p>By using AudioTwin, you agree to these terms.</p>
-      <h2>Who can use AudioTwin</h2>
+      <p className="text-sm text-muted-foreground">Dated 2 December 2026</p>
       <p>
-        You must be at least 13 years old, or at least 16 if you are in the European Economic Area
-        (EEA). You must also meet any higher minimum age required where you live.
+        By using AudioTwin (audiotwin.app), you agree to these terms. AudioTwin helps people find
+        their Spotify Wrapped Audio Twin and chat.
       </p>
-      <h2>Be kind to your twin</h2>
+      <h2>Eligibility</h2>
+      <p>
+        You must be at least 13 years old, or at least 16 in the EEA or UK, and meet any higher
+        minimum age required where you live. You confirm your eligibility when you lock in a card.
+      </p>
+      <h2>Your account and card</h2>
+      <p>
+        Use only one card per person. Be truthful and submit your own Wrapped information. Check
+        your card before locking it in: card fields cannot be edited in the app after submission.
+        Matching depends on the information supplied and another twin being available; a match is
+        not guaranteed. You can use “Delete my data” or contact us about your privacy rights.
+      </p>
+      <h2>Conduct and private chats</h2>
       <p>
         No harassment, threats, hate speech, impersonation, spam, or illegal content. Respect other
-        people's privacy. You are responsible for the information and messages you submit. We can
-        block accounts, restrict access, or remove content for abuse or violations of these terms.
+        people's privacy. You are responsible for your submissions and messages. We may block users,
+        restrict access, or remove content for abuse or violations of these terms.
       </p>
-      <h2>Your card and matches</h2>
       <p>
-        Check your card before submitting: submitted card fields are permanent and cannot be edited
-        in the app. Matching depends on submitted information and the availability of another twin;
-        a match is not guaranteed. For deletion requests, contact{" "}
-        <a href="mailto:hello@audiotwin.app">hello@audiotwin.app</a>.
+        Chats are private between twins, but we may review reported chats to investigate abuse and
+        protect users. Please report harmful content and avoid sharing sensitive information with
+        someone you do not know.
       </p>
       <h2>Independent service</h2>
       <p>
-        AudioTwin is not affiliated with Spotify. Spotify and Spotify Wrapped are trademarks of
-        their respective owners.
+        AudioTwin is not affiliated with or endorsed by Spotify. Spotify and Wrapped are trademarks
+        of Spotify AB.
       </p>
-      <h2>Provided as-is</h2>
+      <h2>Free service and liability</h2>
       <p>
-        AudioTwin is provided as-is and as available, without guarantees about availability,
-        accuracy, or uninterrupted service. To the extent permitted by law, we disclaim warranties
-        and liability for losses arising from use of the service. These terms do not limit rights
-        that cannot legally be excluded.
+        AudioTwin is free and provided “as-is” and “as available”. We do not guarantee availability,
+        accuracy, successful matches, or uninterrupted service. To the extent the law allows, we
+        exclude warranties and limit our liability for losses arising from use of the service.
+        Nothing in these terms excludes or limits liability or consumer rights that cannot legally
+        be excluded or limited.
       </p>
-      <h2>City data and contact</h2>
+      <h2>Service duration and changes</h2>
       <p>
-        City data © GeoNames (<a href="https://www.geonames.org/">geonames.org</a>),{" "}
+        We may change these terms or the service, and may end the service after the Wrapped season.
+        We will publish updated terms here and give notice of material changes where appropriate.
+        Personal data is handled as described in our <a href="/privacy">privacy notice</a>.
+      </p>
+      <h2>City data</h2>
+      <p>
+        City data © <a href="https://www.geonames.org/">GeoNames</a>, licensed under{" "}
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. City coordinates are
         rounded.
       </p>
+      <h2>Contact</h2>
       <p>
-        Questions? Contact <a href="mailto:hello@audiotwin.app">hello@audiotwin.app</a>.
+        Contact <a href="mailto:privacy@audiotwin.app">privacy@audiotwin.app</a> about these terms
+        or the service.
       </p>
     </main>
   );
