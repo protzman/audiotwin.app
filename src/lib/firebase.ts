@@ -11,7 +11,7 @@ import { getAnalytics, isSupported, logEvent, type Analytics } from "firebase/an
 const env = import.meta.env;
 
 export const firebaseApp = initializeApp({
-  apiKey: env.VITE_FIREBASE_API_KEY,
+  apiKey: env.VITE_FIREBASE_API_KEY || "demo-api-key",
   authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
   projectId: env.VITE_FIREBASE_PROJECT_ID ?? "demo-audiotwin",
   storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,

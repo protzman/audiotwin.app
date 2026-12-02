@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# AudioTwin — audiotwin.app
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Find the stranger Spotify Wrapped 2026 called your "Audio Twin", then chat with them.
+Vite+ · React · TypeScript · Zod · shadcn/ui · Firebase (Auth, Firestore, Hosting, Analytics) · AdSense.
 
-Currently, two official plugins are available:
+## How matching works (no backend)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Both twins compute the same `pairKey = sha256(shared slide fields + sorted city pair)` on their phones
+(`src/lib/match/`). `firestore.rules` lets at most two people claim a pair, requires mirrored cities,
+locks each account to one card forever, and limits reads of the pair/chat to its two members.
+Field roles live in `src/lib/match/fields.ts`. Adjust them once real screenshots are in.
 
-## React Compiler
+## Develop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+cp .env.example .env.local   # fill in Firebase web config
+vp install
+vp dev                        # http://localhost:5173  (/map-demo in dev)
+vp test                       # unit tests
+vp check                      # format + lint + types
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+City data: put GeoNames `cities15000.txt` in `scripts/data/` and run `vpr cities` (already generated).
+
+## Launch checklist
+
+1. Create a Firebase project. Enable Auth providers **Google** and **Apple**, **Firestore**, **Analytics**, and **App Check** (reCAPTCHA v3).
+2. Add the web app config to `.env.local`. Set `VITE_FIREBASE_AUTH_DOMAIN=audiotwin.app`.
+3. `npx firebase login && npx firebase use --add <project-id>`
+4. Hosting: connect the custom domain `audiotwin.app`. Add it to Auth → Authorized domains.
+5. Apple: Services ID + key in the Apple Developer account, with redirect `https://audiotwin.app/__/auth/handler`.
+6. AdSense: apply with audiotwin.app, set `VITE_ADSENSE_CLIENT` + `VITE_AD_SLOT_*`, put the real line in `public/ads.txt`,
+   and enable the Privacy & Messaging consent message for EEA/UK.
+7. `vpr deploy` (build + hosting + firestore rules).
+8. Before it goes viral: upgrade to Blaze with a budget alert.
