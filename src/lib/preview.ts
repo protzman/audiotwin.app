@@ -126,7 +126,7 @@ export async function previewSubmit(input: CardInput) {
   });
   clearTimeout(joinTimer);
   joinTimer = setTimeout(previewTwinJoins, 8000);
-  return { role: "A" as const, pairKey, alreadySubmitted: false };
+  return { role: "A" as const, pairKey };
 }
 
 /** Simulate the twin locking in a mirrored card. */

@@ -1,6 +1,5 @@
 import {
   doc,
-  getDoc,
   serverTimestamp,
   writeBatch,
   FirestoreError,
@@ -12,7 +11,7 @@ import { cardInputSchema, citySchema, type CardInput } from "./schema";
 import type { UserDoc } from "./types";
 
 /** `pairKey` is the full pair document id, e.g. "<sha256>-0". */
-export type SubmitOutcome = { role: UserDoc["role"]; pairKey: string; alreadySubmitted: boolean };
+export type SubmitOutcome = { role: UserDoc["role"]; pairKey: string };
 
 const REJECTED = new Set(["permission-denied", "not-found", "failed-precondition", "aborted"]);
 
@@ -24,12 +23,14 @@ function isRuleRejection(e: unknown) {
 
 /**
  * Lock in the user's card and pair them. The Firestore rules decide what is allowed.
- * Both twins hash the same details into the same key, and each key is one pair row:
- *  1. join the row if my twin is already waiting there (cities within ~100 km)  → role "B"
- *  2. otherwise create it and wait                                                → role "A"
- *  3. if it was created mid-way (my twin raced me), join it                       → role "B"
- *  4. otherwise the row belongs to someone else                                   → role "conflict"
- * Every path writes users/{uid} exactly once, so a card can never be resubmitted.
+ * Both twins hash the same details into the same key, and each key is one pair row. Joining
+ * and creating are sent at once; the rules let at most one through:
+ *  - join succeeds if my twin is already waiting there (cities within ~100 km)   → role "B"
+ *  - create succeeds if the row is empty                                          → role "A"
+ *  - if my twin created it at the same moment, join again                         → role "B"
+ *  - otherwise the row belongs to someone else                                    → role "conflict"
+ * Every write needs users/{uid} not to exist, so a card can never be resubmitted: with a card
+ * already there, every write is rejected and this throws.
  */
 /** The part of a write batch submitCard needs: the SDK's writeBatch, or restBatch in the app. */
 type Batch = {
@@ -46,12 +47,6 @@ export async function submitCard(
 ): Promise<SubmitOutcome> {
   const input = cardInputSchema.parse(raw);
   const userRef = doc(db, "users", uid);
-
-  const existing = await getDoc(userRef);
-  if (existing.exists()) {
-    const d = existing.data() as UserDoc;
-    return { role: d.role, pairKey: d.pairKey, alreadySubmitted: true };
-  }
 
   const id = pairDocId(await computePairKey(input));
   const selfGeo = citySchema.parse(input.selfCity);
@@ -109,13 +104,16 @@ export async function submitCard(
       await b.commit();
     });
 
-  if (await join()) return { role: "B", pairKey: id, alreadySubmitted: false };
-  if (await create()) return { role: "A", pairKey: id, alreadySubmitted: false };
-  // The row was just created, possibly by my twin locking in at the same moment.
-  if (await join()) return { role: "B", pairKey: id, alreadySubmitted: false };
+  // Join and create go out together. The rules let at most one succeed: both need me to have
+  // no card yet, joining needs a waiting row and creating needs an empty one.
+  const [joined, created] = await Promise.all([join(), create()]);
+  if (joined) return { role: "B", pairKey: id };
+  if (created) return { role: "A", pairKey: id };
+  // Both bounced: my twin created the row at the same moment, so it wasn't there to join yet.
+  if (await join()) return { role: "B", pairKey: id };
 
   const b = newBatch();
   b.set(userRef, card(id, "conflict"));
   await b.commit();
-  return { role: "conflict", pairKey: id, alreadySubmitted: false };
+  return { role: "conflict", pairKey: id };
 }

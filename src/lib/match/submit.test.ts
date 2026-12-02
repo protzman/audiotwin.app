@@ -98,7 +98,7 @@ describe("submitCard", () => {
 
   it("first person creates the pair row and waits as A", async () => {
     const r = await submitCard(db, "me", me);
-    expect(r).toMatchObject({ role: "A", alreadySubmitted: false });
+    expect(r).toMatchObject({ role: "A" });
     expect(r.pairKey).toMatch(/^[0-9a-f]{64}-0$/);
     expect(store.get(`pairs/${r.pairKey}`)).toMatchObject({ memberA: "me", status: "waiting" });
   });
@@ -168,10 +168,10 @@ describe("submitCard", () => {
     expect(store.get("users/copycat")).toMatchObject({ role: "conflict" });
   });
 
-  it("returns the existing card instead of resubmitting", async () => {
+  it("refuses a second card and leaves the first one alone", async () => {
     const first = await submitCard(db, "me", me);
-    const again = await submitCard(db, "me", { ...me, topGenre: "pop" });
-    expect(again).toEqual({ role: "A", pairKey: first.pairKey, alreadySubmitted: true });
+    await expect(submitCard(db, "me", { ...me, selfAge: 31 })).rejects.toThrow();
+    expect(store.get("users/me")).toMatchObject({ role: "A", pairKey: first.pairKey });
   });
 
   it("retries the join after losing a create race to the twin", async () => {
