@@ -93,7 +93,10 @@ export default function Submit() {
   useEffect(() => () => previews.forEach((u) => URL.revokeObjectURL(u)), [previews]);
 
   if (card.loading) return <Connecting />;
-  if (card.data) return <Navigate to="/me" replace />;
+  // While locking in, submitCard probes slots with writes that Firestore shows optimistically and
+  // then rolls back, so the card blinks in and out. Don't redirect on those; lockIn() navigates
+  // once the outcome is final.
+  if (card.data && !submitting) return <Navigate to="/me" replace />;
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
   const parsed = toInput(draft);
@@ -190,7 +193,7 @@ export default function Submit() {
       </p>
 
       {previews.length > 0 && (
-        <div className="mt-4 flex gap-2 overflow-x-auto">
+        <div className="mt-4 flex justify-center-safe gap-2 overflow-x-auto">
           {previews.map((u) => (
             <img
               key={u}
