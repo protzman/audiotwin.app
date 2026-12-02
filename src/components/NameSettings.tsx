@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Check } from "lucide-react";
 import { doc, updateDoc } from "firebase/firestore";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -9,59 +9,65 @@ import { db } from "@/lib/firebase";
 import { PREVIEW, previewUpdate } from "@/lib/preview";
 import type { UserDoc } from "@/lib/match/types";
 
-/** Display name + "show it to my twin" toggle. The only part of a card that can change. */
+type Patch = Partial<Pick<UserDoc, "displayName" | "revealName">>;
+
+const SAVE_DELAY = 700;
+
+async function save(uid: string, patch: Patch) {
+  if (PREVIEW) previewUpdate(`users/${uid}`, patch);
+  else await updateDoc(doc(db, "users", uid), patch);
+}
+
+/** Display name (autosaves) + "show it to my twin" toggle. The only part of a card that can change. */
 export default function NameSettings({ uid, card }: { uid: string; card: UserDoc }) {
   const [name, setName] = useState(card.displayName ?? "");
-  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const lastSaved = useRef((card.displayName ?? "").trim());
 
-  const save = async (patch: Partial<Pick<UserDoc, "displayName" | "revealName">>) => {
-    setSaving(true);
-    try {
-      if (PREVIEW) previewUpdate(`users/${uid}`, patch);
-      else await updateDoc(doc(db, "users", uid), patch);
-    } catch {
-      toast.error("Couldn't save. Try again.");
-    } finally {
-      setSaving(false);
-    }
-  };
+  // Debounced autosave: one write after the user stops typing.
+  useEffect(() => {
+    const next = name.trim().slice(0, 40);
+    if (next === lastSaved.current) return;
+    setSaved(false);
+    const t = setTimeout(() => {
+      save(uid, { displayName: next })
+        .then(() => {
+          lastSaved.current = next;
+          setSaved(true);
+        })
+        .catch(() => toast.error("Couldn't save your name. Check your connection."));
+    }, SAVE_DELAY);
+    return () => clearTimeout(t);
+  }, [name, uid]);
 
   return (
     <div className="grid gap-3 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur">
       <div className="flex items-center justify-between gap-4">
-        <div>
-          <Label htmlFor="reveal">Show my name to my twin</Label>
-          <p className="text-xs text-muted-foreground">Off = you're "Your Audio Twin".</p>
-        </div>
+        <Label htmlFor="reveal">Show my name to my twin</Label>
         <Switch
           id="reveal"
           checked={card.revealName}
-          disabled={saving}
-          onCheckedChange={(revealName) => save({ revealName })}
+          onCheckedChange={(revealName) =>
+            save(uid, { revealName }).catch(() => toast.error("Couldn't save. Try again."))
+          }
         />
       </div>
-      <form
-        className="flex gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void save({ displayName: name.trim().slice(0, 40) }).then(() => toast.success("Saved"));
-        }}
-      >
+      <div className="relative">
         <Input
           aria-label="Display name"
           placeholder="Display name"
           maxLength={40}
+          className="w-full pr-9"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <Button
-          type="submit"
-          variant="outline"
-          disabled={saving || name === (card.displayName ?? "")}
-        >
-          Save
-        </Button>
-      </form>
+        {saved && (
+          <Check
+            aria-label="Saved"
+            className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-primary"
+          />
+        )}
+      </div>
     </div>
   );
 }
