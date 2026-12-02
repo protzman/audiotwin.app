@@ -12,8 +12,9 @@ export const FIELD_ROLES = {
   artistB: "shared",
   listeningDecade: "shared",
   topGenre: "shared",
-  starSign: "info",
-  joinYear: "info",
+  // Mirrored: my slide shows my twin's value; their slide shows mine.
+  age: "mirrored",
+  starSign: "mirrored",
   location: "mirrored", // country is in the key; the city itself is matched by proximity
 } as const;
 
@@ -25,7 +26,7 @@ export const SHARED_FIELDS = (Object.keys(FIELD_ROLES) as FieldName[]).filter(
 ) as Array<"artistA" | "artistB" | "listeningDecade" | "topGenre">;
 
 /** Bump if normalization or the hashed fields change, so old and new keys never collide. */
-export const PAIR_KEY_VERSION = "audiotwin-v2";
+export const PAIR_KEY_VERSION = "audiotwin-v3";
 
 /** Pairs sharing a key are disambiguated into numbered slots: pairs/{key}-0 … pairs/{key}-{PAIR_SLOTS-1}. */
 export const PAIR_SLOTS = 5;
@@ -53,3 +54,12 @@ export const ZODIAC = [
 export type Zodiac = (typeof ZODIAC)[number];
 
 export const LISTENING_DECADES = [10, 20, 30, 40, 50, 60, 70, 80, 90] as const;
+
+/** EEA + UK + Switzerland: GDPR digital-consent age is up to 16 there, so we require 16+. */
+export const STRICT_AGE_COUNTRIES = new Set(
+  "AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB CH".split(
+    " ",
+  ),
+);
+export const minimumAge = (countryCode: string) =>
+  STRICT_AGE_COUNTRIES.has(countryCode.toUpperCase()) ? 16 : 13;

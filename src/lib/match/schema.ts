@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LISTENING_DECADES, ZODIAC } from "./fields";
+import { LISTENING_DECADES, ZODIAC, minimumAge } from "./fields";
 
 /** A city from the bundled GeoNames list (public/cities/). */
 export const citySchema = z.object({
@@ -13,21 +13,35 @@ export type City = z.infer<typeof citySchema>;
 
 const text = (max: number) => z.string().trim().min(1, "Required").max(max);
 
-/** What a user submits from their Audio Twin slide. Locked forever once submitted. */
-export const cardInputSchema = z.object({
-  artistA: text(120),
-  artistB: text(120),
-  listeningDecade: z
-    .number()
-    .int()
-    .refine((n) => (LISTENING_DECADES as readonly number[]).includes(n), "Pick a decade"),
-  topGenre: text(80),
-  starSign: z.enum(ZODIAC).optional(),
-  joinYear: z.number().int().min(2006).max(2026).optional(),
-  selfCity: citySchema,
-  twinCity: citySchema,
-  displayName: z.string().trim().max(40).optional(),
-});
+const age = z.number({ error: "Enter an age" }).int().min(1).max(120);
+const sign = z.enum(ZODIAC, { error: "Pick a star sign" });
+
+/**
+ * What a user submits. Locked forever once submitted.
+ * Shared fields are identical on both twins' slides. "self*" is about me (I type it in);
+ * "twin*" is what MY slide says about my twin — which is exactly my twin's "self*".
+ */
+export const cardInputSchema = z
+  .object({
+    artistA: text(120),
+    artistB: text(120),
+    listeningDecade: z
+      .number()
+      .int()
+      .refine((n) => (LISTENING_DECADES as readonly number[]).includes(n), "Pick a decade"),
+    topGenre: text(80),
+    selfAge: age,
+    selfStarSign: sign,
+    selfCity: citySchema,
+    twinAge: age,
+    twinStarSign: sign,
+    twinCity: citySchema,
+    displayName: z.string().trim().max(40).optional(),
+  })
+  .refine((c) => c.selfAge >= minimumAge(c.selfCity.cc), {
+    path: ["selfAge"],
+    message: "Too young",
+  });
 export type CardInput = z.infer<typeof cardInputSchema>;
 
 /** What the "Your audio twin is close to …" slide says about the twin. Display-only for now. */

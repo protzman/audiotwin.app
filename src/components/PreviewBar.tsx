@@ -1,6 +1,7 @@
 import {
   PREVIEW,
   previewConflict,
+  previewDemoMatch,
   previewReset,
   previewSignOut,
   previewTwinJoins,
@@ -13,6 +14,12 @@ export default function PreviewBar() {
   return (
     <div className="fixed top-2 left-1/2 z-50 flex -translate-x-1/2 items-center gap-0.5 rounded-full border border-amber-400/40 bg-black/85 px-2 py-1 font-mono text-[11px] text-amber-200 shadow-lg backdrop-blur">
       <span className="px-1.5 font-bold text-amber-400">PREVIEW</span>
+      <button
+        className={btn}
+        onClick={() => void previewDemoMatch().then((k) => location.assign(`/twin/${k}`))}
+      >
+        demo match
+      </button>
       <button className={btn} onClick={previewTwinJoins}>
         twin joins
       </button>

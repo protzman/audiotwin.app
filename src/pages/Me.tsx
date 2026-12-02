@@ -39,7 +39,7 @@ export default function Me() {
   useEffect(() => {
     if (connected && pairKey) {
       if (pair.data?.memberA === uid) track("matched");
-      navigate(`/twin/${pairKey}`, { replace: true });
+      void navigate(`/twin/${pairKey}`, { replace: true });
     }
   }, [connected, pairKey, navigate, pair.data?.memberA, uid]);
 

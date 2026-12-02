@@ -73,7 +73,17 @@ const ghent: City = { id: 2797656, name: "Gent", cc: "BE", lat: 51.05, lng: 3.72
 const antwerp: City = { id: 2803138, name: "Antwerpen", cc: "BE", lat: 51.22, lng: 4.4 };
 const liege: City = { id: 2792413, name: "Liège", cc: "BE", lat: 50.63, lng: 5.57 };
 
-const shared = { artistA: "The Weeknd", artistB: "Beyoncé", listeningDecade: 20, topGenre: "R&B" };
+// Same age/sign on both sides keeps the city-focused tests simple; mirroring is tested separately.
+const shared = {
+  artistA: "The Weeknd",
+  artistB: "Beyoncé",
+  listeningDecade: 20,
+  topGenre: "R&B",
+  selfAge: 30,
+  selfStarSign: "leo" as const,
+  twinAge: 30,
+  twinStarSign: "leo" as const,
+};
 // Me in Falls Church; my slide says my twin is in Ghent.
 const me = { ...shared, selfCity: fallsChurch, twinCity: ghent };
 // My twin lives in Ghent; their slide labelled me "Washington".

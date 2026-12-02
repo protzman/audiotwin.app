@@ -4,17 +4,34 @@ import type { CardInput, City } from "./schema";
 
 type KeyInput = Pick<
   CardInput,
-  "artistA" | "artistB" | "listeningDecade" | "topGenre" | "selfCity" | "twinCity"
+  | "artistA"
+  | "artistB"
+  | "listeningDecade"
+  | "topGenre"
+  | "selfAge"
+  | "selfStarSign"
+  | "selfCity"
+  | "twinAge"
+  | "twinStarSign"
+  | "twinCity"
 >;
 
 /**
- * The exact string both twins hash: shared slide fields + the (sorted) pair of countries.
- * Cities are NOT in the key — they're matched by proximity in the security rules.
+ * The exact string both twins hash:
+ *   shared slide fields + the two people, each as "age|sign|country", sorted.
+ * My "self" person is my twin's "twin" person and vice versa, so sorting makes both keys equal.
+ * Cities are NOT in the key — Spotify only shows a nearby city, so they're matched by
+ * proximity in the security rules. Ages and signs live only inside this hash (never stored).
  */
 export function canonicalPairString(card: KeyInput): string {
   const shared = SHARED_FIELDS.map((f) => normalizeText(String(card[f])));
-  const countries = [card.selfCity.cc, card.twinCity.cc].map((c) => c.toUpperCase()).sort();
-  return [PAIR_KEY_VERSION, ...shared, ...countries].join("|");
+  const person = (age: number, sign: string, cc: string) =>
+    `${age}|${sign.toLowerCase()}|${cc.toUpperCase()}`;
+  const people = [
+    person(card.selfAge, card.selfStarSign, card.selfCity.cc),
+    person(card.twinAge, card.twinStarSign, card.twinCity.cc),
+  ].sort();
+  return [PAIR_KEY_VERSION, ...shared, ...people].join("|");
 }
 
 /** SHA-256 hex of the canonical string. Both twins compute the same value on their own devices. */

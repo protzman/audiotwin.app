@@ -19,7 +19,7 @@ import {
 import { useAuth } from "@/lib/auth";
 import { db, track } from "@/lib/firebase";
 import { useUserCard } from "@/lib/live";
-import { LISTENING_DECADES } from "@/lib/match/fields";
+import { LISTENING_DECADES, ZODIAC, minimumAge } from "@/lib/match/fields";
 import { loadChunkFor, searchCities } from "@/lib/cities";
 import {
   cardInputSchema,
@@ -39,10 +39,25 @@ type Draft = {
   topGenre: string;
   selfCity?: City;
   twinCity?: City;
+  selfAge: string;
+  selfStarSign?: string;
+  twinAge: string;
+  twinStarSign?: string;
+  ageOk: boolean;
   displayName: string;
 };
 
-const empty: Draft = { artistA: "", artistB: "", topGenre: "", displayName: "" };
+const empty: Draft = {
+  artistA: "",
+  artistB: "",
+  topGenre: "",
+  selfAge: "",
+  twinAge: "",
+  ageOk: false,
+  displayName: "",
+};
+
+const num = (v: string) => (v ? Number(v) : undefined);
 
 function toInput(d: Draft) {
   return cardInputSchema.safeParse({
@@ -52,6 +67,10 @@ function toInput(d: Draft) {
     topGenre: d.topGenre,
     selfCity: d.selfCity,
     twinCity: d.twinCity,
+    selfAge: num(d.selfAge),
+    selfStarSign: d.selfStarSign,
+    twinAge: num(d.twinAge),
+    twinStarSign: d.twinStarSign,
     displayName: d.displayName || undefined,
   });
 }
@@ -77,7 +96,10 @@ export default function Submit() {
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));
   const parsed = toInput(draft);
   const errors = new Set(parsed.success ? [] : parsed.error.issues.map((i) => String(i.path[0])));
+  if (!draft.ageOk) errors.add("ageOk");
   const err = (k: string) => showErrors && errors.has(k);
+  const tooYoung =
+    !!draft.selfCity && !!draft.selfAge && Number(draft.selfAge) < minimumAge(draft.selfCity.cc);
 
   const onOcr = (r: OcrResult, urls: string[]) => {
     setPreviews(urls);
@@ -87,6 +109,8 @@ export default function Submit() {
       artistB: r.fields.artistB ?? d.artistB,
       listeningDecade: r.fields.listeningDecade ?? d.listeningDecade,
       topGenre: r.fields.topGenre ?? d.topGenre,
+      twinAge: r.fields.twin?.age ? String(r.fields.twin.age) : d.twinAge,
+      twinStarSign: r.fields.twin?.starSign ?? d.twinStarSign,
     }));
     setTwinHint(r.fields.twinCityText);
     setTwinFacts(r.fields.twin);
@@ -118,7 +142,7 @@ export default function Submit() {
 
   const review = () => {
     setShowErrors(true);
-    if (!parsed.success) {
+    if (!parsed.success || !draft.ageOk) {
       toast.error("A few fields still need filling in.");
       return;
     }
@@ -135,7 +159,7 @@ export default function Submit() {
       track("card_submitted", { role: res.role });
       if (res.role === "B") {
         track("matched");
-        navigate(`/twin/${res.pairKey}`, { replace: true });
+        void navigate(`/twin/${res.pairKey}`, { replace: true });
       } else void navigate("/me", { replace: true });
     } catch (e) {
       console.error(e);
@@ -262,6 +286,79 @@ export default function Submit() {
           )}
         </div>
 
+        <div className="grid gap-2">
+          <Label>Your twin (from your slide)</Label>
+          <div className="grid grid-cols-2 gap-2">
+            <Input
+              aria-label="Twin's age"
+              inputMode="numeric"
+              placeholder="Age"
+              maxLength={3}
+              className="h-12"
+              value={draft.twinAge}
+              aria-invalid={err("twinAge")}
+              onChange={(e) => set("twinAge", e.target.value.replace(/\D/g, ""))}
+            />
+            <select
+              aria-label="Twin's star sign"
+              value={draft.twinStarSign ?? ""}
+              onChange={(e) => set("twinStarSign", e.target.value || undefined)}
+              className={cn(
+                "h-12 rounded-md border border-input bg-background px-3 text-sm capitalize",
+                err("twinStarSign") && "ring-2 ring-destructive",
+              )}
+            >
+              <option value="">Star sign</option>
+              {ZODIAC.map((z) => (
+                <option key={z} value={z}>
+                  {z}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="grid gap-2">
+          <Label>You</Label>
+          <div className="grid grid-cols-2 gap-2">
+            <Input
+              aria-label="Your age"
+              inputMode="numeric"
+              placeholder="Age"
+              maxLength={3}
+              className="h-12"
+              value={draft.selfAge}
+              aria-invalid={err("selfAge")}
+              onChange={(e) => set("selfAge", e.target.value.replace(/\D/g, ""))}
+            />
+            <select
+              aria-label="Your star sign"
+              value={draft.selfStarSign ?? ""}
+              onChange={(e) => set("selfStarSign", e.target.value || undefined)}
+              className={cn(
+                "h-12 rounded-md border border-input bg-background px-3 text-sm capitalize",
+                err("selfStarSign") && "ring-2 ring-destructive",
+              )}
+            >
+              <option value="">Star sign</option>
+              {ZODIAC.map((z) => (
+                <option key={z} value={z}>
+                  {z}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Your twin's slide shows your age and sign, so this is how we know you're really each
+            other's twin. Only used to compute the match code — never stored.
+          </p>
+          {tooYoung && (
+            <p role="alert" className="text-sm text-destructive">
+              Sorry — you need to be at least {minimumAge(draft.selfCity!.cc)} to use AudioTwin.
+            </p>
+          )}
+        </div>
+
         <div className={cn("grid gap-2", err("selfCity") && "rounded-lg ring-2 ring-destructive")}>
           <CityPicker
             label="Your city"
@@ -287,6 +384,31 @@ export default function Submit() {
             onChange={(e) => set("displayName", e.target.value)}
           />
         </div>
+
+        <label
+          className={cn(
+            "flex items-start gap-3 text-sm",
+            err("ageOk") && "rounded-lg ring-2 ring-destructive",
+          )}
+        >
+          <input
+            type="checkbox"
+            className="mt-0.5 size-5 accent-primary"
+            checked={draft.ageOk}
+            onChange={(e) => set("ageOk", e.target.checked)}
+          />
+          <span>
+            I'm 13 or older (16 or older in the EU, EEA, UK or Switzerland) and agree to the{" "}
+            <a href="/terms" target="_blank" className="underline">
+              Terms
+            </a>{" "}
+            and{" "}
+            <a href="/privacy" target="_blank" className="underline">
+              Privacy Policy
+            </a>
+            .
+          </span>
+        </label>
 
         <Button size="lg" className="h-12 rounded-full font-bold" onClick={review}>
           Review &amp; lock in
@@ -318,11 +440,13 @@ export default function Submit() {
               <dd>{parsed.data.topGenre}</dd>
               <dt className="text-muted-foreground">You</dt>
               <dd>
-                {parsed.data.selfCity.name}, {parsed.data.selfCity.cc}
+                {parsed.data.selfCity.name}, {parsed.data.selfCity.cc} · {parsed.data.selfAge} ·{" "}
+                <span className="capitalize">{parsed.data.selfStarSign}</span>
               </dd>
               <dt className="text-muted-foreground">Twin</dt>
               <dd>
-                {parsed.data.twinCity.name}, {parsed.data.twinCity.cc}
+                {parsed.data.twinCity.name}, {parsed.data.twinCity.cc} · {parsed.data.twinAge} ·{" "}
+                <span className="capitalize">{parsed.data.twinStarSign}</span>
               </dd>
             </dl>
           )}

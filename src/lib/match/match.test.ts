@@ -15,7 +15,17 @@ const ghent: City = { id: 2797656, name: "Gent", cc: "BE", lat: 51.05, lng: 3.72
 const lille: City = { id: 2998324, name: "Lille", cc: "FR", lat: 50.63, lng: 3.06 };
 const brussels: City = { id: 2800866, name: "Brussels", cc: "BE", lat: 50.85, lng: 4.35 };
 
-const shared = { artistA: "The Weeknd", artistB: "Beyoncé", listeningDecade: 20, topGenre: "R&B" };
+// Same age/sign on both sides keeps the city-focused tests simple; mirroring is tested separately.
+const shared = {
+  artistA: "The Weeknd",
+  artistB: "Beyoncé",
+  listeningDecade: 20,
+  topGenre: "R&B",
+  selfAge: 30,
+  selfStarSign: "leo" as const,
+  twinAge: 30,
+  twinStarSign: "leo" as const,
+};
 
 describe("normalizeText", () => {
   it.each([
@@ -42,6 +52,10 @@ describe("pair key", () => {
       artistB: "BEYONCE",
       listeningDecade: 20,
       topGenre: "r & b",
+      selfAge: 30,
+      selfStarSign: "leo",
+      twinAge: 30,
+      twinStarSign: "leo",
       selfCity: lisbon,
       twinCity: austin,
     });
@@ -75,7 +89,7 @@ describe("pair key", () => {
 
   it("has a stable canonical form", () => {
     expect(canonicalPairString({ ...shared, selfCity: lisbon, twinCity: austin })).toBe(
-      "audiotwin-v2|weeknd|beyonce|20|r and b|PT|US",
+      "audiotwin-v3|weeknd|beyonce|20|r and b|30|leo|PT|30|leo|US",
     );
   });
 });
@@ -95,6 +109,41 @@ describe("isNear (keep in sync with near() in firestore.rules)", () => {
   });
 });
 
+describe("mirrored age + star sign", () => {
+  // Me: 29, Scorpio, Falls Church. My slide: twin is 34, Capricorn, Ghent.
+  const me = {
+    ...shared,
+    selfAge: 29,
+    selfStarSign: "scorpio" as const,
+    selfCity: fallsChurch,
+    twinAge: 34,
+    twinStarSign: "capricorn" as const,
+    twinCity: ghent,
+  };
+  const mirror = {
+    ...shared,
+    selfAge: 34,
+    selfStarSign: "capricorn" as const,
+    selfCity: ghent,
+    twinAge: 29,
+    twinStarSign: "scorpio" as const,
+    twinCity: washington,
+  };
+  it("gives both twins the same key", async () => {
+    expect(await computePairKey(mirror)).toBe(await computePairKey(me));
+  });
+  it("differs when the twin's slide shows a different age or sign for me", async () => {
+    const base = await computePairKey(me);
+    expect(await computePairKey({ ...mirror, twinAge: 30 })).not.toBe(base);
+    expect(await computePairKey({ ...mirror, twinStarSign: "libra" as const })).not.toBe(base);
+  });
+  it("differs when someone copies my slide instead of mirroring it", async () => {
+    expect(await computePairKey({ ...me, selfCity: ghent, twinCity: fallsChurch })).not.toBe(
+      await computePairKey(me),
+    );
+  });
+});
+
 describe("cardInputSchema", () => {
   const valid = { ...shared, selfCity: austin, twinCity: lisbon };
   it("accepts a valid card", () => expect(cardInputSchema.safeParse(valid).success).toBe(true));
@@ -106,4 +155,14 @@ describe("cardInputSchema", () => {
     expect(
       cardInputSchema.safeParse({ ...valid, selfCity: { ...austin, cc: "USA" } }).success,
     ).toBe(false));
+  it("enforces 13+ in the US and 16+ in the EU", () => {
+    expect(cardInputSchema.safeParse({ ...valid, selfAge: 13 }).success).toBe(true);
+    expect(cardInputSchema.safeParse({ ...valid, selfAge: 12 }).success).toBe(false);
+    expect(cardInputSchema.safeParse({ ...valid, selfAge: 15, selfCity: ghent }).success).toBe(
+      false,
+    );
+    expect(cardInputSchema.safeParse({ ...valid, selfAge: 16, selfCity: ghent }).success).toBe(
+      true,
+    );
+  });
 });
