@@ -19,8 +19,15 @@ import {
 import { useAuth } from "@/lib/auth";
 import { db, track } from "@/lib/firebase";
 import { useUserCard } from "@/lib/live";
-import { LISTENING_DECADES, ZODIAC } from "@/lib/match/fields";
-import { cardInputSchema, type CardInput, type City, type OcrResult } from "@/lib/match/schema";
+import { LISTENING_DECADES } from "@/lib/match/fields";
+import { loadChunkFor, searchCities } from "@/lib/cities";
+import {
+  cardInputSchema,
+  type CardInput,
+  type City,
+  type OcrResult,
+  type TwinFacts,
+} from "@/lib/match/schema";
 import { submitCard } from "@/lib/match/submit";
 import { PREVIEW, previewSubmit } from "@/lib/preview";
 import { cn } from "@/lib/utils";
@@ -30,14 +37,12 @@ type Draft = {
   artistB: string;
   listeningDecade?: number;
   topGenre: string;
-  starSign?: string;
-  joinYear?: string;
   selfCity?: City;
   twinCity?: City;
   displayName: string;
 };
 
-const empty: Draft = { artistA: "", artistB: "", topGenre: "", joinYear: "", displayName: "" };
+const empty: Draft = { artistA: "", artistB: "", topGenre: "", displayName: "" };
 
 function toInput(d: Draft) {
   return cardInputSchema.safeParse({
@@ -45,8 +50,6 @@ function toInput(d: Draft) {
     artistB: d.artistB,
     listeningDecade: d.listeningDecade,
     topGenre: d.topGenre,
-    starSign: d.starSign || undefined,
-    joinYear: d.joinYear ? Number(d.joinYear) : undefined,
     selfCity: d.selfCity,
     twinCity: d.twinCity,
     displayName: d.displayName || undefined,
@@ -60,12 +63,13 @@ export default function Submit() {
   const [step, setStep] = useState<"upload" | "review">("upload");
   const [draft, setDraft] = useState<Draft>(empty);
   const [twinHint, setTwinHint] = useState<string>();
-  const [preview, setPreview] = useState<string>();
+  const [previews, setPreviews] = useState<string[]>([]);
+  const [twinFacts, setTwinFacts] = useState<TwinFacts>();
   const [confirming, setConfirming] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
 
-  useEffect(() => () => void (preview && URL.revokeObjectURL(preview)), [preview]);
+  useEffect(() => () => previews.forEach((u) => URL.revokeObjectURL(u)), [previews]);
 
   if (card.loading) return <Page center>Loading…</Page>;
   if (card.data) return <Navigate to="/me" replace />;
@@ -75,19 +79,41 @@ export default function Submit() {
   const errors = new Set(parsed.success ? [] : parsed.error.issues.map((i) => String(i.path[0])));
   const err = (k: string) => showErrors && errors.has(k);
 
-  const onOcr = (r: OcrResult, url: string) => {
-    setPreview(url);
+  const onOcr = (r: OcrResult, urls: string[]) => {
+    setPreviews(urls);
     setDraft((d) => ({
       ...d,
       artistA: r.fields.artistA ?? d.artistA,
       artistB: r.fields.artistB ?? d.artistB,
       listeningDecade: r.fields.listeningDecade ?? d.listeningDecade,
       topGenre: r.fields.topGenre ?? d.topGenre,
-      starSign: r.fields.starSign ?? d.starSign,
-      joinYear: r.fields.joinYear ? String(r.fields.joinYear) : d.joinYear,
     }));
     setTwinHint(r.fields.twinCityText);
+    setTwinFacts(r.fields.twin);
     setStep("review");
+    // "Ghent, Belgium" → pick the best city match automatically (the user can change it).
+    const place = r.fields.twinCityText;
+    if (place)
+      void loadChunkFor(place)
+        .then((entries) => {
+          const [best] = entries ? searchCities(place, entries, 1) : [];
+          if (best)
+            setDraft((d) =>
+              d.twinCity
+                ? d
+                : {
+                    ...d,
+                    twinCity: {
+                      id: best.id,
+                      name: best.name,
+                      cc: best.cc,
+                      lat: best.lat,
+                      lng: best.lng,
+                    },
+                  },
+            );
+        })
+        .catch(() => {});
   };
 
   const review = () => {
@@ -138,17 +164,41 @@ export default function Submit() {
         you lock it in, it can't be changed.
       </p>
 
-      {preview && (
-        <img
-          src={preview}
-          alt="Your slide"
-          className="mt-4 max-h-64 w-full rounded-2xl border border-border object-contain"
-        />
+      {previews.length > 0 && (
+        <div className="mt-4 flex gap-2 overflow-x-auto">
+          {previews.map((u) => (
+            <img
+              key={u}
+              src={u}
+              alt="Your screenshot"
+              className="h-48 shrink-0 rounded-xl border border-border object-contain"
+            />
+          ))}
+        </div>
+      )}
+
+      {twinFacts && (
+        <div className="mt-4 rounded-2xl border border-border bg-card/70 p-4 text-sm backdrop-blur">
+          <p className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
+            Your slide says your twin is
+          </p>
+          <p className="mt-1">
+            {[
+              twinFacts.age && `${twinFacts.age} years old`,
+              twinFacts.starSign &&
+                twinFacts.starSign[0].toUpperCase() + twinFacts.starSign.slice(1),
+              twinFacts.listens && `usually listens in the ${twinFacts.listens.toLowerCase()}`,
+              twinFacts.joined && `joined ${twinFacts.joined}`,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        </div>
       )}
 
       <div className="mt-6 grid gap-5 rounded-3xl border border-border bg-card/80 p-5 backdrop-blur">
         <div className="grid gap-2">
-          <Label>You two go from…</Label>
+          <Label>You two hop from…</Label>
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <Input
               placeholder="Artist A"
@@ -225,52 +275,18 @@ export default function Submit() {
           </p>
         </div>
 
-        <details className="group">
-          <summary className="cursor-pointer text-sm text-muted-foreground">
-            Optional: star sign, join year, display name
-          </summary>
-          <div className="mt-4 grid gap-4">
-            <div className="grid gap-2">
-              <Label>Star sign</Label>
-              <div className="flex flex-wrap gap-1.5">
-                {ZODIAC.map((z) => (
-                  <Button
-                    key={z}
-                    type="button"
-                    size="sm"
-                    variant={draft.starSign === z ? "default" : "outline"}
-                    className="rounded-full capitalize"
-                    onClick={() => set("starSign", draft.starSign === z ? undefined : z)}
-                  >
-                    {z}
-                  </Button>
-                ))}
-              </div>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="year">Joined Spotify in</Label>
-              <Input
-                id="year"
-                inputMode="numeric"
-                placeholder="e.g. 2014"
-                maxLength={4}
-                value={draft.joinYear}
-                aria-invalid={err("joinYear")}
-                onChange={(e) => set("joinYear", e.target.value.replace(/\D/g, ""))}
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="name">Display name (only shown if you choose to reveal it)</Label>
-              <Input
-                id="name"
-                placeholder="Anonymous"
-                maxLength={40}
-                value={draft.displayName}
-                onChange={(e) => set("displayName", e.target.value)}
-              />
-            </div>
-          </div>
-        </details>
+        <div className="grid gap-2">
+          <Label htmlFor="name">
+            Display name (optional — only shown if you choose to reveal it)
+          </Label>
+          <Input
+            id="name"
+            placeholder="Anonymous"
+            maxLength={40}
+            value={draft.displayName}
+            onChange={(e) => set("displayName", e.target.value)}
+          />
+        </div>
 
         <Button size="lg" className="h-12 rounded-full font-bold" onClick={review}>
           Review &amp; lock in

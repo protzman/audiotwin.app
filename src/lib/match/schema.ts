@@ -30,27 +30,31 @@ export const cardInputSchema = z.object({
 });
 export type CardInput = z.infer<typeof cardInputSchema>;
 
-/** Partial card produced by OCR, with 0–1 confidence per field found. */
+/** What the "Your audio twin is close to …" slide says about the twin. Display-only for now. */
+export type TwinFacts = {
+  age?: number;
+  starSign?: (typeof ZODIAC)[number];
+  listens?: string; // e.g. "Afternoon"
+  joined?: string; // e.g. "October 2024"
+};
+
+export type OcrField =
+  | "artistA"
+  | "artistB"
+  | "listeningDecade"
+  | "topGenre"
+  | "twinCityText"
+  | "twinAge"
+  | "twinStarSign"
+  | "twinListens"
+  | "twinJoined";
+
+/** Fields read from one or more Wrapped screenshots, with 0–1 confidence per field found. */
 export type OcrResult = {
-  fields: Partial<
-    Pick<
-      CardInput,
-      "artistA" | "artistB" | "listeningDecade" | "topGenre" | "starSign" | "joinYear"
-    >
-  > & {
+  fields: Partial<Pick<CardInput, "artistA" | "artistB" | "listeningDecade" | "topGenre">> & {
     twinCityText?: string;
+    twin?: TwinFacts;
   };
-  confidence: Partial<
-    Record<
-      | "artistA"
-      | "artistB"
-      | "listeningDecade"
-      | "topGenre"
-      | "starSign"
-      | "joinYear"
-      | "twinCityText",
-      number
-    >
-  >;
+  confidence: Partial<Record<OcrField, number>>;
   rawText: string;
 };
