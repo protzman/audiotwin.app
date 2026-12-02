@@ -25,6 +25,8 @@ export type ChatRoomProps = {
   pairKey: string;
   uid: string;
   twinName: string;
+  /** Shown under the name, e.g. "Falls Church ⟷ Gent". */
+  subtitle?: string;
   status: PairDoc["status"];
 };
 const icebreakers = [
@@ -38,7 +40,7 @@ export default function ChatRoom(props: ChatRoomProps) {
   return <Room key={`${props.pairKey}:${props.uid}`} {...props} />;
 }
 
-function Room({ pairKey, uid, twinName, status }: ChatRoomProps) {
+function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [loaded, setLoaded] = useState(false);
@@ -104,12 +106,9 @@ function Room({ pairKey, uid, twinName, status }: ChatRoomProps) {
       className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-1 flex-col overflow-hidden rounded-t-2xl border border-b-0 border-white/10 bg-zinc-950/80 text-zinc-100 backdrop-blur-md md:rounded-2xl md:border-b"
     >
       <header className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4">
-        <div className="flex size-12 items-center justify-center rounded-2xl bg-lime-300/10 text-lime-300">
-          <Sparkles />
-        </div>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-lime-300">Same sound. New connection.</p>
           <h1 className="truncate text-xl font-bold">{twinName}</h1>
+          {subtitle && <p className="truncate text-sm text-lime-300">{subtitle}</p>}
         </div>
         <Button
           variant="ghost"

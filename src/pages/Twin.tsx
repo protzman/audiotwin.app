@@ -37,16 +37,14 @@ export default function Twin() {
   return (
     <Page bare wide map={{ state: "connected", self: me.data.selfGeo, twin: me.data.twinGeo }}>
       <div className="grid h-[calc(100dvh-3.5rem)] min-h-0 gap-4 md:grid-cols-[1fr_20rem] md:pb-4">
-        <div className="flex min-h-0 flex-col">
-          <div className="py-3">
-            <p className="font-mono text-sm font-semibold text-primary">
-              {me.data.selfGeo.name} ⟷ {me.data.twinGeo.name}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {p.artistA} → {p.artistB} · {p.listeningDecade}s · {p.topGenre}
-            </p>
-          </div>
-          <ChatRoom pairKey={pairKey!} uid={uid} twinName={twinName} status={p.status} />
+        <div className="flex min-h-0 flex-col md:pt-3">
+          <ChatRoom
+            pairKey={pairKey!}
+            uid={uid}
+            twinName={twinName}
+            subtitle={`${me.data.selfGeo.name} ⟷ ${me.data.twinGeo.name}`}
+            status={p.status}
+          />
         </div>
         <aside className="hidden content-start gap-4 py-3 md:grid">
           <NameSettings uid={uid} card={me.data} />
