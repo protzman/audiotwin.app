@@ -37,7 +37,7 @@ export default function Page({
           : "min-h-dvh",
       )}
     >
-      <header className="flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
+      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-border/40 bg-background/55 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2 backdrop-blur-md">
         <Link to="/" className="font-mono text-lg font-bold tracking-tight">
           audio<span className="text-primary">twin</span>
         </Link>
