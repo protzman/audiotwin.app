@@ -7,7 +7,7 @@ import {
   type DocumentReference,
   type Firestore,
 } from "firebase/firestore";
-import { computePairKey, joinKeys, slotIds } from "./pairKey";
+import { computePairKey, pairDocId } from "./pairKey";
 import { cardInputSchema, citySchema, type CardInput } from "./schema";
 import type { UserDoc } from "./types";
 
@@ -24,12 +24,11 @@ function isRuleRejection(e: unknown) {
 
 /**
  * Lock in the user's card and pair them. The Firestore rules decide what is allowed.
- * Cards with the same shared fields + country pair share a key; up to PAIR_SLOTS different
- * twin pairs can use that key, one per slot. In order:
- *  1. join any waiting slot whose creator is my mirror (cities within ~100 km)  → role "B"
- *  2. otherwise create the first free slot                                        → role "A"
- *  3. if a slot was taken mid-way (my twin raced me), retry joining it            → role "B"
- *  4. otherwise every slot is taken                                               → role "conflict"
+ * Both twins hash the same details into the same key, and each key is one pair row:
+ *  1. join the row if my twin is already waiting there (cities within ~100 km)  → role "B"
+ *  2. otherwise create it and wait                                                → role "A"
+ *  3. if it was created mid-way (my twin raced me), join it                       → role "B"
+ *  4. otherwise the row belongs to someone else                                   → role "conflict"
  * Every path writes users/{uid} exactly once, so a card can never be resubmitted.
  */
 /** The part of a write batch submitCard needs: the SDK's writeBatch, or restBatch in the app. */
@@ -54,10 +53,7 @@ export async function submitCard(
     return { role: d.role, pairKey: d.pairKey, alreadySubmitted: true };
   }
 
-  // New pairs use the exact v5 key; joining also tries legacy keys and ±1-year age variants.
-  const key = await computePairKey(input);
-  const slots = slotIds(key);
-  const joinable = (await joinKeys(input)).flatMap(slotIds);
+  const id = pairDocId(await computePairKey(input));
   const selfGeo = citySchema.parse(input.selfCity);
   const twinGeo = citySchema.parse(input.twinCity);
 
@@ -70,19 +66,18 @@ export async function submitCard(
     createdAt: serverTimestamp(),
   });
 
-  /** Run a write: true if it committed, false if the rules rejected it, "retry" on contention. */
-  const attempt = async (write: () => Promise<void>): Promise<boolean | "retry"> => {
+  /** Run a write: true if it committed, false if the rules rejected it. */
+  const attempt = async (write: () => Promise<void>): Promise<boolean> => {
     try {
       await write();
       return true;
     } catch (e) {
-      if ((e as { code?: unknown }).code === "aborted") return "retry";
       if (isRuleRejection(e)) return false;
       throw e;
     }
   };
 
-  const join = (id: string) =>
+  const join = () =>
     attempt(async () => {
       const b = newBatch();
       b.set(userRef, card(id, "B"));
@@ -94,7 +89,7 @@ export async function submitCard(
       await b.commit();
     });
 
-  const create = (id: string) =>
+  const create = () =>
     attempt(async () => {
       const b = newBatch();
       b.set(userRef, card(id, "A"));
@@ -114,25 +109,13 @@ export async function submitCard(
       await b.commit();
     });
 
-  // Try every join at once (in the app these are parallel HTTPS requests, see restBatch.ts).
-  // The rules let at most one succeed: each needs me to have no card yet. Any that lost to
-  // contention on my own card are retried one by one before falling back to creating a slot.
-  const joined = await Promise.all(joinable.map(join));
-  let hit = joinable.find((_, i) => joined[i] === true);
-  for (const [i, id] of joinable.entries()) {
-    if (hit) break;
-    if (joined[i] === "retry" && (await join(id)) === true) hit = id;
-  }
-  if (hit) return { role: "B", pairKey: hit, alreadySubmitted: false };
-
-  for (const slot of slots) {
-    if ((await create(slot)) === true) return { role: "A", pairKey: slot, alreadySubmitted: false };
-    // The slot was just taken — possibly by my twin submitting at the same moment. Try it again.
-    if ((await join(slot)) === true) return { role: "B", pairKey: slot, alreadySubmitted: false };
-  }
+  if (await join()) return { role: "B", pairKey: id, alreadySubmitted: false };
+  if (await create()) return { role: "A", pairKey: id, alreadySubmitted: false };
+  // The row was just created, possibly by my twin locking in at the same moment.
+  if (await join()) return { role: "B", pairKey: id, alreadySubmitted: false };
 
   const b = newBatch();
-  b.set(userRef, card(slots[0], "conflict"));
+  b.set(userRef, card(id, "conflict"));
   await b.commit();
-  return { role: "conflict", pairKey: slots[0], alreadySubmitted: false };
+  return { role: "conflict", pairKey: id, alreadySubmitted: false };
 }

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { City } from "./schema";
 
 // In-memory stand-in for Firestore that applies the same decisions as firestore.rules:
-// one card per user, creates only into empty slots, joins only into waiting pairs whose
+// one card per user, creates only into empty pair rows, joins only into waiting pairs whose
 // creator is my mirror (cities near each other). Batches are atomic.
 const store = new Map<string, Record<string, unknown>>();
 let denyNextJoin = 0;
@@ -96,7 +96,7 @@ describe("submitCard", () => {
     denyNextJoin = 0;
   });
 
-  it("first person creates slot 0 and waits as A", async () => {
+  it("first person creates the pair row and waits as A", async () => {
     const r = await submitCard(db, "me", me);
     expect(r).toMatchObject({ role: "A", alreadySubmitted: false });
     expect(r.pairKey).toMatch(/^[0-9a-f]{64}-0$/);
@@ -116,86 +116,19 @@ describe("submitCard", () => {
     expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
   });
 
-  it("joins a waiting card created with a legacy (v3, order-sensitive) key, in either order", async () => {
-    const { computePairKey } = await import("./pairKey");
-    for (const [i, flipped] of [false, true].entries()) {
-      store.clear();
-      const legacy = `${await computePairKey(me, "v3")}-0`;
-      store.set(`users/old${i}`, { pairKey: legacy, role: "A" });
-      store.set(`pairs/${legacy}`, {
-        memberA: `old${i}`,
-        memberB: null,
-        aSelfGeo: me.selfCity,
-        aTwinGeo: me.twinCity,
-        status: "waiting",
-      });
-      const t = flipped ? { ...twin, artistA: me.artistB, artistB: me.artistA } : twin;
-      const r = await submitCard(db, `new${i}`, t);
-      expect(r).toMatchObject({ role: "B", pairKey: legacy });
-    }
-  });
-
-  it("joins a waiting v4 card (genre-hashed) when the same genre is entered", async () => {
-    const { computePairKey } = await import("./pairKey");
-    const legacy = `${await computePairKey(me, "v4")}-0`;
-    store.set("users/old", { pairKey: legacy, role: "A" });
-    store.set(`pairs/${legacy}`, {
-      memberA: "old",
-      memberB: null,
-      aSelfGeo: me.selfCity,
-      aTwinGeo: me.twinCity,
-      status: "waiting",
-    });
-    const r = await submitCard(db, "new", { ...twin, topGenre: "r & b" });
-    expect(r).toMatchObject({ role: "B", pairKey: legacy });
-  });
-
-  it("without a genre, skips legacy keys and waits under the v5 key", async () => {
-    const { computePairKey } = await import("./pairKey");
-    const legacy = `${await computePairKey(me, "v4")}-0`;
-    store.set(`pairs/${legacy}`, {
-      memberA: "old",
-      memberB: null,
-      aSelfGeo: me.selfCity,
-      aTwinGeo: me.twinCity,
-      status: "waiting",
-    });
-    const r = await submitCard(db, "new", { ...twin, topGenre: "" });
-    expect(r.role).toBe("A");
-    expect(r.pairKey).toBe(`${await computePairKey(twin)}-0`);
-  });
-
   it("matches twins who typed different genres, or none (genre isn't in the v5 key)", async () => {
     const a = await submitCard(db, "me", { ...me, topGenre: "Hiphop" });
     const b = await submitCard(db, "twin", { ...twin, topGenre: "" });
     expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
   });
 
-  it("matches when I've had a birthday since Wrapped (I type one higher than their slide)", async () => {
-    const a = await submitCard(db, "me", me);
-    const b = await submitCard(db, "twin", { ...twin, selfAge: twin.selfAge + 1 });
-    expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
-  });
-
-  it("matches when the waiting twin typed their own age one higher", async () => {
-    const a = await submitCard(db, "me", { ...me, selfAge: me.selfAge + 1 });
-    const b = await submitCard(db, "twin", twin);
-    expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
-  });
-
-  it("matches when both had a birthday since Wrapped", async () => {
-    const a = await submitCard(db, "me", { ...me, selfAge: me.selfAge + 1 });
-    const b = await submitCard(db, "twin", { ...twin, selfAge: twin.selfAge + 1 });
-    expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
-  });
-
-  it("does not match ages two years off, or one year off in the other direction", async () => {
+  it("needs the exact ages: one year off is a different row", async () => {
     await submitCard(db, "me", me);
-    expect((await submitCard(db, "t2", { ...twin, selfAge: twin.selfAge + 2 })).role).toBe("A");
-    expect((await submitCard(db, "t3", { ...twin, selfAge: twin.selfAge - 1 })).role).toBe("A");
+    expect((await submitCard(db, "t1", { ...twin, selfAge: twin.selfAge + 1 })).role).toBe("A");
+    expect((await submitCard(db, "t2", { ...twin, selfAge: twin.selfAge - 1 })).role).toBe("A");
   });
 
-  it("creates new pairs under the exact key, never an age variant", async () => {
+  it("creates the pair row under the exact key", async () => {
     const { computePairKey } = await import("./pairKey");
     const r = await submitCard(db, "me", me);
     expect(r.pairKey).toBe(`${await computePairKey(me)}-0`);
@@ -208,43 +141,31 @@ describe("submitCard", () => {
     expect(a).toMatchObject({ role: "B", pairKey: b.pairKey });
   });
 
-  it("a different pair with the same artists and countries gets its own slot", async () => {
+  it("a different pair with identical details gets the seat-taken card", async () => {
     await submitCard(db, "me", me);
-    // Seattle ↔ Antwerp: same shared fields, same countries, different cities.
+    // Seattle ↔ Antwerp: same shared fields, same countries, different cities. One row per key.
     const other = await submitCard(db, "s", { ...shared, selfCity: seattle, twinCity: antwerp });
-    expect(other.role).toBe("A");
-    expect(other.pairKey.endsWith("-1")).toBe(true);
-    // Their twin finds slot 1; mine still finds slot 0.
-    const otherTwin = await submitCard(db, "a", {
-      ...shared,
-      selfCity: antwerp,
-      twinCity: seattle,
-    });
-    expect(otherTwin).toMatchObject({ role: "B", pairKey: other.pairKey });
+    expect(other.role).toBe("conflict");
+    // My real twin still finds my card.
     const myTwin = await submitCard(db, "twin", twin);
     expect(myTwin.role).toBe("B");
     expect(myTwin.pairKey.endsWith("-0")).toBe(true);
   });
 
   it("does not match cities that are too far apart", async () => {
-    await submitCard(db, "me", me);
+    const mine = await submitCard(db, "me", me);
     const far = await submitCard(db, "x", { ...shared, selfCity: liege, twinCity: seattle });
-    expect(far.role).toBe("A"); // new slot, not joined to mine
+    expect(far.role).toBe("conflict");
+    expect(store.get(`pairs/${mine.pairKey}`)).toMatchObject({ memberA: "me", memberB: null });
   });
 
-  it("a third look-alike after the pair is full gets a new slot, not a seat", async () => {
+  it("a third look-alike after the pair is full gets the seat-taken card", async () => {
     const a = await submitCard(db, "me", me);
     await submitCard(db, "twin", twin);
     const c = await submitCard(db, "copycat", twin);
-    expect(c.pairKey).not.toBe(a.pairKey);
+    expect(c.role).toBe("conflict");
     expect(store.get(`pairs/${a.pairKey}`)).toMatchObject({ memberA: "me", memberB: "twin" });
-  });
-
-  it("gets a conflict card when every slot is taken", async () => {
-    for (let i = 0; i < 5; i++) await submitCard(db, `u${i}`, me);
-    const r = await submitCard(db, "late", { ...shared, selfCity: seattle, twinCity: liege });
-    expect(r.role).toBe("conflict");
-    expect(store.get("users/late")).toMatchObject({ role: "conflict" });
+    expect(store.get("users/copycat")).toMatchObject({ role: "conflict" });
   });
 
   it("returns the existing card instead of resubmitting", async () => {

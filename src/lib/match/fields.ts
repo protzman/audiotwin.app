@@ -30,17 +30,6 @@ export const SHARED_FIELDS = (Object.keys(FIELD_ROLES) as FieldName[]).filter(
 /** Bump if normalization or the hashed fields change, so old and new keys never collide. */
 export const PAIR_KEY_VERSION = "audiotwin-v5";
 /**
- * Older key formats that waiting cards may still use. Both also hashed the top genre.
- * v4: 2 Dec 2026 ~12:40 ET until v5 (artist order ignored).
- * v3: before ~12:40 ET on 2 Dec 2026 (artist order mattered).
- */
-export const LEGACY_PAIR_KEY_VERSIONS = { v4: "audiotwin-v4", v3: "audiotwin-v3" } as const;
-export type PairKeyVersion = "v5" | keyof typeof LEGACY_PAIR_KEY_VERSIONS;
-
-/** Pairs sharing a key are disambiguated into numbered slots: pairs/{key}-0 … pairs/{key}-{PAIR_SLOTS-1}. */
-export const PAIR_SLOTS = 5;
-
-/**
  * Cities are matched by proximity, not exact id, because Spotify may label you by a nearby
  * bigger city (Falls Church → Washington). Keep these numbers identical to `near()` in firestore.rules.
  */

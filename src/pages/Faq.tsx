@@ -59,9 +59,9 @@ const FAQ: QA[] = [
     q: "Which age should I enter?",
     a: (
       <>
-        Your age as Spotify has it, on the day Wrapped came out (Dec 3). If you've had a birthday
-        since, don't worry — we allow for a one-year difference. If you gave Spotify a made-up
-        birthday, enter that age and star sign instead, since that's what your twin's slide shows.
+        Your age on Dec 2, the day before Wrapped came out. If you've had a birthday since, still
+        enter the age you were on Dec 2, because that's what your twin's slide shows and it has to
+        match exactly. If you gave Spotify a made-up birthday, enter that age and star sign.
       </>
     ),
   },

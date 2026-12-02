@@ -292,9 +292,7 @@ export default function Submit() {
             aria-invalid={err("topGenre")}
             onChange={(e) => set("topGenre", e.target.value)}
           />
-          <p className="text-sm text-muted-foreground">
-            Optional. Helps you find twins who joined before Dec 3.
-          </p>
+          <p className="text-sm text-muted-foreground">Optional.</p>
         </div>
 
         <SectionTitle className="mt-3">Your twin</SectionTitle>
@@ -334,14 +332,14 @@ export default function Submit() {
 
         <SectionTitle className="mt-3">About you</SectionTitle>
         <p className="-mt-3 text-sm text-muted-foreground">
-          Use your age and sign as Spotify has them. They're never stored.{" "}
+          Use your age on Dec 2, even if you've had a birthday since. Never stored.{" "}
           <a href="/faq" target="_blank" className="underline">
             How matching works
           </a>
         </p>
         <div className="grid grid-cols-2 gap-3">
           <div className="grid gap-2">
-            <Label htmlFor="self-age">Your age</Label>
+            <Label htmlFor="self-age">Your age on Dec 2</Label>
             <Input
               id="self-age"
               inputMode="numeric"

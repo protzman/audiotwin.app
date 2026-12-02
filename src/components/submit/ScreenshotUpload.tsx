@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
 import { track } from "@/lib/analytics";
 import type { OcrResult } from "@/lib/match/schema";
@@ -121,11 +122,10 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
               Reading {files.length} screenshot{files.length > 1 ? "s" : ""} on your device…{" "}
               {Math.round(progress * 100)}%
             </p>
-            <progress
+            <Progress
               aria-label="Reading screenshots"
-              value={progress}
-              max={1}
-              className="h-3 w-full accent-lime-300"
+              value={Math.round(progress * 100)}
+              className="h-3"
             />
             <p className="text-xs text-zinc-500">
               First time takes a little longer while the reader downloads.

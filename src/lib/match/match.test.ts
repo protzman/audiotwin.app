@@ -110,16 +110,6 @@ describe("pair key", () => {
       "audiotwin-v5|beyonce|weeknd|20|30|leo|PT|30|leo|US",
     );
   });
-
-  it("keeps the legacy v4 and v3 forms byte-for-byte (waiting cards depend on them)", () => {
-    const card = { ...shared, selfCity: lisbon, twinCity: austin };
-    expect(canonicalPairString(card, "v4")).toBe(
-      "audiotwin-v4|beyonce|weeknd|20|r and b|30|leo|PT|30|leo|US",
-    );
-    expect(canonicalPairString(card, "v3")).toBe(
-      "audiotwin-v3|weeknd|beyonce|20|r and b|30|leo|PT|30|leo|US",
-    );
-  });
 });
 
 describe("isNear (keep in sync with near() in firestore.rules)", () => {

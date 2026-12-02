@@ -89,6 +89,8 @@ export default function Me() {
     );
   }
 
+  if (needsReentry(c.createdAt)) return <Reenter />;
+
   return (
     <Page map={{ state: "waiting", self: c.selfGeo, twin: c.twinGeo }}>
       <section className="flex min-h-[55dvh] flex-col justify-end pb-6">
@@ -99,7 +101,6 @@ export default function Me() {
         <p className="mt-3 text-muted-foreground">
           You can leave this page. Your chat opens as soon as they lock in a matching card.
         </p>
-        <UpgradeBanner createdAt={c.createdAt} />
       </section>
 
       <div className="grid gap-4">
@@ -152,42 +153,33 @@ function Conflict({ uid, pairKey }: { uid: string; pairKey: string }) {
   );
 }
 
-/** Cards created before the v5 match key went live (3:16 PM ET, 2 Dec 2026, plus slack for
- *  tabs still running the old app) were hashed with the genre and may be missed by new twins. */
-const V5_LIVE_MS = Date.parse("2026-12-02T20:45:00Z");
-const UPGRADE_DISMISSED = "audiotwin-upgrade-dismissed";
+/** Matching moved to one exact row per twin pair (no age or old-format variations) at this
+ *  time. Waiting cards from before it must be entered again so new twins land on the same row. */
+const ONE_ROW_LIVE_MS = Date.parse("2026-12-02T22:18:00Z");
+const needsReentry = (createdAt?: { toMillis(): number } | null) =>
+  !!createdAt && createdAt.toMillis() < ONE_ROW_LIVE_MS;
 
-/** Dismissible nudge for pre-v5 cards to re-enter their card under the improved matching. */
-function UpgradeBanner({ createdAt }: { createdAt?: { toMillis(): number } | null }) {
-  const [hidden, setHidden] = useState(() => localStorage.getItem(UPGRADE_DISMISSED) === "1");
+/** Blocks the waiting screen for older cards until they're entered again. */
+function Reenter() {
   const [open, setOpen] = useState(false);
-  if (hidden || !createdAt || createdAt.toMillis() >= V5_LIVE_MS) return null;
-  const dismiss = () => {
-    localStorage.setItem(UPGRADE_DISMISSED, "1");
-    setHidden(true);
-  };
   return (
-    <>
-      <div
-        role="status"
-        className="mt-4 rounded-2xl border border-lime-300/40 bg-lime-300/10 p-4 text-sm backdrop-blur"
+    <Page center>
+      <p className="font-mono text-sm font-semibold text-primary">Matching update</p>
+      <h1 className="mt-3 text-3xl font-black text-balance">Please enter your card again.</h1>
+      <p className="mt-3 text-muted-foreground">
+        We made matching simpler and more exact, so your twin can find you right away. Re-enter your
+        card once to keep waiting for them. Use your age on Dec 2, even if you've had a birthday
+        since.
+      </p>
+      <Button
+        size="lg"
+        className="mt-6 h-12 w-full rounded-full font-bold"
+        onClick={() => setOpen(true)}
       >
-        <p className="font-semibold text-lime-200">We've improved matching</p>
-        <p className="mt-1 text-muted-foreground">
-          Your card was made with our earlier matching. Re-enter it so new twins can find you. It
-          only takes a minute.
-        </p>
-        <div className="mt-3 flex gap-2">
-          <Button size="sm" onClick={() => setOpen(true)}>
-            Update my card
-          </Button>
-          <Button size="sm" variant="ghost" onClick={dismiss}>
-            Not now
-          </Button>
-        </div>
-      </div>
+        Re-enter my card
+      </Button>
       <StartOverDialog open={open} onOpenChange={setOpen} />
-    </>
+    </Page>
   );
 }
 
