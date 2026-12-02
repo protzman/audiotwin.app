@@ -3,6 +3,7 @@ import Page from "@/components/Page";
 import ChatRoom from "@/components/chat/ChatRoom";
 import AdSlot from "@/components/ads/AdSlot";
 import NameSettings from "@/components/NameSettings";
+import TipLink from "@/components/TipLink";
 import NotFound from "@/pages/NotFound";
 import { useAuth } from "@/lib/auth";
 import { AD_SLOTS } from "@/lib/ads";
@@ -50,6 +51,7 @@ export default function Twin() {
         <aside className="hidden content-start gap-4 py-3 md:grid">
           <NameSettings uid={uid} card={me.data} />
           <AdSlot slot={AD_SLOTS.chat} />
+          <TipLink variant="card" />
         </aside>
       </div>
     </Page>

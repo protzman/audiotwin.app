@@ -32,5 +32,6 @@ City data: put GeoNames `cities1000.txt` + `admin1CodesASCII.txt` in `scripts/da
 5. Apple: Services ID + key in the Apple Developer account, with redirect `https://audiotwin.app/__/auth/handler`.
 6. AdSense: apply with audiotwin.app, set `VITE_ADSENSE_CLIENT` + `VITE_AD_SLOT_*`, put the real line in `public/ads.txt`,
    and enable the Privacy & Messaging consent message for EEA/UK.
-7. `vpr deploy` (build + hosting + firestore rules).
-8. Before it goes viral: upgrade to Blaze with a budget alert.
+7. Tips: create a Buy Me a Coffee page and set `VITE_TIP_URL=https://buymeacoffee.com/<you>` (hidden in production when unset).
+8. `vpr deploy` (build + hosting + firestore rules).
+9. Before it goes viral: upgrade to Blaze with a budget alert.

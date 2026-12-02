@@ -220,7 +220,8 @@ export default function Submit() {
             placeholder="Where are you?"
           />
           <p className="text-xs text-muted-foreground">
-            Where you actually live. Spotify may have shown your twin a nearby bigger city — that's fine, we match anything within ~100 km.
+            Where you actually live. Spotify may have shown your twin a nearby bigger city — that's
+            fine, we match anything within ~100 km.
           </p>
         </div>
 

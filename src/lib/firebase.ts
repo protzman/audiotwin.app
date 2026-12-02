@@ -50,7 +50,8 @@ export type TrackEvent =
   | "card_submitted"
   | "matched"
   | "message_sent"
-  | "share";
+  | "share"
+  | "tip_click";
 
 /** GA4 event helper. No-op when analytics is unavailable or consent was denied. */
 export function track(event: TrackEvent, params?: Record<string, string | number | boolean>) {

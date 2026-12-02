@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import DitherMap from "@/components/map/DitherMap";
+import TipLink from "@/components/TipLink";
 import { cn } from "@/lib/utils";
 import type { City } from "@/lib/match/schema";
 
@@ -38,6 +39,7 @@ export default function Page({
         <Link to="/" className="font-mono text-lg font-bold tracking-tight">
           audio<span className="text-primary">twin</span>
         </Link>
+        <TipLink />
       </header>
 
       <main

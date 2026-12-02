@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import Page from "@/components/Page";
 import AdSlot from "@/components/ads/AdSlot";
 import NameSettings from "@/components/NameSettings";
+import TipLink from "@/components/TipLink";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/lib/auth";
@@ -72,6 +73,7 @@ export default function Me() {
 
       <div className="grid gap-4">
         <AdSlot slot={AD_SLOTS.waiting} />
+        <TipLink variant="card" />
         <NameSettings uid={uid} card={c} />
       </div>
     </Page>
