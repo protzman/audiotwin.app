@@ -110,6 +110,31 @@ describe("submitCard", () => {
     expect(store.get(`pairs/${a.pairKey}`)).toMatchObject({ memberB: "twin", status: "active" });
   });
 
+  it("matches when the twin's slide lists the artists the other way round", async () => {
+    const a = await submitCard(db, "me", me);
+    const b = await submitCard(db, "twin", { ...twin, artistA: me.artistB, artistB: me.artistA });
+    expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
+  });
+
+  it("joins a waiting card created with a legacy (v3, order-sensitive) key, in either order", async () => {
+    const { computePairKey } = await import("./pairKey");
+    for (const [i, flipped] of [false, true].entries()) {
+      store.clear();
+      const legacy = `${await computePairKey(me, true)}-0`;
+      store.set(`users/old${i}`, { pairKey: legacy, role: "A" });
+      store.set(`pairs/${legacy}`, {
+        memberA: `old${i}`,
+        memberB: null,
+        aSelfGeo: me.selfCity,
+        aTwinGeo: me.twinCity,
+        status: "waiting",
+      });
+      const t = flipped ? { ...twin, artistA: me.artistB, artistB: me.artistA } : twin;
+      const r = await submitCard(db, `new${i}`, t);
+      expect(r).toMatchObject({ role: "B", pairKey: legacy });
+    }
+  });
+
   it("works in either order", async () => {
     const b = await submitCard(db, "twin", twin);
     const a = await submitCard(db, "me", me);

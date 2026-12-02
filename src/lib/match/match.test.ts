@@ -78,7 +78,6 @@ describe("pair key", () => {
     const base = await computePairKey({ ...shared, selfCity: austin, twinCity: lisbon });
     const variants = [
       { ...shared, artistA: "Drake" },
-      { ...shared, artistA: shared.artistB, artistB: shared.artistA },
       { ...shared, listeningDecade: 30 },
       { ...shared, topGenre: "pop" },
     ];
@@ -87,9 +86,21 @@ describe("pair key", () => {
     expect(await computePairKey({ ...shared, selfCity: austin, twinCity: tokyo })).not.toBe(base);
   });
 
+  it("ignores which artist is listed first (each twin's slide may flip them)", async () => {
+    const a = await computePairKey({ ...shared, selfCity: austin, twinCity: lisbon });
+    const b = await computePairKey({
+      ...shared,
+      artistA: shared.artistB,
+      artistB: shared.artistA,
+      selfCity: lisbon,
+      twinCity: austin,
+    });
+    expect(b).toBe(a);
+  });
+
   it("has a stable canonical form", () => {
     expect(canonicalPairString({ ...shared, selfCity: lisbon, twinCity: austin })).toBe(
-      "audiotwin-v3|weeknd|beyonce|20|r and b|30|leo|PT|30|leo|US",
+      "audiotwin-v4|beyonce|weeknd|20|r and b|30|leo|PT|30|leo|US",
     );
   });
 });

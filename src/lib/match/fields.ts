@@ -26,7 +26,9 @@ export const SHARED_FIELDS = (Object.keys(FIELD_ROLES) as FieldName[]).filter(
 ) as Array<"artistA" | "artistB" | "listeningDecade" | "topGenre">;
 
 /** Bump if normalization or the hashed fields change, so old and new keys never collide. */
-export const PAIR_KEY_VERSION = "audiotwin-v3";
+export const PAIR_KEY_VERSION = "audiotwin-v4";
+/** Keys created before 2 Dec 2026 ~13:00 ET (artist order mattered). Still joinable. */
+export const LEGACY_PAIR_KEY_VERSION = "audiotwin-v3";
 
 /** Pairs sharing a key are disambiguated into numbered slots: pairs/{key}-0 … pairs/{key}-{PAIR_SLOTS-1}. */
 export const PAIR_SLOTS = 5;

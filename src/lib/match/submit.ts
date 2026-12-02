@@ -6,7 +6,7 @@ import {
   FirestoreError,
   type Firestore,
 } from "firebase/firestore";
-import { computePairKey, slotIds } from "./pairKey";
+import { candidateKeys, slotIds } from "./pairKey";
 import { cardInputSchema, citySchema, type CardInput } from "./schema";
 import type { UserDoc } from "./types";
 
@@ -45,7 +45,9 @@ export async function submitCard(
     return { role: d.role, pairKey: d.pairKey, alreadySubmitted: true };
   }
 
-  const slots = slotIds(await computePairKey(input));
+  const [key, ...legacyKeys] = await candidateKeys(input);
+  const slots = slotIds(key);
+  const joinable = [key, ...legacyKeys].flatMap(slotIds);
   const selfGeo = citySchema.parse(input.selfCity);
   const twinGeo = citySchema.parse(input.twinCity);
 
@@ -102,7 +104,7 @@ export async function submitCard(
     });
 
   const joinAny = async () => {
-    for (const id of slots) if (await join(id)) return id;
+    for (const id of joinable) if (await join(id)) return id;
     return null;
   };
 
