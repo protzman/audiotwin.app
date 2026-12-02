@@ -1,0 +1,69 @@
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+import DitherMap from "@/components/map/DitherMap";
+import { cn } from "@/lib/utils";
+import type { City } from "@/lib/match/schema";
+
+type MapProps = {
+  state: "idle" | "waiting" | "connected";
+  self?: City;
+  twin?: City;
+};
+
+const point = (c?: City) => (c ? { lat: c.lat, lng: c.lng, label: c.name } : undefined);
+
+/** Shared page shell: dithered map background, header, footer. */
+export default function Page({
+  children,
+  map = { state: "idle" },
+  center,
+  wide,
+  bare,
+}: {
+  children: ReactNode;
+  map?: MapProps;
+  center?: boolean;
+  wide?: boolean;
+  /** Full-height layout without footer (chat). */
+  bare?: boolean;
+}) {
+  return (
+    <div className="relative isolate flex min-h-dvh flex-col text-foreground">
+      <div className="fixed inset-0 -z-10 bg-background">
+        <DitherMap state={map.state} self={point(map.self)} twin={point(map.twin)} />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background/90" />
+      </div>
+
+      <header className="flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
+        <Link to="/" className="font-mono text-lg font-bold tracking-tight">
+          audio<span className="text-primary">twin</span>
+        </Link>
+      </header>
+
+      <main
+        className={cn(
+          "mx-auto flex w-full flex-1 flex-col px-5",
+          wide ? "max-w-5xl" : "max-w-lg",
+          center && "items-center justify-center text-center",
+          bare && "min-h-0",
+        )}
+      >
+        {children}
+      </main>
+
+      {!bare && (
+        <footer className="px-5 pt-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-xs text-muted-foreground">
+          <nav className="flex justify-center gap-4">
+            <Link to="/privacy" className="hover:text-foreground">
+              Privacy
+            </Link>
+            <Link to="/terms" className="hover:text-foreground">
+              Terms
+            </Link>
+          </nav>
+          <p className="mt-2">Not affiliated with Spotify.</p>
+        </footer>
+      )}
+    </div>
+  );
+}

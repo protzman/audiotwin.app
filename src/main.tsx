@@ -1,10 +1,18 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { RouterProvider } from "react-router";
 import "./index.css";
-import App from "./App.tsx";
+import AuthProvider from "@/components/AuthProvider";
+import { Toaster } from "@/components/ui/sonner";
+import { router } from "./router";
+
+document.documentElement.classList.add("dark");
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <AuthProvider>
+      <RouterProvider router={router} />
+      <Toaster position="top-center" theme="dark" />
+    </AuthProvider>
   </StrictMode>,
 );
