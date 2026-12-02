@@ -1,0 +1,32 @@
+[
+  [3171986, "Orbassano", "IT", "Piedmont", 45.01, 7.54, 21813, "Orbassano|Orbassan"],
+  [671738, "Orbeasca de Sus", "RO", "Teleorman County", 44.15, 25.32, 8203, "Orbeasca de Sus"],
+  [13535559, "Orbánhegy", "HU", "Budapest", 47.5, 19.01, 6074, "Orbánhegy"],
+  [3171985, "Orbetello", "IT", "Tuscany", 42.44, 11.22, 5779, "Orbetello|Orbetellu"],
+  [3047127, "Őrbottyán", "HU", "Pest County", 47.69, 19.28, 5495, "Őrbottyán"],
+  [2659289, "Orbe", "CH", "Vaud", 46.73, 6.53, 5132, "Orbe"],
+  [
+    671737,
+    "Orbeni",
+    "RO",
+    "Bacău County",
+    46.28,
+    27.02,
+    4140,
+    "Orbeni|Orbeni-de-Jos|Orbenii de Jos"
+  ],
+  [2282957, "Orbaff", "CI", "Lagunes District", 5.4, -4.41, 4124, "Orbaff|Orbaf"],
+  [2989441, "Orbey", "FR", "Grand Est", 48.13, 7.16, 3729, "Orbey|Orbe"],
+  [671739, "Orbeasca de Jos", "RO", "Teleorman County", 44.12, 25.33, 2834, "Orbeasca de Jos"],
+  [2989445, "Orbec", "FR", "Normandy", 49.02, 0.42, 2703, "Orbec|Orbec-en-Auge|Orbek"],
+  [2767283, "Rohrbach bei Mattersburg", "AT", "Burgenland", 47.71, 16.43, 2687, "Orbuh"],
+  [2154208, "Orbost", "AU", "Victoria", -37.7, 148.46, 2164, "Orbost"],
+  [2513098, "Orba", "ES", "Valencia", 38.78, -0.06, 2100, "Orba"],
+  [2686674, "Örbyhus", "SE", "Uppsala", 60.22, 17.7, 2025, "Örbyhus"],
+  [2615718, "Ørbæk", "DK", "South Denmark", 55.26, 10.67, 1747, "Orbaek"],
+  [9036381, "Orbetello Scalo", "IT", "Tuscany", 42.45, 11.25, 1532, "Orbetello Scalo"],
+  [8859172, "Orba (Infiernito)", "MX", "Sinaloa", 25.69, -108.36, 1407, "Orba (Infiernito)"],
+  [2789650, "Orbais", "BE", "Wallonia", 50.64, 4.76, 1166, "Orbais"],
+  [3115001, "Orbita", "ES", "Castille and León", 41, -4.65, 102, "Orbita"],
+  [3115006, "Orbara", "ES", "Navarre", 42.97, -1.24, 57, "Orbara"]
+]

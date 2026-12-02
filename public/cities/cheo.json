@@ -1,0 +1,28 @@
+[
+  [
+    1845604,
+    "Cheongju-si",
+    "KR",
+    "North Chungcheong",
+    36.64,
+    127.49,
+    852147,
+    "Cheongju-si|Cheongju"
+  ],
+  [1845759, "Cheonan", "KR", "Chungcheongnam-do", 36.81, 127.15, 658831, "Cheonan"],
+  [2044757, "Chongjin", "KP", "North Hamgyong", 41.8, 129.78, 327000, "Cheongjin"],
+  [1878458, "Ch’ŏngdan-ŭp", "KP", "South Hwanghae", 37.97, 125.94, 142607, "Cheongda-eup"],
+  [1889792, "Ch’ŏsal-li", "KP", "South Pyongan", 39.4, 125.51, 43614, "Cheosalli"],
+  [1845388, "Cheorwon", "KR", "Gangwon-do", 38.21, 127.22, 40646, "Cheorwon|Cheolwan"],
+  [8701253, "A Yun Pa", "VN", "Gia Lai", 13.4, 108.44, 35058, "Cheo Reo"],
+  [1845519, "Cheongsong gun", "KR", "Gyeongsangbuk-do", 36.43, 129.06, 31313, "Cheongsong gun"],
+  [1821294, "Zhuojiacun", "MO", "Our Lady of Carmo", 22.16, 113.56, 24000, "Cheoc Ca Chun"],
+  [5141002, "Ticonderoga", "US", "NY", 43.85, -73.42, 3382, "Cheonderoga"],
+  [1845492, "Cheongyang", "KR", "Chungcheongnam-do", 36.45, 126.8, 0, "Cheongyang"],
+  [1845538, "Cheongsan", "KR", "North Chungcheong", 36.35, 127.79, 0, "Cheongsan"],
+  [1845547, "Cheongpyeong", "KR", "Gyeonggi-do", 37.74, 127.42, 0, "Cheongpyeong"],
+  [1893099, "Cheongha", "KR", "Gyeongsangbuk-do", 36.2, 129.34, 0, "Cheongha"],
+  [6883029, "Cheongnam", "KR", "Chungcheongnam-do", 36.35, 126.95, 0, "Cheongnam"],
+  [6885018, "Cheongseong", "KR", "North Chungcheong", 36.33, 127.76, 0, "Cheongseong"],
+  [11840573, "Cheongpung", "KR", "Jeollanam-do", 34.88, 126.97, 0, "Cheongpung"]
+]

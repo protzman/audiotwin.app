@@ -1,0 +1,36 @@
+[
+  [2886242, "Köln", "DE", "North Rhine-Westphalia", 50.93, 6.95, 1024621, "Keulen"],
+  [
+    2248385,
+    "Keur Médoune",
+    "SN",
+    "Diourbel Region",
+    14.76,
+    -15.9,
+    77255,
+    "Keur Médoune|KeurMedoune"
+  ],
+  [729730, "Kyustendil", "BG", "Kyustendil", 42.28, 22.69, 46856, "Keustendil"],
+  [618120, "Căuşeni", "MD", "Căuşeni", 46.64, 29.41, 21690, "Keusenis"],
+  [2250306, "Keur Madiabel", "SN", "Kaolack", 13.85, -16.06, 10542, "Keur Madiabel|Keur Mandiebel"],
+  [652977, "Keuruu", "FI", "Central Finland", 62.27, 24.7, 9088, "Keuruu|Keuru|Keuruu linn"],
+  [5288523, "Carefree", "US", "AZ", 33.82, -111.92, 3610, "Keurfrij"],
+  [2965873, "Cahir", "IE", "Munster", 52.38, -7.92, 3593, "Keur"],
+  [2378646, "KeurMassène", "MR", "Trarza", 16.54, -16.21, 2532, "KeurMassène|KeurMacene"],
+  [5123347, "Keuka Park", "US", "NY", 42.62, -77.09, 1137, "Keuka Park"],
+  [
+    2774482,
+    "Keutschach am See",
+    "AT",
+    "Carinthia",
+    46.59,
+    14.19,
+    434,
+    "Keutschach am See|Keutschach"
+  ],
+  [1213559, "Tangse", "ID", "Aceh", 5.01, 95.92, 0, "Keude Tangse"],
+  [1214168, "Peureulak", "ID", "Aceh", 4.81, 97.89, 0, "Keude Peureula|Keudepeureulak"],
+  [1215516, "Bakungan", "ID", "Aceh", 2.92, 97.48, 0, "Keude Bakongan"],
+  [8571767, "Keumala", "ID", "Aceh", 5.25, 95.92, 0, "Keumala"],
+  [8571812, "Keudee Aron", "ID", "Aceh", 4.21, 96.18, 0, "Keudee Aron"]
+]

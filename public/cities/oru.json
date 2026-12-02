@@ -1,0 +1,41 @@
+[
+  [1529102, "Ürümqi", "CN", "Xinjiang", 43.8, 87.6, 4054000, "O'rumchi"],
+  [1252948, "Warangal", "IN", "Telangana", 18, 79.58, 704570, "Orugallu"],
+  [121801, "Orūmīyeh", "IR", "West Azerbaijan", 37.55, 45.08, 577307, "Orūmīyeh|Orumieh"],
+  [515003, "Orenburg", "RU", "Orenburg Oblast", 51.77, 55.1, 564773, "Orunbor"],
+  [3909234, "Oruro", "BO", "Oruro", -17.97, -67.09, 208684, "Oruro|Oruras"],
+  [5779334, "Orem", "US", "UT", 40.3, -111.69, 94457, "Orum"],
+  [3455671, "Ouro Preto", "BR", "Minas Gerais", -20.39, -43.51, 77914, "Oru-Pretu"],
+  [3924948, "Ouro Preto do Oeste", "BR", "Rondônia", -10.75, -62.22, 35044, "Oru-Pretu-du-Uehsti"],
+  [3455682, "Ouro Fino", "BR", "Minas Gerais", -22.28, -46.37, 32094, "Oru-Finu"],
+  [
+    13100477,
+    "Orunia Górna-Gdańsk Południe",
+    "PL",
+    "Pomerania",
+    54.32,
+    18.62,
+    19807,
+    "Orunia Górna-Gdańsk Południe|Orunia Gorna-Gdansk Poludnie"
+  ],
+  [
+    8426038,
+    "Orunia-Św. Wojciech-Lipce",
+    "PL",
+    "Pomerania",
+    54.31,
+    18.64,
+    14136,
+    "Orunia-Św. Wojciech-Lipce"
+  ],
+  [11462955, "Orumanayūr", "IN", "Kerala", 10.57, 76.03, 14064, "Orumanayūr"],
+  [1131462, "Uruzgān", "AF", "Oruzgan", 32.93, 66.63, 13388, "Oruzgan"],
+  [3666381, "Urumita", "CO", "La Guajira Department", 10.56, -73.01, 8509, "Orumito"],
+  [301290, "Sekili", "TR", "Gaziantep", 36.98, 37.67, 2643, "Orui|Orul"],
+  [3171878, "Orune", "IT", "Sardinia", 40.41, 9.37, 2349, "Orune"],
+  [2615644, "Ørum", "DK", "Central Jutland", 56.48, 9.63, 1511, "Orum"],
+  [514719, "Orud’yevo", "RU", "Moscow Oblast", 56.43, 37.53, 1334, "Orud’yevo|Orud'evo|Orudjevo"],
+  [2686286, "Örsundsbro", "SE", "Uppsala", 59.73, 17.3, 1302, "Orundsbro"],
+  [2325659, "Afor-Oru", "NG", "Imo State", 5.54, 7.27, 0, "Oru"],
+  [3933939, "Orurillo", "PE", "Puno", -14.73, -70.51, 0, "Orurillo"]
+]

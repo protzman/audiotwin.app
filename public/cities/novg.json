@@ -1,0 +1,37 @@
+[
+  [
+    519336,
+    "Velikiy Novgorod",
+    "RU",
+    "Novgorod Oblast",
+    58.52,
+    31.27,
+    222868,
+    "Nov Grad|Novgrad|Novgorod"
+  ],
+  [
+    699753,
+    "Novhorod-Siverskyi",
+    "UA",
+    "Chernihiv Oblast",
+    52.01,
+    33.26,
+    15175,
+    "Novgorod|Novgorod Severski|Novgorod-Seversk|Novgorod-Severskij|Novgorod-Severskiy|Novgorod-Sivers'kij|Novgorod-Siverski|Novgorod-Siverskiy|Novgorod-Siverskyj|Novgorodok|Novgorodul de Nord"
+  ],
+  [
+    699751,
+    "Nyu-York",
+    "UA",
+    "Donetsk",
+    48.33,
+    37.84,
+    9735,
+    "Novgorods'ke|Novgorodskoe|Novgorodskoye"
+  ],
+  [699756, "Kamyanets", "UA", "Kirovohrad", 48.36, 32.65, 5675, "Novgorodka"],
+  [726591, "Suvorovo", "BG", "Varna", 43.33, 27.6, 4563, "Novgradets"],
+  [517144, "Novyye Gorki", "RU", "Ivanovo Oblast", 56.73, 41.06, 2877, "Nov.Gorki"],
+  [2017728, "Pos’yet", "RU", "Primorye", 42.65, 130.81, 1468, "Novgorod"],
+  [699755, "Chekhohrad", "UA", "Zaporizhzhia", 46.83, 35.12, 1180, "Novgorodkivka|Novgorodkovka"]
+]

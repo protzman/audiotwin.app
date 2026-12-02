@@ -1,0 +1,31 @@
+[
+  [4568127, "San Juan", "PR", "San Juan", 18.47, -66.11, 418140, "Saint Iuan"],
+  [2150669, "Saint Ives", "AU", "New South Wales", -33.73, 151.16, 18384, "Saint Ives"],
+  [2638776, "Saint Ives", "GB", "England", 52.33, -0.08, 16815, "Saint Ives"],
+  [2979431, "Saint-Ismier", "FR", "Auvergne-Rhône-Alpes", 45.25, 5.83, 6630, "Saint-Ismier"],
+  [2638778, "St Ives", "GB", "England", 50.21, -5.49, 5410, "Saint Ives"],
+  [2658871, "Saint-Imier", "CH", "Bern", 47.15, 7, 5220, "Saint-Imier"],
+  [13732393, "Saint-Isidore", "CA", "Quebec", 46.58, -71.09, 3286, "Saint-Isidore"],
+  [
+    6138402,
+    "Saint-Isidore",
+    "CA",
+    "Quebec",
+    45.3,
+    -73.68,
+    2769,
+    "Saint-Isidore|Saint-Isidore-de-Laprairie"
+  ],
+  [5008224, "Saint Ignace", "US", "MI", 45.87, -84.73, 2452, "Saint Ignace"],
+  [
+    13712858,
+    "Saint-Ignace-de-Loyola",
+    "CA",
+    "Quebec",
+    46.06,
+    -73.13,
+    2048,
+    "Saint-Ignace-de-Loyola"
+  ],
+  [6138400, "Saint-Isidore", "CA", "Quebec", 47.43, -79.3, 1122, "Saint-Isidore"]
+]

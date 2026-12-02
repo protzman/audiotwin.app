@@ -1,0 +1,32 @@
+[
+  [3514663, "Álvaro Obregón", "MX", "Mexico City", 19.36, -99.2, 726664, "Villa Obregon"],
+  [3436725, "Villa Hayes", "PY", "Presidente Hayes", -25.09, -57.53, 57217, "Villa Occidental"],
+  [2515692, "La Orotava", "ES", "Canary Islands", 28.39, -16.52, 41833, "Villa Orotava"],
+  [3617052, "Rivas", "NI", "Rivas Department", 11.44, -85.83, 30000, "Villa of Nicaragua"],
+  [3427387, "Villa Ortúzar", "AR", "Buenos Aires F.D.", -34.58, -58.47, 22500, "Villa Ortúzar"],
+  [3427388, "Villa Ocampo", "AR", "Santa Fe", -28.49, -59.35, 19101, "Villa Ocampo"],
+  [3170443, "Opicina", "IT", "Friuli Venezia Giulia", 45.69, 13.79, 8009, "Villa Opicina"],
+  [
+    3832658,
+    "Villa Ojo de Agua",
+    "AR",
+    "Santiago del Estero",
+    -29.5,
+    -63.69,
+    5832,
+    "Villa Ojo de Agua|Villa-Okho-de-Agva"
+  ],
+  [3994534, "Ocampo", "MX", "Coahuila", 27.31, -102.4, 3679, "Villa Ocampo"],
+  [3980136, "Cañadas de Obregón", "MX", "Jalisco", 21.15, -102.69, 2625, "Villa Obregon"],
+  [3980135, "Villa Ocampo", "MX", "Durango", 26.44, -105.51, 1076, "Villa Ocampo|Villa Okampo"],
+  [
+    3105180,
+    "Villaobispo de Otero",
+    "ES",
+    "Castille and León",
+    42.5,
+    -6.06,
+    649,
+    "Villaobispo de Otero|Villaobispo"
+  ]
+]

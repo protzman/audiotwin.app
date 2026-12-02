@@ -1,0 +1,55 @@
+[
+  [2548885, "Fes", "MA", "Fes-Meknes", 34.03, -5, 1191905, "Fes"],
+  [
+    2548880,
+    "Fès al Bali",
+    "MA",
+    "Fes-Meknes",
+    34.07,
+    -4.95,
+    156000,
+    "Fès al Bali|Fes ehl'-Bali|Fes le Vieux|Fes-l'Ancien"
+  ],
+  [
+    2548878,
+    "New Fes",
+    "MA",
+    "Fes-Meknes",
+    34.05,
+    -5.01,
+    22451,
+    "Fes Djedid|Fes Jdid|Fes Jedid|Fes le Nouveau|Fes-le-Neuf"
+  ],
+  [4386419, "Festus", "US", "MO", 38.22, -90.4, 12065, "Festus|Festas"],
+  [3082938, "Twardogóra", "PL", "Lower Silesia", 51.36, 17.47, 6840, "Festenberg"],
+  [3018545, "Feytiat", "FR", "New Aquitaine", 45.81, 1.33, 5437, "Festiac"],
+  [2803908, "Zons", "DE", "North Rhine-Westphalia", 51.12, 6.84, 5180, "Feste Zons"],
+  [3018587, "Feucherolles", "FR", "Île-de-France", 48.87, 1.97, 2976, "Fesherol'"],
+  [
+    134597,
+    "Fesendūz",
+    "IR",
+    "West Azerbaijan",
+    37.11,
+    45.86,
+    2461,
+    "Fesendūz|Fesandooz|Fesanduz|Fesonduz"
+  ],
+  [134714, "Fashand", "IR", "Alborz Province", 36.03, 50.76, 2334, "Feshend"],
+  [
+    3018605,
+    "Fesches-le-Châtel",
+    "FR",
+    "Bourgogne-Franche-Comté",
+    47.52,
+    6.91,
+    2245,
+    "Fesches-le-Châtel|Fesches"
+  ],
+  [3018601, "Fessenheim", "FR", "Grand Est", 47.92, 7.53, 2219, "Fessenheim"],
+  [3018793, "Féchain", "FR", "Hauts-de-France", 50.27, 3.21, 1958, "Feshen"],
+  [3018586, "Feuchy", "FR", "Hauts-de-France", 50.29, 2.84, 1184, "Feshi"],
+  [3018591, "Festubert", "FR", "Hauts-de-France", 50.54, 2.74, 1147, "Festubert"],
+  [5059181, "Fessenden", "US", "ND", 47.65, -99.63, 472, "Fessenden"],
+  [10009882, "Festac Town", "NG", "Lagos", 6.47, 3.28, 0, "Festac Town|Festac"]
+]

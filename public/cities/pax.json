@@ -1,0 +1,26 @@
+[
+  [3911925, "La Paz", "BO", "La Paz Department", -16.5, -68.15, 2004652, "Pax"],
+  [5192726, "Harrisburg", "US", "PA", 40.27, -76.88, 50183, "Paxtang"],
+  [1513040, "Paxtaobod", "UZ", "Andijan Region", 40.93, 72.5, 34400, "Paxtaobod"],
+  [
+    1513038,
+    "Paxtakor Shahri",
+    "UZ",
+    "Jizzakh Region",
+    40.31,
+    67.96,
+    21384,
+    "Paxtakor Shahri|Paxtakor"
+  ],
+  [4517140, "Loveland", "US", "OH", 39.27, -84.26, 12585, "Paxton"],
+  [1514844, "Pakhtakoron", "TJ", "Sughd", 40.16, 68.75, 8220, "Paxtakoron"],
+  [5205267, "Paxtonia", "US", "PA", 40.32, -76.79, 5412, "Paxtonia"],
+  [4946853, "Paxton", "US", "MA", 42.31, -71.93, 4463, "Paxton|Paxton Centre"],
+  [4905509, "Paxton", "US", "IL", 40.46, -88.1, 4357, "Paxton"],
+  [1696505, "Pagsanjan", "PH", "Calabarzon", 14.27, 121.46, 4279, "Paxenheim"],
+  [5205249, "Paxtang", "US", "PA", 40.26, -76.83, 1541, "Paxtang|Paxtaug|Paxton"],
+  [3521738, "Paxtepec", "MX", "Hidalgo", 20.05, -98.43, 1347, "Paxtepec"],
+  [3519918, "San Andrés Paxtlán", "MX", "Oaxaca", 16.22, -96.51, 1196, "Paxtlan"],
+  [4008693, "Paxtle", "MX", "Guanajuato", 21.06, -101.4, 1086, "Paxtle"],
+  [255654, "Gáïos", "GR", "Ionian Islands", 39.2, 20.19, 487, "Paxoi"]
+]

@@ -1,0 +1,53 @@
+[
+  [3452992, "Porecatu", "BR", "Paraná", -22.76, -51.38, 11624, "Porecatu"],
+  [
+    3192699,
+    "Poreč",
+    "HR",
+    "Istria",
+    45.23,
+    13.6,
+    8841,
+    "Poreč|Porec - Parenzo|Porecas|Porech|Porets"
+  ],
+  [3088273, "Poręba", "PL", "Silesia", 50.49, 19.34, 8718, "Poręba|Poremba|Porenba"],
+  [566751, "Demidov", "RU", "Smolensk Oblast", 55.27, 31.52, 8516, "Porech'ye"],
+  [2659171, "Porrentruy", "CH", "Jura", 47.42, 7.08, 6675, "Porentru"],
+  [
+    506286,
+    "Poretskoye",
+    "RU",
+    "Chuvash Republic",
+    55.2,
+    46.33,
+    6420,
+    "Poretskoye|Poreckoe|Poretskoe|Poretskoje"
+  ],
+  [3671901, "Pore", "CO", "Casanare Department", 5.73, -71.99, 4133, "Pore"],
+  [2768497, "Pörtschach am Wörthersee", "AT", "Carinthia", 46.64, 14.15, 2751, "Porece"],
+  [
+    761461,
+    "Poręba Spytkowska",
+    "PL",
+    "Lesser Poland",
+    49.94,
+    20.55,
+    2500,
+    "Poręba Spytkowska|Poreba"
+  ],
+  [791175, "Donji Milanovac", "RS", "Central Serbia", 44.47, 22.15, 2410, "Porech"],
+  [
+    506291,
+    "Porech’ye-Rybnoye",
+    "RU",
+    "Yaroslavl Oblast",
+    57.1,
+    39.38,
+    1949,
+    "Porech’ye-Rybnoye|Porech'e-Rybnoe|Porech'ye|Poretsje-Rybnoje"
+  ],
+  [3088268, "Poręba Wielka", "PL", "Lesser Poland", 50.01, 19.28, 1858, "Poręba Wielka|Poreba"],
+  [3088271, "Cynków", "PL", "Silesia", 50.56, 19.12, 1198, "Poreba|Poreba-Cynkow"],
+  [761472, "Poręba", "PL", "Lesser Poland", 49.8, 20.02, 1178, "Poręba"],
+  [2152698, "Porepunkah", "AU", "Victoria", -36.7, 146.91, 1024, "Porepunkah"]
+]

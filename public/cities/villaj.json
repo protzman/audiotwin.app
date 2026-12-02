@@ -1,0 +1,28 @@
+[
+  [4003757, "Ciudad Benito Juárez", "MX", "Nuevo León", 25.65, -100.09, 308285, "Villa Juarez"],
+  [3528756, "Ciudad Mante", "MX", "Tamaulipas", 22.74, -98.97, 84787, "Villa Juarez"],
+  [3514510, "Xicotepec de Juárez", "MX", "Puebla", 20.28, -97.96, 39803, "Villa Juarez"],
+  [3496021, "Nagua", "DO", "María Trinidad Sánchez", 19.38, -69.85, 33862, "Villa Julia Molina"],
+  [2509588, "Villajoyosa", "ES", "Valencia", 38.51, -0.23, 33797, "Villajoyosa"],
+  [3980161, "Villa Juárez", "MX", "Sonora", 27.13, -109.84, 13770, "Villa Juárez"],
+  [3521833, "Paso del Macho", "MX", "Veracruz", 18.97, -96.72, 13413, "Villa Jara"],
+  [3853355, "Junín", "AR", "Mendoza", -33.15, -68.49, 10442, "Villa Junin"],
+  [
+    3491927,
+    "Villa Jaragua",
+    "DO",
+    "Baoruco Province",
+    18.49,
+    -71.48,
+    9248,
+    "Villa Jaragua|Villa Jose Trujillo Valdez"
+  ],
+  [3980162, "Villa Juárez", "MX", "Durango", 25.49, -103.59, 7069, "Villa Juárez"],
+  [9111588, "Villa Azueta", "MX", "Veracruz", 18.07, -95.71, 6754, "Villa Jose Azueta"],
+  [4021449, "Villa Juárez", "MX", "Aguascalientes", 22.09, -102.07, 4888, "Villa Juárez"],
+  [8858301, "Villa Jiménez", "MX", "Michoacán", 19.92, -101.75, 4249, "Villa Jiménez"],
+  [3973756, "Villa Juárez", "MX", "San Luis Potosí", 22.33, -100.27, 3474, "Villa Juárez"],
+  [3980163, "Villa Juárez", "MX", "Nayarit", 21.69, -105.39, 3000, "Villa Juárez"],
+  [3105540, "Vilaxoán", "ES", "Galicia", 42.58, -8.79, 1354, "Villajuan"],
+  [3980160, "Juárez", "MX", "Coahuila", 27.61, -100.73, 890, "Villa Juarez"]
+]

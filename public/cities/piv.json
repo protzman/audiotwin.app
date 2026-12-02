@@ -1,0 +1,99 @@
+[
+  [379251, "Khartoum North", "SD", "Khartoum", 15.65, 32.53, 1012211, "Pivnichnij Khartum"],
+  [698740, "Odesa", "UA", "Odesa", 46.49, 30.74, 907000, "Pivdenna Pal'mira|Pivdenna stolicja"],
+  [6697759, "South Dublin", "IE", "Leinster", 53.29, -6.34, 301075, "Pivdennij Dublin"],
+  [
+    13645618,
+    "Pivdenna Borshchahivka",
+    "UA",
+    "Kyiv City",
+    50.41,
+    30.4,
+    50500,
+    "Pivdenna Borshchahivka|Pivdenna Borshhagivka|Pivdennoborshchahivskyi Masyv|Pivdennoborshhagivs'kij masiv"
+  ],
+  [6723024, "Pivnichna Saltivka", "UA", "Kharkiv", 50.05, 36.36, 45000, "Pivnichna Saltivka"],
+  [
+    13580318,
+    "Pivnichni Osokorky",
+    "UA",
+    "Kyiv City",
+    50.39,
+    30.61,
+    39500,
+    "Pivnichni Osokorky|Pivnichni Osokorki"
+  ],
+  [
+    7525990,
+    "Pivdennoukrainsk",
+    "UA",
+    "Mykolaiv",
+    47.83,
+    31.18,
+    38560,
+    "Pivdennoukrainsk|Pivdennoukraiinsk|Pivdennoukrains'k|Pivdenoukrajinsk"
+  ],
+  [
+    13580323,
+    "Pivnichno-Brovarskyi Masyv",
+    "UA",
+    "Kyiv City",
+    50.46,
+    30.62,
+    37600,
+    "Pivnichno-Brovarskyi Masyv|Pivnichno-Brovars'kij masiv|Pivnichno-Brovarskij Masiv|Pivnichno-Brovaskyy Masyv"
+  ],
+  [3672093, "Pivijay", "CO", "Magdalena Department", 10.46, -74.62, 33047, "Pivijay"],
+  [687997, "Pivdenne", "UA", "Odesa", 46.62, 31.1, 32677, "Pivdenne|Pivdene"],
+  [5397664, "South Lake Tahoe", "US", "CA", 38.93, -119.98, 21706, "Pivdenne Ozero Takho"],
+  [705821, "Pivnichne", "UA", "Donetsk", 48.4, 37.91, 11747, "Pivnichne|Pivnichnoe|Pivnicne"],
+  [496358, "Severnyy", "RU", "Belgorod Oblast", 50.68, 36.56, 7752, "Pivnichne"],
+  [
+    697135,
+    "Pivdenne",
+    "UA",
+    "Kharkiv",
+    49.88,
+    36.07,
+    7319,
+    "Pivdenne|Pivdennoe|Pivdennoye|Pivdennyy"
+  ],
+  [
+    698900,
+    "Pivdennyi Hirnycho-Zbahachuvalnyi Kombinat",
+    "UA",
+    "Dnipropetrovsk",
+    47.84,
+    33.34,
+    6800,
+    "Pivdennyi Hirnycho-Zbahachuvalnyi Kombinat"
+  ],
+  [
+    762106,
+    "Piwniczna-Zdrój",
+    "PL",
+    "Lesser Poland",
+    49.44,
+    20.71,
+    5793,
+    "Pivnichna-Zdroj|Pivnichna-Zdruj|Pivnicnazdroja"
+  ],
+  [4403102, "Pevely", "US", "MO", 38.28, -90.4, 5652, "Pivli"],
+  [
+    13546047,
+    "Pivdennyi",
+    "UA",
+    "Kirovohrad",
+    48.66,
+    33.13,
+    5400,
+    "Pivdennyi|Pivdennij|Pivdennij Mikrorajon|Pivdennyi Mikrorayon"
+  ],
+  [12688367, "Pivonhon", "CI", "Savanes District", 9.45, -6.03, 3290, "Pivonhon"],
+  [2017915, "Pivovarikha", "RU", "Irkutsk Oblast", 52.27, 104.45, 2600, "Pivovarikha"],
+  [3193299, "Pivka", "SI", "Pivka", 45.68, 14.2, 2088, "Pivka"],
+  [4276386, "North Newton", "US", "KS", 38.07, -97.35, 1803, "Pivnichnij N'juton"],
+  [4304058, "Pewee Valley", "US", "KY", 38.31, -85.49, 1529, "Pivi Vali|Pivi Vehllej"],
+  [703224, "Pivdenne", "UA", "Donetsk", 48.36, 37.93, 1404, "Pivdenne"],
+  [6535415, "Piverone", "IT", "Piedmont", 45.45, 8.01, 908, "Piverone"]
+]

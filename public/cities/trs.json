@@ -1,0 +1,33 @@
+[
+  [3165185, "Trieste", "IT", "Friuli Venezia Giulia", 45.65, 13.78, 204338, "Trst"],
+  [784873, "Trstenik", "RS", "Central Serbia", 43.62, 21, 49043, "Trstenik"],
+  [3064104, "Třebíč", "CZ", "Vysocina", 49.21, 15.88, 34476, "Trshebich"],
+  [
+    3064000,
+    "Třinec",
+    "CZ",
+    "Moravian-Silesian Region",
+    49.68,
+    18.67,
+    33523,
+    "Trshinec|Trsineca|Trsinecas"
+  ],
+  [3064079, "Třeboň", "CZ", "South Bohemian Region", 49, 14.77, 8249, "Trshebon'"],
+  [3057108, "Trstená", "SK", "Žilina Region", 49.36, 19.61, 7019, "Trstená|Trsztena"],
+  [727087, "Slavyanovo", "BG", "Pleven", 43.47, 24.87, 4793, "Trstenik"],
+  [3057105, "Trstice", "SK", "Trnava Region", 48.01, 17.81, 3876, "Trstice"],
+  [3188688, "Tržič", "SI", "Municipality of Tržič", 46.36, 14.31, 3670, "Trsic"],
+  [3064114, "Třebenice", "CZ", "Ústí nad Labem Region", 50.48, 13.99, 1723, "Trshebenice"],
+  [
+    3063927,
+    "Tršice",
+    "CZ",
+    "Olomouc Region",
+    49.54,
+    17.42,
+    1559,
+    "Tršice|Trschitz|Trshice|Trsnice"
+  ],
+  [3057102, "Trstín", "SK", "Trnava Region", 48.53, 17.47, 1395, "Trstín"],
+  [3188725, "Tršić", "RS", "Central Serbia", 44.5, 19.26, 1214, "Tršić"]
+]

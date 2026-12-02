@@ -1,0 +1,44 @@
+[
+  [
+    2992771,
+    "Mont-de-Marsan",
+    "FR",
+    "New Aquitaine",
+    43.89,
+    -0.5,
+    36205,
+    "Mont-de-Marsan|Mont-de-Marat"
+  ],
+  [2140066, "Mont-Dore", "NC", "South Province", -22.26, 166.57, 24680, "Mont-Dore"],
+  [3116503, "Arrasate / Mondragón", "ES", "Basque Country", 43.06, -2.49, 22019, "Montdragon"],
+  [2979679, "Saint-Gilles", "FR", "Occitanie", 43.68, 4.43, 13231, "Mont-d'Abloux"],
+  [2980045, "Saint-Gaudens", "FR", "Occitanie", 43.11, 0.72, 12193, "Mont-d'Unite"],
+  [2992760, "Montdidier", "FR", "Hauts-de-France", 49.65, 2.57, 6556, "Montdidier"],
+  [3026286, "Château-du-Loir", "FR", "Pays de la Loire", 47.69, 0.42, 5567, "Mont-du-Loir"],
+  [2993342, "Mondragon", "FR", "Provence-Alpes-Côte d'Azur", 44.24, 4.71, 3583, "Montdragon"],
+  [2984299, "Réalmont", "FR", "Occitanie", 43.78, 2.19, 3129, "Montdadou"],
+  [2986472, "Polignac", "FR", "Auvergne-Rhône-Alpes", 45.07, 3.86, 2761, "Mont-Danise"],
+  [2976997, "Saint-Savin", "FR", "New Aquitaine", 45.14, -0.45, 2263, "Mont-des-Landes"],
+  [
+    3003253,
+    "Mont-Dore",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.58,
+    2.81,
+    1787,
+    "Mont-Dore|Mont-Dore-les-Bains|Montdaur"
+  ],
+  [2992777, "Mont-de-Lans", "FR", "Auvergne-Rhône-Alpes", 45.04, 6.13, 1182, "Mont-de-Lans"],
+  [
+    2978302,
+    "Saint-Martin-du-Frêne",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    46.14,
+    5.55,
+    1149,
+    "Mont-de-Fresne"
+  ],
+  [2980304, "Sainte-Suzanne", "FR", "Pays de la Loire", 48.1, -0.35, 1059, "Mont-d'Erve"]
+]

@@ -1,0 +1,24 @@
+[
+  [703448, "Kyiv", "UA", "Kyiv City", 50.45, 30.52, 2952301, "Kiiev|Kiiv"],
+  [13680589, "Kyivskyi", "UA", "Kharkiv", 50.04, 36.29, 182900, "Kiivs'kij|Kiivs'kij rajon"],
+  [13561145, "Kyivskyi", "UA", "Donetsk", 48.05, 37.78, 139177, "Kiivs'kij|Kiivs'kij rajon"],
+  [13561778, "Kyivskyi", "UA", "Poltava", 49.61, 34.53, 110600, "Kiivs'kij rajon"],
+  [605155, "Kiruna", "SE", "Norrbotten", 67.86, 20.23, 17037, "Kiiruna"],
+  [652858, "Kiiminki", "FI", "North Ostrobothnia", 65.13, 25.8, 12069, "Kiiminki"],
+  [652891, "Kiihtelysvaara", "FI", "North Karelia", 62.5, 30.25, 2723, "Kiihtelysvaara"],
+  [705720, "Kyinka", "UA", "Chernihiv Oblast", 51.45, 31.19, 2552, "Kiinka"],
+  [192207, "Kiirua", "KE", "Meru County", 0.12, 37.56, 2158, "Kiirua"],
+  [
+    13645652,
+    "Kyiv Quarter",
+    "UA",
+    "Kyiv Oblast",
+    51.52,
+    30.75,
+    1800,
+    "Kiivs'kij kvartal|Kiivskij Kvartal"
+  ],
+  [652888, "Kiikala", "FI", "Southwest Finland", 60.47, 23.57, 1771, "Kiikala"],
+  [591403, "Kiili", "EE", "Harjumaa", 59.31, 24.84, 1584, "Kiili"],
+  [652878, "Kiikoinen", "FI", "Pirkanmaa", 61.45, 22.58, 1248, "Kiikoinen"]
+]

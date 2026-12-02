@@ -220,7 +220,7 @@ export default function Submit() {
             placeholder="Where are you?"
           />
           <p className="text-xs text-muted-foreground">
-            Pick the city your twin's slide would show for you.
+            Where you actually live. Spotify may have shown your twin a nearby bigger city — that's fine, we match anything within ~100 km.
           </p>
         </div>
 

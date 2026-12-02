@@ -1,0 +1,30 @@
+[
+  [3530597, "Mexico City", "MX", "Mexico City", 19.43, -99.13, 12294193, "Cdmx"],
+  [
+    3530589,
+    "Ciudad Nezahualcoyotl",
+    "MX",
+    "México",
+    19.4,
+    -99.01,
+    1077208,
+    "Cd. Neza|Cd. Nezahualcoyotl"
+  ],
+  [3530580, "Ciudad Victoria", "MX", "Tamaulipas", 23.74, -99.14, 332100, "Cd. Victoria"],
+  [4013704, "Ciudad Obregón", "MX", "Sonora", 27.49, -109.94, 329404, "Cd Obregon"],
+  [3530594, "Ciudad Madero", "MX", "Tamaulipas", 22.25, -97.84, 197216, "Cd Madero"],
+  [
+    3530599,
+    "Ciudad del Carmen",
+    "MX",
+    "Campeche",
+    18.65,
+    -91.83,
+    191238,
+    "Cd Carmen|Cd del Carmen"
+  ],
+  [4013714, "Ciudad Guzmán", "MX", "Jalisco", 19.7, -103.46, 111975, "Cd Guzman"],
+  [3427453, "Villa de Mayo", "AR", "Buenos Aires", -34.5, -58.68, 43405, "C. de Mayo"],
+  [3435644, "Carmen de Areco", "AR", "Buenos Aires", -34.38, -59.82, 15900, "C. de Areco"],
+  [3514682, "Ciudad Cuauhtémoc", "MX", "Veracruz", 22.18, -97.83, 9740, "Cd. Cuauhtemoc"]
+]

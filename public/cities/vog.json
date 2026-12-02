@@ -1,0 +1,43 @@
+[
+  [3163995, "Voghera", "IT", "Lombardy", 44.99, 9.01, 38464, "Voghera|Vogera"],
+  [2980827, "Saint-Dié-des-Vosges", "FR", "Grand Est", 48.28, 6.95, 24628, "Vogezu Sen Dje"],
+  [2363490, "Vogan", "TG", "Maritime", 6.33, 1.53, 20569, "Vogan|Voga"],
+  [3187464, "Vogošća", "BA", "Federation of B&H", 43.9, 18.34, 8180, "Vogošća|Vogosa|Vogoshca"],
+  [2145110, "Wagga Wagga", "AU", "New South Wales", -35.13, 147.35, 7690, "Voga Voga"],
+  [2744237, "Wognum", "NL", "North Holland", 52.68, 5.02, 6315, "Vognum"],
+  [6222901, "Vogeltown", "NZ", "Taranaki Region", -39.08, 174.08, 6140, "Vogeltown"],
+  [
+    3209420,
+    "Vogtsburg",
+    "DE",
+    "Baden-Wurttemberg",
+    48.1,
+    7.64,
+    5686,
+    "Vogtsburg|Vogtsburg im Kaiserstuhl"
+  ],
+  [2745351, "Vogelwijk", "NL", "South Holland", 52.08, 4.25, 5155, "Vogelwijk"],
+  [6621518, "Vogelkwartier", "NL", "Gelderland", 52.2, 5.97, 4975, "Vogelkwartier"],
+  [2816796, "Vogt", "DE", "Baden-Wurttemberg", 47.77, 9.77, 4534, "Vogt"],
+  [2816795, "Vogtareuth", "DE", "Bavaria", 47.95, 12.18, 3045, "Vogtareuth"],
+  [2816874, "Vögelsen", "DE", "Lower Saxony", 53.27, 10.35, 2299, "Vögelsen"],
+  [2745360, "Vogelenzang", "NL", "North Holland", 52.32, 4.58, 2160, "Vogelenzang"],
+  [11694535, "Vogeltown", "NZ", "Wellington Region", -41.31, 174.77, 2004, "Vogeltown"],
+  [3187482, "Vođinci", "HR", "Vukovar-Srijem", 45.28, 18.61, 1634, "Voginci"],
+  [2967781, "Voglans", "FR", "Auvergne-Rhône-Alpes", 45.62, 5.89, 1555, "Voglans"],
+  [3163992, "Vogogna", "IT", "Piedmont", 46.01, 8.29, 1434, "Vogogna"],
+  [6294255, "Dübendorf / Vogelquartier", "CH", "Zurich", 47.4, 8.61, 1391, "Vogelquartier"],
+  [6535030, "Voghiera", "IT", "Emilia-Romagna", 44.76, 11.75, 1158, "Voghiera"],
+  [11903656, "Vogau", "AT", "Styria", 46.73, 15.61, 1151, "Vogau"],
+  [2970474, "Vaugrigneuse", "FR", "Île-de-France", 48.6, 2.12, 1141, "Vogrin'ez"],
+  [
+    3412011,
+    "Vogar",
+    "IS",
+    "Southern Peninsula",
+    63.98,
+    -22.38,
+    1029,
+    "Vogar|Voga|Vogar a Vatnsleysustroend|Vogum"
+  ]
+]

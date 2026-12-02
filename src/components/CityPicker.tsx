@@ -1,9 +1,9 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { ChevronsUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { loadCities, searchCities } from "@/lib/cities";
+import { loadChunkFor, searchCities, type CityHit } from "@/lib/cities";
 import type { City } from "@/lib/match/schema";
 
 function flag(cc: string) {
@@ -14,6 +14,42 @@ function flag(cc: string) {
       )
     : "";
 }
+
+type Status = "idle" | "short" | "loading" | "ready" | "error";
+
+/** Debounced, prefix-chunked city search. Only the file for the typed prefix is downloaded. */
+function useCitySearch(query: string) {
+  const [state, setState] = useState<{ q: string; status: Status; results: CityHit[] }>({
+    q: "",
+    status: "idle",
+    results: [],
+  });
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    if (!query.trim()) return;
+    let cancelled = false;
+    const t = setTimeout(() => {
+      setState((s) => ({ ...s, q: query, status: "loading" }));
+      loadChunkFor(query)
+        .then((entries) => {
+          if (cancelled) return;
+          if (!entries) setState({ q: query, status: "short", results: [] });
+          else setState({ q: query, status: "ready", results: searchCities(query, entries) });
+        })
+        .catch(() => !cancelled && setState({ q: query, status: "error", results: [] }));
+    }, 120);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [query, retry]);
+
+  if (!query.trim()) return { status: "idle" as Status, results: [], retry: () => {} };
+  // Keep showing the previous results while the next chunk loads.
+  return { ...state, retry: () => setRetry((n) => n + 1) };
+}
+
 export default function CityPicker({
   value,
   onChange,
@@ -28,26 +64,24 @@ export default function CityPicker({
   const id = useId();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [cities, setCities] = useState<City[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
-  async function load() {
-    setLoading(true);
-    setError(false);
-    try {
-      setCities(await loadCities());
-    } catch {
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
-  }
+  const { status, results, retry } = useCitySearch(query);
+
   function changeOpen(next: boolean) {
     setOpen(next);
-    if (next && !cities.length && !loading) void load();
     if (!next) setQuery("");
   }
-  const results = searchCities(query, cities);
+
+  const message =
+    status === "idle"
+      ? "Start typing a city"
+      : status === "short"
+        ? "Keep typing…"
+        : status === "loading" && !results.length
+          ? "Searching…"
+          : status === "ready" && !results.length
+            ? "No match — try the nearest bigger town"
+            : null;
+
   return (
     <div className="grid gap-2">
       <label id={`${id}-label`} htmlFor={id} className="text-sm font-medium">
@@ -78,29 +112,21 @@ export default function CityPicker({
           <Command shouldFilter={false}>
             <CommandInput
               aria-label={`Search ${label.toLowerCase()}`}
-              placeholder="City or city, country"
+              placeholder="City, or city, state / country"
               value={query}
               onValueChange={setQuery}
             />
             <CommandList id={`${id}-list`}>
-              {loading ? (
-                <p role="status" className="p-4 text-sm text-muted-foreground">
-                  Loading cities…
-                </p>
-              ) : error ? (
+              {status === "error" ? (
                 <div className="p-4 text-sm">
                   <p role="alert">Couldn't load cities.</p>
-                  <Button className="mt-2 min-h-11" onClick={() => void load()}>
+                  <Button className="mt-2 min-h-11" onClick={retry}>
                     Try again
                   </Button>
                 </div>
-              ) : !query.trim() ? (
+              ) : message ? (
                 <p role="status" className="p-4 text-sm text-muted-foreground">
-                  Start typing a city
-                </p>
-              ) : !results.length ? (
-                <p role="status" className="p-4 text-sm text-muted-foreground">
-                  No match
+                  {message}
                 </p>
               ) : (
                 results.map((city) => (
@@ -115,7 +141,15 @@ export default function CityPicker({
                       changeOpen(false);
                     }}
                   >
-                    <span className="min-w-0 flex-1 truncate">{city.name}</span>
+                    <span className="min-w-0 flex-1 truncate">
+                      {city.name}
+                      {city.matched && (
+                        <span className="text-muted-foreground"> ({city.matched})</span>
+                      )}
+                      {city.region && (
+                        <span className="text-muted-foreground">, {city.region}</span>
+                      )}
+                    </span>
                     <span className="text-muted-foreground">
                       {flag(city.cc)} {city.cc}
                     </span>

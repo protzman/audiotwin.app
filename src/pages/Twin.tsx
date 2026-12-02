@@ -7,12 +7,13 @@ import NotFound from "@/pages/NotFound";
 import { useAuth } from "@/lib/auth";
 import { AD_SLOTS } from "@/lib/ads";
 import { usePair, useUserCard } from "@/lib/live";
+import { PAIR_ID_RE } from "@/lib/match/pairKey";
 
 export default function Twin() {
   const { pairKey } = useParams();
   const { user } = useAuth();
   const uid = user!.uid;
-  const validKey = !!pairKey && /^[0-9a-f]{64}$/.test(pairKey);
+  const validKey = !!pairKey && PAIR_ID_RE.test(pairKey);
 
   // The rules reject reads by non-members, which surfaces here as an error → 404.
   const pair = usePair(validKey ? pairKey : null);

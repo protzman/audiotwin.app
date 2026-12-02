@@ -1,0 +1,70 @@
+[
+  [
+    3110642,
+    "Sant Feliu de Llobregat",
+    "ES",
+    "Catalonia",
+    41.38,
+    2.05,
+    42919,
+    "Sant Feliu de Llobregat|Sant Feliu"
+  ],
+  [
+    3110643,
+    "Sant Feliu de Guíxols",
+    "ES",
+    "Catalonia",
+    41.78,
+    3.03,
+    21977,
+    "Sant Feliu de Guíxols"
+  ],
+  [
+    2977602,
+    "Saint-Philbert-de-Grand-Lieu",
+    "FR",
+    "Pays de la Loire",
+    47.04,
+    -1.64,
+    6757,
+    "Sant-Filberzh-Deaz"
+  ],
+  [
+    2511381,
+    "Sant Francesc de Formentera",
+    "ES",
+    "Balearic Islands",
+    38.71,
+    1.43,
+    2656,
+    "Sant Francesc de Formentera|Sant Francesc"
+  ],
+  [3111131, "Sahagún", "ES", "Castille and León", 42.37, -5.03, 2517, "Sant Fagund"],
+  [2980163, "Saint-Féliu-d'Avall", "FR", "Occitanie", 42.68, 2.74, 2444, "Sant Feliu d'Avall"],
+  [2977593, "Saint-Philibert", "FR", "Brittany", 47.59, -3, 1344, "Sant-Filberzh"],
+  [3168357, "Sanfront", "IT", "Piedmont", 44.65, 7.32, 1190, "Sant Front"],
+  [
+    2980127,
+    "Saint-Fiacre-sur-Maine",
+    "FR",
+    "Pays de la Loire",
+    47.14,
+    -1.42,
+    1071,
+    "Sant-Fieg-ar-Mewan"
+  ],
+  [3110625, "Sant Ferriol", "ES", "Catalonia", 42.2, 2.67, 61, "Sant Ferriol"],
+  [3110615, "Sant Fruitós de Bages", "ES", "Catalonia", 41.75, 1.87, 0, "Sant Fruitós de Bages"],
+  [3110638, "Sant Feliu Sasserra", "ES", "Catalonia", 41.95, 2.03, 0, "Sant Feliu Sasserra"],
+  [
+    3110639,
+    "Sant Feliu de Pallerols",
+    "ES",
+    "Catalonia",
+    42.08,
+    2.51,
+    0,
+    "Sant Feliu de Pallerols"
+  ],
+  [3110644, "Sant Feliu de Codines", "ES", "Catalonia", 41.7, 2.17, 0, "Sant Feliu de Codines"]
+]

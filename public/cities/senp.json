@@ -1,0 +1,313 @@
+[
+  [935221, "Saint-Paul", "RE", "Reunion", -21.01, 55.27, 105240, "Sen-Pol'"],
+  [
+    2977388,
+    "Saint-Pol-sur-Mer",
+    "FR",
+    "Hauts-de-France",
+    51.03,
+    2.34,
+    23635,
+    "Sen Pol sir Mer|Sen-Pol'-sjur-Mer"
+  ],
+  [438055, "Narlıca", "TR", "Hatay", 36.24, 36.21, 18445, "Senpiyer"],
+  [
+    2977491,
+    "Saint-Pierre-des-Corps",
+    "FR",
+    "Centre-Val de Loire",
+    47.39,
+    0.75,
+    15284,
+    "Sen-Perr-de-Kor"
+  ],
+  [2977648, "Saint-Paul-lès-Dax", "FR", "New Aquitaine", 43.73, -1.05, 11839, "Sen-Pol'-le-Daks"],
+  [
+    3086153,
+    "Sępólno Krajeńskie",
+    "PL",
+    "Kujawsko-Pomorskie",
+    53.45,
+    17.53,
+    9223,
+    "Senpolno Krajenskje"
+  ],
+  [
+    2977638,
+    "Saint-Paul-Trois-Châteaux",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    44.35,
+    4.76,
+    8028,
+    "Sen-Pol'-Trua-Shato"
+  ],
+  [2977390, "Saint-Pol-de-Léon", "FR", "Brittany", 48.68, -3.99, 7627, "Sen-Pol'-De-Leon"],
+  [
+    2977471,
+    "Saint-Pierre-d'Oléron",
+    "FR",
+    "New Aquitaine",
+    45.94,
+    -1.31,
+    6751,
+    "Sen-P'er-d'Oleron|Sen-P'err-d'Oleron"
+  ],
+  [
+    2977425,
+    "Saint-Pierre-lès-Nemours",
+    "FR",
+    "Île-de-France",
+    48.27,
+    2.68,
+    6435,
+    "Sen-P'err-Le-Nemur|Sen-Perr-le-Nemur"
+  ],
+  [
+    2977458,
+    "Saint-Pierre-du-Perray",
+    "FR",
+    "Île-de-France",
+    48.61,
+    2.49,
+    6140,
+    "Sen-P'err-Dju-Perre|Sen-Perr-dju-Perre"
+  ],
+  [
+    2977350,
+    "Saint-Priest-en-Jarez",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.47,
+    4.38,
+    5924,
+    "Sen-Prie-an-Zhare"
+  ],
+  [
+    2977387,
+    "Saint-Pol-sur-Ternoise",
+    "FR",
+    "Hauts-de-France",
+    50.38,
+    2.33,
+    5603,
+    "Sen-Pol'-sjur-Ternuaz"
+  ],
+  [
+    2977365,
+    "Saint-Pourçain-sur-Sioule",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    46.31,
+    3.29,
+    5480,
+    "Sen-Pursen-sjur-S'jul'|Sen-Pursen-sjur-Siul'"
+  ],
+  [
+    2977308,
+    "Saint-Pryvé-Saint-Mesmin",
+    "FR",
+    "Centre-Val de Loire",
+    47.88,
+    1.87,
+    5382,
+    "Sen-Prive-Sen-Memen"
+  ],
+  [2977709, "Saint-Pathus", "FR", "Île-de-France", 49.07, 2.8, 5296, "Sen-Patjus"],
+  [
+    2977631,
+    "Saint-Pée-sur-Nivelle",
+    "FR",
+    "New Aquitaine",
+    43.36,
+    -1.55,
+    4682,
+    "Sen-Pe-sjur-Nivel'|Senpere"
+  ],
+  [
+    2977530,
+    "Saint-Pierre-de-Chandieu",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.65,
+    5.01,
+    4357,
+    "Sen-Perr-de-Shand'e"
+  ],
+  [
+    3569907,
+    "Saint-Pierre",
+    "MQ",
+    "Martinique",
+    14.74,
+    -61.18,
+    4125,
+    "Sen Pjeras|Sen-P'er|Sen-Perr|Senpie"
+  ],
+  [
+    2977660,
+    "Saint-Paul-en-Jarez",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.49,
+    4.57,
+    3978,
+    "Sen-Pol'-an-Zhare"
+  ],
+  [2977614, "Saint-Père-en-Retz", "FR", "Pays de la Loire", 47.21, -2.04, 3882, "Sen-Per-an-Re"],
+  [2977774, "Saint-Pair-sur-Mer", "FR", "Normandy", 48.81, -1.57, 3741, "Sen-Per-Sjur-Mer"],
+  [
+    2977411,
+    "Saint-Pierre-sur-Dives",
+    "FR",
+    "Normandy",
+    49.02,
+    -0.03,
+    3658,
+    "Sen-P'er-sjur-Div|Sen-P'err-sjur-Div|Sen-Perr-sjur-Div"
+  ],
+  [2977764, "Saint-Palais-sur-Mer", "FR", "New Aquitaine", 45.64, -1.09, 3656, "Sen-Pale-sjur-Mer"],
+  [
+    2977415,
+    "Saint-Pierre-Montlimart",
+    "FR",
+    "Pays de la Loire",
+    47.27,
+    -1.03,
+    3238,
+    "Sen-Perr-Monlimar"
+  ],
+  [
+    2977701,
+    "Saint-Paul-de-Vence",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.7,
+    7.12,
+    2984,
+    "Sen Pol d'o Vans|Sen-Pol'-de-Vans"
+  ],
+  [2977360, "Saint-Prest", "FR", "Centre-Val de Loire", 48.49, 1.53, 2385, "Sen-Pre"],
+  [
+    2977414,
+    "Saint-Pierre-Quiberon",
+    "FR",
+    "Brittany",
+    47.52,
+    -3.13,
+    2322,
+    "Sen-P'err-Kiberon|Sen-Perr-Kiberon"
+  ],
+  [
+    2977477,
+    "Saint-Pierre-de-Varengeville",
+    "FR",
+    "Normandy",
+    49.5,
+    0.93,
+    2318,
+    "Sen-P'err-De-Varanzhvil'|Sen-Perr-de-Varanzhvil'"
+  ],
+  [
+    2977497,
+    "Saint-Pierre-de-Plesguen",
+    "FR",
+    "Brittany",
+    48.45,
+    -1.91,
+    2174,
+    "Sen-P'err-De-Plegan|Sen-Perr-de-Plegan"
+  ],
+  [2977683, "Saint-Paul-de-Fenouillet", "FR", "Occitanie", 42.81, 2.5, 2049, "Sen-Pol'-de-Fenue"],
+  [759482, "Sępopol", "PL", "Warmia-Masuria", 54.27, 21.01, 2043, "Senpopol"],
+  [2975247, "Seine-Port", "FR", "Île-de-France", 48.56, 2.55, 1935, "Sen-Por"],
+  [
+    2977664,
+    "Saint-Paul-en-Chablais",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    46.38,
+    6.62,
+    1876,
+    "Sen-Pol'-an-Shable"
+  ],
+  [
+    2977762,
+    "Saint-Pal-de-Mons",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.25,
+    4.27,
+    1823,
+    "Sen-Pal'-De-Mon"
+  ],
+  [2977482, "Saint-Pierre-des-Nids", "FR", "Pays de la Loire", 48.4, -0.1, 1798, "Sen-Perr-de-Ni"],
+  [2977657, "Saint-Paulet-de-Caisson", "FR", "Occitanie", 44.26, 4.6, 1745, "Sen-Pole-de-Kesson"],
+  [
+    2977446,
+    "Saint-Pierre-la-Cour",
+    "FR",
+    "Pays de la Loire",
+    48.11,
+    -1.03,
+    1711,
+    "Sen-Perr-la-Kur"
+  ],
+  [2977780, "Saint-Pabu", "FR", "Brittany", 48.56, -4.6, 1561, "Sen-Pabju"],
+  [2977721, "Saint-Pargoire", "FR", "Occitanie", 43.53, 3.52, 1530, "Sen-Parguar"],
+  [2977373, "Saint-Porchaire", "FR", "New Aquitaine", 45.82, -0.78, 1437, "Sen-Porsher"],
+  [
+    2977323,
+    "Saint-Privat-la-Montagne",
+    "FR",
+    "Grand Est",
+    49.19,
+    6.04,
+    1408,
+    "Sen-Priva-la-Montan'"
+  ],
+  [2977309, "Saint-Prouant", "FR", "Pays de la Loire", 46.76, -0.96, 1390, "Sen-Pruan"],
+  [
+    2977719,
+    "Saint-Parize-le-Châtel",
+    "FR",
+    "Bourgogne-Franche-Comté",
+    46.85,
+    3.18,
+    1307,
+    "Sen-Pariz-Le-Shatel'"
+  ],
+  [
+    2977729,
+    "Saint-Pardoux-la-Rivière",
+    "FR",
+    "New Aquitaine",
+    45.49,
+    0.75,
+    1144,
+    "Sen-Pardu-la-Riv'er|Sen-Pardu-la-River"
+  ],
+  [2977610, "Saint-Perreux", "FR", "Brittany", 47.67, -2.11, 1136, "Sen-Perre"],
+  [
+    2977613,
+    "Saint-Père-sur-Loire",
+    "FR",
+    "Centre-Val de Loire",
+    47.77,
+    2.37,
+    1062,
+    "Sen-Per-sjur-Luar"
+  ],
+  [2977310, "Saint-Projet", "FR", "New Aquitaine", 45.74, 0.36, 1037, "Sen-Prozhe-Sen-Konstan"],
+  [
+    2977659,
+    "Saint-Paul-en-Pareds",
+    "FR",
+    "Pays de la Loire",
+    46.82,
+    -0.99,
+    1005,
+    "Sen-Pol'-an-Pare"
+  ],
+  [739808, "Şenpazar", "TR", "Kastamonu", 41.81, 33.23, 0, "Şenpazar|Senpazari"]
+]

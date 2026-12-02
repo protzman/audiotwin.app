@@ -1,0 +1,32 @@
+[
+  [2040893, "Sinŭiju", "KP", "P'yŏngan-bukto", 40.1, 124.4, 288112, "Wi-ju"],
+  [2039623, "Uiju", "KP", "P'yŏngan-bukto", 40.2, 124.53, 50081, "Wi-ju"],
+  [1605024, "Wichian Buri", "TH", "Phetchabun", 15.66, 101.11, 39272, "Wi-jiern"],
+  [2744514, "Wijchen", "NL", "Gelderland", 51.81, 5.73, 32693, "Wijchen"],
+  [2744483, "Wijk bij Duurstede", "NL", "Utrecht", 51.97, 5.34, 17465, "Wijk bij Duurstede"],
+  [2783684, "Wijnegem", "BE", "Flanders", 51.23, 4.52, 8932, "Wijnegem"],
+  [2760144, "Aalburg", "NL", "North Brabant", 51.75, 5.13, 6588, "Wijk en Aalburg"],
+  [2744489, "Wijhe", "NL", "Overijssel", 52.39, 6.13, 5640, "Wijhe|Wije"],
+  [2783696, "Wijchmaal", "BE", "Flanders", 51.14, 5.41, 3042, "Wijchmaal"],
+  [2756936, "De Wijk", "NL", "Drenthe", 52.67, 6.29, 2495, "Wijk"],
+  [2744484, "Wijk aan Zee", "NL", "North Holland", 52.49, 4.59, 2155, "Wijk aan Zee"],
+  [
+    2744459,
+    "Wijnjewoude",
+    "NL",
+    "Friesland",
+    53.06,
+    6.2,
+    2065,
+    "Wijnjewoude|Wijnjeterp|Wijnjeterp-Duurswoude"
+  ],
+  [2783669, "Wijtschate", "BE", "Flanders", 50.79, 2.88, 1978, "Wijtschate"],
+  [2744477, "Wijlre", "NL", "Limburg", 50.83, 5.9, 1960, "Wijlre"],
+  [2744495, "Wijdewormer", "NL", "North Holland", 52.5, 4.89, 1730, "Wijdewormer"],
+  [2783671, "Wijshagen", "BE", "Flanders", 51.1, 5.56, 1655, "Wijshagen"],
+  [2744498, "Wijdenes", "NL", "North Holland", 52.64, 5.16, 1525, "Wijdenes"],
+  [2744471, "Wijnandsrade", "NL", "Limburg", 50.91, 5.88, 1365, "Wijnandsrade"],
+  [2744516, "Wijbosch", "NL", "North Brabant", 51.62, 5.47, 1365, "Wijbosch"],
+  [2783694, "Wijer", "BE", "Flanders", 50.9, 5.22, 1252, "Wijer"],
+  [3082044, "Wijewo", "PL", "Greater Poland", 51.92, 16.19, 1200, "Wijewo"]
+]

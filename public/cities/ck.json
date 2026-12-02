@@ -1,0 +1,12 @@
+[
+  [1783745, "Zigong", "CN", "Sichuan", 29.34, 104.78, 1262064, "C-kung"],
+  [611403, "Ts’khinvali", "GE", "Shida Kartli", 42.23, 43.97, 32180, "Ckhinval|Ckhinvali"],
+  [538913, "Kurchaloy", "RU", "Chechnya", 43.2, 46.09, 20903, "Ckalovo"],
+  [12520246, "Ckochas", "BO", "Potosí Department", -19.91, -64.86, 14338, "Ckochas"],
+  [612890, "Mtskheta", "GE", "Mtskheta-Mtianeti", 41.85, 44.72, 7380, "Ckheta"],
+  [611398, "Tsqnet’i", "GE", "Kvemo Kartli", 41.69, 44.7, 7166, "Ckhneti|Ckneti"],
+  [824288, "Tsqaltubo", "GE", "Imereti", 42.33, 42.6, 7104, "Ckhaltubo"],
+  [7179381, "Chattahoochee Hills", "US", "GA", 33.55, -84.76, 2690, "Ckhattakhoockhee Khills"],
+  [4150733, "Chiefland", "US", "FL", 29.47, -82.86, 2218, "Ckhiefland"],
+  [3077349, "Čkyně", "CZ", "South Bohemian Region", 49.12, 13.83, 1616, "Čkyně|Ckyn"]
+]

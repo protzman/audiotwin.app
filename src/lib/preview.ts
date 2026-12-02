@@ -97,7 +97,7 @@ export function previewUpdate(path: string, patch: Record<string, unknown>) {
 let joinTimer: ReturnType<typeof setTimeout> | undefined;
 
 export async function previewSubmit(input: CardInput) {
-  const pairKey = await computePairKey(input);
+  const pairKey = `${await computePairKey(input)}-0`;
   const now = Timestamp.now();
   const selfGeo = citySchema.parse(input.selfCity);
   const twinGeo = citySchema.parse(input.twinCity);

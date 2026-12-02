@@ -1,0 +1,38 @@
+[
+  [
+    1608534,
+    "Nakhon Pathom",
+    "TH",
+    "Nakhon Pathom",
+    13.82,
+    100.04,
+    117927,
+    "Monthon Nakhon Chai Si"
+  ],
+  [
+    1606147,
+    "Songkhla",
+    "TH",
+    "Songkhla",
+    7.2,
+    100.6,
+    61758,
+    "Monthon Nakhon Si Thamarat|Monthon Nakhon Si Thammarat"
+  ],
+  [
+    1607532,
+    "Phra Nakhon Si Ayutthaya",
+    "TH",
+    "Phra Nakhon Si Ayutthaya",
+    14.35,
+    100.58,
+    50830,
+    "Monthon Ayutthaya"
+  ],
+  [1607280, "Prachin Buri", "TH", "Prachin Buri", 14.05, 101.37, 32600, "Monthon Prachin Buri"],
+  [2659613, "Monthey", "CH", "Valais", 46.25, 6.95, 17777, "Monthey"],
+  [3026273, "Château-Gontier", "FR", "Pays de la Loire", 47.83, -0.71, 12292, "Mont-Hardi"],
+  [2992495, "Monthermé", "FR", "Grand Est", 49.88, 4.73, 2806, "Monthermé"],
+  [2992476, "Monthyon", "FR", "Île-de-France", 49.01, 2.83, 1459, "Monthyon"],
+  [2992586, "Montfort-en-Chalosse", "FR", "New Aquitaine", 43.71, -0.84, 1305, "Monthort"]
+]

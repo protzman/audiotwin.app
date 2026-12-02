@@ -1,0 +1,51 @@
+[
+  [
+    295514,
+    "Bnei Brak",
+    "IL",
+    "Tel Aviv",
+    32.08,
+    34.83,
+    229996,
+    "Bnei Brak|Bne Beraq|Bnei Berak|Bnej Berak|Bnej Brak|Bney Brak"
+  ],
+  [
+    10958491,
+    "Bni Bouayach",
+    "MA",
+    "Tanger-Tetouan-Al Hoceima",
+    35.11,
+    -3.84,
+    19951,
+    "Bni Bouayach|Bni Bojazh"
+  ],
+  [2555885, "Bni Drar", "MA", "Oriental", 34.86, -1.99, 11939, "Bni Drar"],
+  [
+    2537611,
+    "Sebt Bni Garfett",
+    "MA",
+    "Tanger-Tetouan-Al Hoceima",
+    35.26,
+    -5.83,
+    11311,
+    "Bni Garfett"
+  ],
+  [2555610, "Bni Tajjit", "MA", "Oriental", 32.29, -3.47, 9269, "Bni Tajjit"],
+  [295515, "Bnei Ayish", "IL", "Central District", 31.79, 34.76, 6579, "Bnei Ayish"],
+  [2549102, "Bni Hadifa", "MA", "Tanger-Tetouan-Al Hoceima", 35.02, -4.14, 2370, "Bni Hadifa"],
+  [
+    295510,
+    "Bne Re’em",
+    "IL",
+    "Central District",
+    31.77,
+    34.79,
+    1359,
+    "Bne Re’em|BneRe'em|Bnei Re'em"
+  ],
+  [295511, "Bne Dror", "IL", "Central District", 32.26, 34.9, 1346, "Bne Dror|BneDror|Bnei Dror"],
+  [295513, "Moledet", "IL", "Northern District", 32.59, 35.44, 1211, "Bney-Brit"],
+  [295509, "Bne Tsiyon", "IL", "Central District", 32.22, 34.87, 1150, "Bne Tsiyon|Bnei Zion"],
+  [295512, "Bne Darom", "IL", "Central District", 31.82, 34.69, 1109, "Bne Darom|BneDarom"],
+  [171851, "Banān", "SY", "Aleppo", 35.97, 37.3, 0, "Bnan|Bnane"]
+]

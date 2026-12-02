@@ -1,0 +1,30 @@
+[
+  [
+    702550,
+    "Lviv",
+    "UA",
+    "Lviv",
+    49.84,
+    24.02,
+    986000,
+    "Lviv|L'viv|L'vou|L'vov|L'vov osh|Lvivo|Lvov|Lvova|Lvovas"
+  ],
+  [
+    533008,
+    "L’vovskiy",
+    "RU",
+    "Moscow Oblast",
+    55.32,
+    37.52,
+    11202,
+    "L’vovskiy|L'vovskaya|L'vovskij|L'vovskoye|Lvovskij"
+  ],
+  [3092638, "Lwówek Śląski", "PL", "Lower Silesia", 51.11, 15.59, 9657, "L'vuvek-Sljonski"],
+  [11478675, "Lvea Leu", "KH", "Kampong Cham", 12.34, 105.28, 6688, "Lvea Leu"],
+  [3005696, "Laventie", "FR", "Hauts-de-France", 50.63, 2.77, 4494, "L'Vintille"],
+  [3092639, "Lwówek", "PL", "Greater Poland", 52.45, 16.18, 2939, "L'vuvek"],
+  [1826926, "Lvea", "KH", "Siem Reap", 13.48, 103.71, 2570, "Lvea"],
+  [702545, "Lvove", "UA", "Kherson", 46.79, 33.15, 2565, "Lvove|L'vove|L'vovo"],
+  [702379, "Liutizh", "UA", "Kyiv Oblast", 50.68, 30.39, 2282, "Lvutezh"],
+  [11506732, "Lvea Sa", "KH", "Kandal", 11.46, 105.19, 1849, "Lvea Sa|Lvea Sar"]
+]

@@ -1,0 +1,32 @@
+[
+  [1813325, "Dazhou", "CN", "Sichuan", 31.21, 107.46, 1589435, "Suydin"],
+  [1793900, "Suining", "CN", "Sichuan", 30.51, 105.57, 656760, "Suynin"],
+  [1840898, "Paju", "KR", "Gyeonggi-do", 37.76, 126.77, 465617, "Suyuhyon"],
+  [1787828, "Xuyong", "CN", "Sichuan", 28.17, 105.43, 108352, "Suyung|Suyung-hsien"],
+  [
+    1793747,
+    "Suyangshan",
+    "CN",
+    "Jiangsu",
+    34.39,
+    117.76,
+    65333,
+    "Suyangshan|Su-yang-shan-hsu|Su-yang-shan-wei|Su-yang-shan-yu"
+  ],
+  [493231, "Shuya", "RU", "Ivanovo Oblast", 56.85, 41.39, 60705, "Suya"],
+  [4092671, "Sylacauga", "US", "AL", 33.17, -86.25, 12657, "Suyllecogga"],
+  [1685161, "Suyo", "PH", "Ilocos", 16.98, 120.53, 10943, "Suyo"],
+  [1510041, "Biryusinsk", "RU", "Irkutsk Oblast", 55.96, 97.82, 9583, "Suyetikha"],
+  [486413, "Suksun", "RU", "Perm Krai", 57.15, 57.4, 8284, "Suyksu"],
+  [2322722, "Suya", "NG", "Kwara State", 9.47, 3.18, 7936, "Suya"],
+  [7373227, "Suyuan", "CN", "Gansu", 33.67, 105.45, 7295, "Suyuan"],
+  [1685166, "Suyan", "PH", "Soccsksargen", 6.06, 125.39, 7229, "Suyan"],
+  [1685681, "Soyung", "PH", "Cagayan Valley", 16.7, 121.67, 5418, "Suyong"],
+  [3610251, "El Suyatal", "HN", "Francisco Morazán Department", 14.52, -87.22, 2027, "Suyatal"],
+  [489998, "Shatoy", "RU", "Chechnya", 42.87, 45.69, 1775, "Suyta"],
+  [1518687, "Suykbulak", "KZ", "Abai Region", 49.71, 81.05, 1244, "Suykbulak|Suyqbulaq"],
+  [3691647, "Suyo", "PE", "Piura", -4.51, -80, 985, "Suyo"],
+  [1529184, "Shuiding", "CN", "Xinjiang", 44.05, 80.87, 0, "Suydun|Suydung"],
+  [1793887, "Sui Xian Chengguanzhen", "CN", "Henan", 34.45, 115.04, 0, "Suysyan"],
+  [1805734, "Jinchuan", "CN", "Sichuan", 31.48, 102.06, 0, "Suytszin"]
+]

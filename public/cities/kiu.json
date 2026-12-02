@@ -1,0 +1,83 @@
+[
+  [1805179, "Jiujiang", "CN", "Jiangxi", 29.7, 116, 1164268, "Kiukiang|Kiukiang-hsien"],
+  [1795874, "Shaoguan", "CN", "Guangdong", 24.8, 113.58, 1028460, "Kiukianghsien"],
+  [
+    4005867,
+    "Ciudad General Escobedo",
+    "MX",
+    "Nuevo León",
+    25.8,
+    -100.32,
+    454967,
+    "Kiudad General Eskobedo"
+  ],
+  [1279945, "Jiuquan", "CN", "Gansu", 39.74, 98.52, 428346, "Kiuchoan|Kiuchuan|Kiuchuan-hsien"],
+  [
+    4003757,
+    "Ciudad Benito Juárez",
+    "MX",
+    "Nuevo León",
+    25.65,
+    -100.09,
+    308285,
+    "Kiudad Benito Khuarez"
+  ],
+  [1785710, "Yunjinghong", "CN", "Yunnan", 22.01, 100.8, 205523, "Kiulungkiang|Kiulunkiang"],
+  [
+    12594578,
+    "Ciudad de Las Heras",
+    "AR",
+    "Mendoza",
+    -32.85,
+    -68.84,
+    189067,
+    "Kiudad De Las Kheras"
+  ],
+  [305268, "Kütahya", "TR", "Kütahya", 39.42, 29.98, 185008, "Kiutahija"],
+  [
+    3746181,
+    "Ciudad Camilo Cienfuegos",
+    "CU",
+    "Havana",
+    23.16,
+    -82.33,
+    178041,
+    "Kiudad Kamilo Kienfuegos"
+  ],
+  [3483849, "Ciudad Valles", "MX", "San Luis Potosí", 22, -99.01, 124644, "Kiudad Val'es"],
+  [
+    1797535,
+    "Qiongshan",
+    "CN",
+    "Hainan",
+    20.01,
+    110.35,
+    87657,
+    "Kiung chow fu|Kiungchow|Kiungshan|Kiungshan-hsien"
+  ],
+  [934570, "Curepipe", "MU", "Plaines Wilhems", -20.32, 57.53, 78618, "Kiurpipas"],
+  [1803365, "Linqiong", "CN", "Sichuan", 30.42, 103.46, 55587, "Kiungchow|Kiunglaihsien"],
+  [1784272, "Zhongxin", "CN", "Yunnan", 26.62, 101.27, 51866, "Kiuyaping"],
+  [1809250, "Gupi", "CN", "Jiangsu", 34.11, 117.88, 48748, "Kiupichow"],
+  [4160812, "Key West", "US", "FL", 24.56, -81.78, 25755, "Ki-Uehst"],
+  [704608, "Kivsharivka", "UA", "Kharkiv", 49.63, 37.68, 19738, "Kiusharyuka"],
+  [2093846, "Kiunga", "PG", "Western Province", -6.12, 141.29, 11536, "Kiunga"],
+  [652559, "Kiuruvesi", "FI", "North Savo", 63.65, 26.62, 7338, "Kiuruvesi"],
+  [1820662, "Kiudang", "BN", "Tutong", 4.75, 114.73, 5063, "Kiudang"],
+  [652578, "Kiukainen", "FI", "Satakunta", 61.22, 22.08, 3358, "Kiukainen|Kiukais"],
+  [1708588, "Kiupo", "PH", "Soccsksargen", 5.84, 125.32, 2976, "Kiupo|Kiupa"],
+  [3178764, "Chiusa", "IT", "Trentino-Alto Adige", 46.64, 11.57, 2497, "Kiuza"],
+  [
+    3178758,
+    "Chiusano di San Domenico",
+    "IT",
+    "Campania",
+    40.93,
+    14.92,
+    1434,
+    "Kiuzano di San Domeniko"
+  ],
+  [313267, "Güvercinlik", "TR", "Muğla", 37.14, 27.58, 1416, "Kiuvergini"],
+  [313680, "Güllük", "TR", "Muğla", 37.24, 27.6, 0, "Kiulukioi"],
+  [1805434, "Jinping", "CN", "Yunnan", 24.03, 104.23, 0, "Kiupehhsien"]
+]

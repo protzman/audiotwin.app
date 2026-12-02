@@ -1,0 +1,154 @@
+[
+  [702320, "Makiyivka", "UA", "Donetsk", 48.05, 37.93, 338968, "Dmitriyevsk"],
+  [565955, "Dmitrov", "RU", "Moscow Oblast", 56.34, 37.52, 61607, "Dmitrov|Dmitrow"],
+  [1527299, "Talas", "KG", "Talas Region", 42.52, 72.24, 40308, "Dmitriyevka|Dmitriyevskoye"],
+  [
+    566068,
+    "Dmitriyevka",
+    "RU",
+    "Tambov Oblast",
+    52.88,
+    40.79,
+    6695,
+    "Dmitriyevka|Dmitrievka|Dmitrijevka"
+  ],
+  [
+    566015,
+    "Dmitriyev",
+    "RU",
+    "Kursk Oblast",
+    52.13,
+    35.08,
+    6171,
+    "Dmitriyev|Dmitriev|Dmitriev-L'govskij|Dmitriew-Lgowski|Dmitrijev-Lgovskij|Dmitriyev-L'govskiy|Dmitriyev-Lgovsky|Dmitryev-Lgovski"
+  ],
+  [
+    565908,
+    "Dmitrovsk",
+    "RU",
+    "Oryol oblast",
+    52.51,
+    35.15,
+    5177,
+    "Dmitrovsk|Dmitrovka|Dmitrovsk-Orlovskij|Dmitrovsk-Orlovskiy|Dmitrowsk"
+  ],
+  [
+    710033,
+    "Dmytrivka",
+    "UA",
+    "Odesa",
+    45.97,
+    28.99,
+    4806,
+    "Dmytrivka|Dmitrivka|Dmitrovka|Dmytriwka|Dmytryuka"
+  ],
+  [709993, "Delzhyler", "UA", "Odesa", 45.84, 29.49, 4071, "Dmitrivka"],
+  [709983, "Dmytrivka", "UA", "Kirovohrad", 48.79, 32.72, 4070, "Dmytrivka|Dmitrivka|Dmitrovka"],
+  [
+    566027,
+    "Dmitriyevka",
+    "RU",
+    "Bashkortostan Republic",
+    54.75,
+    55.33,
+    3796,
+    "Dmitriyevka|Dmitrievka"
+  ],
+  [
+    565979,
+    "Dmitriyevskoye",
+    "RU",
+    "Stavropol Kray",
+    45.81,
+    41.9,
+    3442,
+    "Dmitriyevskoye|Dmitrievskaja|Dmitrievskoe|Dmitriyevskaya"
+  ],
+  [
+    566000,
+    "Dmitriyevskaya",
+    "RU",
+    "Krasnodar Krai",
+    45.66,
+    40.77,
+    3412,
+    "Dmitriyevskaya|Dmitrievskaja|Dmitrijevskaja"
+  ],
+  [
+    710007,
+    "Dmytrivka",
+    "UA",
+    "Donetsk",
+    47.94,
+    38.94,
+    3170,
+    "Dmytrivka|Dmitrievka|Dmitrivka|Dmitriyevka|Dmitrovka|Dmytriwka"
+  ],
+  [
+    709994,
+    "Dmytrivka",
+    "UA",
+    "Odesa",
+    45.64,
+    29.37,
+    3144,
+    "Dmytrivka|Dmitrivka|Dmitrovka|Dmytriwka"
+  ],
+  [614891, "Dmanisi", "GE", "Kvemo Kartli", 41.33, 44.2, 3099, "Dmanisi"],
+  [614890, "Jvara", "GE", "Kvemo Kartli", 41.53, 44.35, 3038, "Dmanisi"],
+  [
+    565911,
+    "Dmitrovskiy Pogost",
+    "RU",
+    "Moscow Oblast",
+    55.31,
+    39.83,
+    2100,
+    "Dmitrovskiy Pogost|Dmitrovskij Pogost"
+  ],
+  [
+    709981,
+    "Dmytrivka",
+    "UA",
+    "Poltava",
+    49.11,
+    33.61,
+    1588,
+    "Dmytrivka|Dmitrivka|Dmitriyevka|Dmitrovka"
+  ],
+  [3100403, "Dmosin", "PL", "Łódź Voivodeship", 51.92, 19.76, 1500, "Dmosin"],
+  [709976, "Dmytrivka", "UA", "Cherkasy", 49.67, 31.85, 1391, "Dmytrivka|Dmitrivka|Dmitrovka"],
+  [
+    709992,
+    "Dmytrivka",
+    "UA",
+    "Mykolaiv",
+    46.63,
+    31.74,
+    1193,
+    "Dmytrivka|Dmitrievka|Dmitrivka|Dmitriyevka|Dmitrovka"
+  ],
+  [709995, "Dmitrovka", "UA", "Crimea", 45.48, 35.06, 947, "Dmitrovka|Dmitrivka"],
+  [3195441, "Martijanec", "HR", "Varaždin", 46.27, 16.54, 347, "D. Martijanec"],
+  [
+    709966,
+    "Dmytrushky",
+    "UA",
+    "Cherkasy",
+    48.8,
+    30.29,
+    0,
+    "Dmytrushky|Dmitrivs'ke|Dmitroskoye|Dmitrovskoe|Dmitrovskoye|Dmitrushki"
+  ],
+  [
+    709970,
+    "Dmytrivka",
+    "UA",
+    "Chernihiv Oblast",
+    50.94,
+    32.95,
+    0,
+    "Dmytrivka|Dmitrivka|Dmitriyevka|Dmitrovka"
+  ],
+  [8516247, "Dmytrivka", "UA", "Kyiv Oblast", 50.46, 30.17, 0, "Dmytrivka|Dmitrivka|Dmitrovka"]
+]

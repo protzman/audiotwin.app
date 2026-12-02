@@ -1,0 +1,58 @@
+[
+  [293619, "Sderot", "IL", "Southern District", 31.53, 34.6, 37239, "Sderot"],
+  [687432, "Zdolbuniv", "UA", "Rivne Oblast", 50.52, 26.25, 24501, "Sdolbuniw"],
+  [
+    1828733,
+    "Sdach Kong Khang Cheung",
+    "KH",
+    "Kampot",
+    10.61,
+    104.55,
+    5228,
+    "Sdach Kong Khang Cheung"
+  ],
+  [11459695, "Sdach Kong Khang Lech", "KH", "Kampot", 10.63, 104.54, 4634, "Sdach Kong Khang Lech"],
+  [
+    1825319,
+    "Phumĭ Rôméas",
+    "KH",
+    "Kampong Chhnang",
+    12.07,
+    104.52,
+    2468,
+    "Sdoc Ach Romeas|Sdok Ach Romeas"
+  ],
+  [293617, "Sde ‘Uziyyahu", "IL", "Southern District", 31.76, 34.68, 1571, "Sde ‘Uziyyahu"],
+  [293616, "Sde Warburg", "IL", "Central District", 32.2, 34.91, 1318, "Sde Warburg"],
+  [
+    293620,
+    "Sde Neẖemya",
+    "IL",
+    "Northern District",
+    33.19,
+    35.62,
+    1147,
+    "Sde Neẖemya|Sde Nehemia|SdeNehemya"
+  ],
+  [293608, "Sdot Yam", "IL", "Haifa", 32.49, 34.89, 1096, "Sdot Yam|Sdot Jam"],
+  [
+    293615,
+    "Sde Ya‘aqov",
+    "IL",
+    "Northern District",
+    32.7,
+    35.14,
+    1082,
+    "Sde Ya‘aqov|Sde Yaakov|Sdeh Yaakov|Sdey-Ya'aqov"
+  ],
+  [
+    293624,
+    "Sde H̱emed",
+    "IL",
+    "Central District",
+    32.16,
+    34.94,
+    1042,
+    "Sde H̱emed|SdeHemed|Sdei Hemed"
+  ]
+]

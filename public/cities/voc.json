@@ -1,0 +1,21 @@
+[
+  [5106129, "Watchung", "US", "NJ", 40.64, -74.45, 5916, "Vochang"],
+  [4177569, "Wauchula", "US", "FL", 27.55, -81.81, 4935, "Vochula"],
+  [2762343, "Vöcklabruck", "AT", "Upper Austria", 48, 13.66, 4229, "Vöcklabruck"],
+  [2816795, "Vogtareuth", "DE", "Bavaria", 47.95, 12.18, 3045, "Voctareit"],
+  [
+    2762341,
+    "Vöcklamarkt",
+    "AT",
+    "Upper Austria",
+    48,
+    13.48,
+    2217,
+    "Vöcklamarkt|Vocklamarkt-am Haushamerfeld"
+  ],
+  [2817080, "Vockerode", "DE", "Saxony-Anhalt", 51.85, 12.35, 1741, "Vockerode"],
+  [775754, "Boćki", "PL", "Podlasie", 52.65, 23.04, 1500, "Voc'ki"],
+  [251849, "Vokhaïkó", "GR", "Peloponnese", 37.95, 22.79, 1020, "Vochaiko"],
+  [3187503, "Voćin", "HR", "Virovitica-Podravina", 45.62, 17.55, 956, "Voćin|Vochin"],
+  [6535436, "Vocca", "IT", "Piedmont", 45.83, 8.2, 52, "Vocca"]
+]

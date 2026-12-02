@@ -1,0 +1,18 @@
+[
+  [7303419, "East Jerusalem", "PS", "West Bank", 31.78, 35.23, 428304, "Wschodnia Jerozolima"],
+  [
+    471101,
+    "Vsevolozhsk",
+    "RU",
+    "Leningradskaya Oblast'",
+    60.02,
+    30.67,
+    48224,
+    "Wsewoloschsk|Wsewolozsk|Wsiewolozsk"
+  ],
+  [3062339, "Vsetín", "CZ", "Zlín", 49.34, 18, 24974, "Wsetin|Wszetyn"],
+  [3081300, "Wschowa", "PL", "Lubusz", 51.81, 16.32, 14458, "Wschowa"],
+  [3062342, "Všetaty", "CZ", "Central Bohemia", 50.28, 14.59, 2495, "Wschetat"],
+  [3062360, "Všemina", "CZ", "Zlín", 49.28, 17.88, 1061, "Wschemin|Wschemina"],
+  [3062351, "Všeruby", "CZ", "Plzeň Region", 49.84, 13.23, 1017, "Wscherau"]
+]

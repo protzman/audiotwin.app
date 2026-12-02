@@ -1,0 +1,30 @@
+[
+  [3103556, "Białogard", "PL", "West Pomerania", 54.01, 15.99, 24368, "Biologarda"],
+  [616790, "Byureghavan", "AM", "Kotayk", 40.31, 44.6, 11819, "Biouregavan"],
+  [3032662, "Bihorel", "FR", "Normandy", 49.45, 1.12, 8589, "Biorel"],
+  [3032579, "Biot", "FR", "Provence-Alpes-Côte d'Azur", 43.63, 7.1, 7737, "Biot"],
+  [2966154, "Birr", "IE", "Leinster", 53.09, -7.91, 5741, "Biorra"],
+  [3204121, "Biograd na Moru", "HR", "Zadar", 43.94, 15.45, 5601, "Biograd na Moru|Biograd"],
+  [2801907, "Bioul", "BE", "Wallonia", 50.33, 4.8, 2266, "Bioul|Biou"],
+  [3103531, "Biały Bór", "PL", "West Pomerania", 53.9, 16.84, 2209, "Biolo"],
+  [2661498, "Bioggio", "CH", "Ticino", 46.01, 8.91, 1784, "Bioggio|Bioegg|Bioggium"],
+  [2291559, "Bloma", "CI", "Montagnes", 7.81, -8.06, 1625, "Biomba"],
+  [5328724, "Biola", "US", "CA", 36.8, -120.02, 1623, "Biola"],
+  [873835, "Biorki", "RU", "Moscow Oblast", 55.05, 38.61, 1524, "Biorki"],
+  [2291558, "Biongouiné", "CI", "Montagnes", 7.16, -7.8, 1479, "Biongouiné"],
+  [6534522, "Bione", "IT", "Lombardy", 45.67, 10.34, 1386, "Bione"],
+  [6620100, "Biol", "FR", "Auvergne-Rhône-Alpes", 45.49, 5.39, 1343, "Biol"],
+  [3128009, "Biota", "ES", "Aragon", 42.26, -1.19, 1158, "Biota"],
+  [
+    3182022,
+    "Bioglio-Portula-Andrè",
+    "IT",
+    "Piedmont",
+    45.62,
+    8.14,
+    504,
+    "Bioglio-Portula-Andrè|Bioglio"
+  ],
+  [3182019, "Bionaz", "IT", "Aosta Valley", 45.87, 7.42, 27, "Bionaz"],
+  [3351615, "Biópio", "AO", "Benguela", -12.47, 13.74, 0, "Biópio"]
+]

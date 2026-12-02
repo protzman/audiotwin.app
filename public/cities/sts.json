@@ -1,0 +1,59 @@
+[
+  [3083829, "Szczecin", "PL", "West Pomerania", 53.43, 14.55, 395513, "Stsetsin"],
+  [2997000, "Paris 06 Luxembourg", "FR", "Île-de-France", 48.85, 2.33, 40389, "St. Sulpice"],
+  [
+    3084415,
+    "Strzelce Opolskie",
+    "PL",
+    "Opole Voivodeship",
+    50.51,
+    18.3,
+    20241,
+    "Stselce Opolske|Stshel'ce-Opol's'ki|Stshel'ce-Opol'ske|Stshelce Opolske|Stshelce Opolskje"
+  ],
+  [495206, "Shchigry", "RU", "Kursk Oblast", 51.88, 36.91, 19198, "Stsigro|Stsigry"],
+  [3084440, "Strzegom", "PL", "Lower Silesia", 50.96, 16.35, 16106, "Stsegoma|Stshegom"],
+  [4220861, "Saint Simon Mills", "US", "GA", 31.17, -81.41, 13915, "St. Simon Mills"],
+  [
+    4220866,
+    "Saint Simons Island",
+    "US",
+    "GA",
+    31.15,
+    -81.37,
+    13000,
+    "St. Simons|St. Simons Island"
+  ],
+  [3084404, "Strzelin", "PL", "Lower Silesia", 50.78, 17.06, 12394, "Stshelin"],
+  [
+    3084421,
+    "Strzelce Krajeńskie",
+    "PL",
+    "Lubusz",
+    52.88,
+    15.53,
+    9978,
+    "Stselce Krajenske|Stshel'ce-Kraen'ske|Stshel'ce-Kraens'ke|Stshelce Krajenske|Stshelce Krajenskje"
+  ],
+  [3042286, "Saint Sampson", "GG", "St Sampson", 49.48, -2.52, 8966, "St. Sampson"],
+  [757957, "Strzyżów", "PL", "Subcarpathia", 49.87, 21.79, 8739, "Stshizhov|Stshizhuv|Stsizova"],
+  [113848, "Sīs", "IR", "East Azerbaijan", 38.2, 45.81, 6106, "Sts"],
+  [757461, "Szczawnica", "PL", "Lesser Poland", 49.42, 20.48, 6032, "Stsavnitsa"],
+  [
+    3084396,
+    "Strzelno",
+    "PL",
+    "Kujawsko-Pomorskie",
+    52.63,
+    18.17,
+    5951,
+    "Stselno|Stshel'no|Stshelno"
+  ],
+  [6158349, "St. Stephen", "CA", "New Brunswick", 45.18, -67.3, 4415, "St. Stephen"],
+  [757993, "Strzegowo", "PL", "Mazovia", 52.89, 20.29, 2000, "Stshegovo-Osada"],
+  [2766399, "Sankt Stefan", "AT", "Carinthia", 46.81, 14.85, 1729, "St. Stefan im Lavanttal"],
+  [4594546, "Saint Stephen", "US", "SC", 33.4, -79.92, 1697, "St. Stephen"],
+  [2658806, "Sankt Stephan", "CH", "Bern", 46.51, 7.4, 1352, "St. Stephan"],
+  [6424194, "Saint Saviour", "GG", "Saint Saviour", 49.46, -2.64, 0, "St. Saviour"],
+  [7303237, "Saint Saphorin", "CH", "Vaud", 46.47, 6.8, 0, "St-Saphorin (Lavaux)"]
+]

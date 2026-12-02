@@ -1,11 +1,19 @@
 import { describe, expect, it } from "vite-plus/test";
 import { normalizeText } from "./normalize";
-import { canonicalPairString, computePairKey } from "./pairKey";
+import { canonicalPairString, computePairKey, isNear } from "./pairKey";
 import { cardInputSchema, type City } from "./schema";
 
 const austin: City = { id: 4671654, name: "Austin", cc: "US", lat: 30.27, lng: -97.74 };
 const lisbon: City = { id: 2267057, name: "Lisbon", cc: "PT", lat: 38.72, lng: -9.14 };
 const tokyo: City = { id: 1850147, name: "Tokyo", cc: "JP", lat: 35.69, lng: 139.69 };
+const fallsChurch: City = { id: 4758390, name: "Falls Church", cc: "US", lat: 38.88, lng: -77.17 };
+const washington: City = { id: 4140963, name: "Washington", cc: "US", lat: 38.9, lng: -77.04 };
+const baltimore: City = { id: 4347778, name: "Baltimore", cc: "US", lat: 39.29, lng: -76.61 };
+const richmond: City = { id: 4781708, name: "Richmond", cc: "US", lat: 37.55, lng: -77.46 };
+const newYork: City = { id: 5128581, name: "New York City", cc: "US", lat: 40.71, lng: -74.01 };
+const ghent: City = { id: 2797656, name: "Gent", cc: "BE", lat: 51.05, lng: 3.72 };
+const lille: City = { id: 2998324, name: "Lille", cc: "FR", lat: 50.63, lng: 3.06 };
+const brussels: City = { id: 2800866, name: "Brussels", cc: "BE", lat: 50.85, lng: 4.35 };
 
 const shared = { artistA: "The Weeknd", artistB: "Beyoncé", listeningDecade: 20, topGenre: "R&B" };
 
@@ -41,28 +49,49 @@ describe("pair key", () => {
     expect(a).toMatch(/^[0-9a-f]{64}$/);
   });
 
-  it("differs when any shared field or city differs", async () => {
+  it("ignores the exact cities (proximity is checked separately) but not the countries", async () => {
+    const base = await computePairKey({ ...shared, selfCity: fallsChurch, twinCity: ghent });
+    expect(await computePairKey({ ...shared, selfCity: washington, twinCity: brussels })).toBe(
+      base,
+    );
+    expect(await computePairKey({ ...shared, selfCity: ghent, twinCity: fallsChurch })).toBe(base);
+    expect(await computePairKey({ ...shared, selfCity: fallsChurch, twinCity: lille })).not.toBe(
+      base,
+    );
+  });
+
+  it("differs when any shared field differs", async () => {
     const base = await computePairKey({ ...shared, selfCity: austin, twinCity: lisbon });
     const variants = [
-      { ...shared, artistA: "Drake", selfCity: austin, twinCity: lisbon },
-      {
-        ...shared,
-        artistA: shared.artistB,
-        artistB: shared.artistA,
-        selfCity: austin,
-        twinCity: lisbon,
-      },
-      { ...shared, listeningDecade: 30, selfCity: austin, twinCity: lisbon },
-      { ...shared, topGenre: "pop", selfCity: austin, twinCity: lisbon },
-      { ...shared, selfCity: austin, twinCity: tokyo },
+      { ...shared, artistA: "Drake" },
+      { ...shared, artistA: shared.artistB, artistB: shared.artistA },
+      { ...shared, listeningDecade: 30 },
+      { ...shared, topGenre: "pop" },
     ];
-    for (const v of variants) expect(await computePairKey(v)).not.toBe(base);
+    for (const v of variants)
+      expect(await computePairKey({ ...v, selfCity: austin, twinCity: lisbon })).not.toBe(base);
+    expect(await computePairKey({ ...shared, selfCity: austin, twinCity: tokyo })).not.toBe(base);
   });
 
   it("has a stable canonical form", () => {
     expect(canonicalPairString({ ...shared, selfCity: lisbon, twinCity: austin })).toBe(
-      "audiotwin-v1|weeknd|beyonce|20|r and b|2267057|4671654",
+      "audiotwin-v2|weeknd|beyonce|20|r and b|PT|US",
     );
+  });
+});
+
+describe("isNear (keep in sync with near() in firestore.rules)", () => {
+  it("treats a suburb and its big city as the same place", () => {
+    expect(isNear(fallsChurch, washington)).toBe(true);
+    expect(isNear(washington, fallsChurch)).toBe(true);
+    expect(isNear(fallsChurch, baltimore)).toBe(true); // ~75 km
+    expect(isNear(ghent, brussels)).toBe(true); // ~50 km
+  });
+  it("rejects far-away cities and other countries", () => {
+    expect(isNear(fallsChurch, newYork)).toBe(false); // ~330 km
+    expect(isNear(washington, richmond)).toBe(false); // ~150 km
+    expect(isNear(ghent, lille)).toBe(false); // close, but another country
+    expect(isNear(austin, lisbon)).toBe(false);
   });
 });
 

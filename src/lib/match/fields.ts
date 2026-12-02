@@ -14,7 +14,7 @@ export const FIELD_ROLES = {
   topGenre: "shared",
   starSign: "info",
   joinYear: "info",
-  location: "mirrored",
+  location: "mirrored", // country is in the key; the city itself is matched by proximity
 } as const;
 
 export type FieldName = keyof typeof FIELD_ROLES;
@@ -25,7 +25,16 @@ export const SHARED_FIELDS = (Object.keys(FIELD_ROLES) as FieldName[]).filter(
 ) as Array<"artistA" | "artistB" | "listeningDecade" | "topGenre">;
 
 /** Bump if normalization or the hashed fields change, so old and new keys never collide. */
-export const PAIR_KEY_VERSION = "audiotwin-v1";
+export const PAIR_KEY_VERSION = "audiotwin-v2";
+
+/** Pairs sharing a key are disambiguated into numbered slots: pairs/{key}-0 … pairs/{key}-{PAIR_SLOTS-1}. */
+export const PAIR_SLOTS = 5;
+
+/**
+ * Cities are matched by proximity, not exact id, because Spotify may label you by a nearby
+ * bigger city (Falls Church → Washington). Keep these numbers identical to `near()` in firestore.rules.
+ */
+export const NEAR = { lat: 1.0, lng: 1.3, lngHighLat: 2.6, highLat: 50 } as const;
 
 export const ZODIAC = [
   "aries",

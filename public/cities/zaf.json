@@ -1,0 +1,38 @@
+[
+  [293253, "Jaffa", "IL", "Tel Aviv", 32.05, 34.75, 100000, "Zafo"],
+  [346201, "Zaafarana", "EG", "Red Sea", 29.11, 32.66, 46993, "Za`faranah|Zafarana"],
+  [740430, "Safranbolu", "TR", "Karabük Province", 41.25, 32.69, 35242, "Zafranboli"],
+  [1512287, "Zafar", "UZ", "Tashkent Region", 40.98, 68.9, 24781, "Zafar"],
+  [1162285, "Zafarwal", "PK", "Punjab", 32.34, 74.9, 23078, "Zafarwal|Zaffarwal"],
+  [2509377, "Zafra", "ES", "Extremadura", 38.43, -6.42, 16424, "Zafra"],
+  [
+    2522696,
+    "Zafferana Etnea",
+    "IT",
+    "Sicily",
+    37.68,
+    15.1,
+    9214,
+    "Zafferana Etnea|Zafarana Etnea|Zaffarana Etnea|Zafferana"
+  ],
+  [1252702, "Zafarābād", "IN", "Uttar Pradesh", 25.7, 82.73, 9106, "Zafarābād"],
+  [417469, "Zafreh", "IR", "Isfahan", 32.5, 51.5, 4000, "Zafreh"],
+  [2783380, "Zaffelare", "BE", "Flanders", 51.13, 3.86, 3949, "Zaffelare"],
+  [2658892, "Safenwil", "CH", "Aargau", 47.32, 7.98, 3201, "Zafenvil'"],
+  [2842438, "Saffig", "DE", "Rheinland-Pfalz", 50.38, 7.42, 2184, "Zaffig|Zafig"],
+  [2509379, "Zafarraya", "ES", "Andalusia", 36.98, -4.14, 2181, "Zafarraya"],
+  [2464050, "Zaafrane", "TN", "Kebili Governorate", 33.44, 8.92, 1094, "Za`faran"],
+  [2509375, "Zafra de Záncara", "ES", "Castille-La Mancha", 39.89, -2.56, 169, "Zafra de Záncara"],
+  [3104372, "Zafrilla", "ES", "Castille-La Mancha", 40.2, -1.62, 126, "Zafrilla"],
+  [
+    1512286,
+    "Zafarobod Shaharchasi",
+    "UZ",
+    "Jizzakh Region",
+    40.39,
+    67.82,
+    0,
+    "Zafarobod Shaharchasi|Zafarabad|Zafarobod"
+  ],
+  [1514815, "Zafarobod", "TJ", "Sughd", 40.18, 68.85, 0, "Zafarobod|Zafapobod|Zafarabad|Zafarabod"]
+]

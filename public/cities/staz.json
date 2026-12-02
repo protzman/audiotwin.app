@@ -1,0 +1,23 @@
+[
+  [12022837, "Centrale", "IT", "Lombardy", 45.49, 9.21, 18831, "Stazione Centrale"],
+  [692844, "Starychi", "UA", "Lviv", 49.98, 23.56, 3293, "Stazhiska"],
+  [8948874, "Stazione-Fornola", "IT", "Liguria", 44.13, 9.89, 2990, "Stazione-Fornola"],
+  [8948924, "Stazione", "IT", "The Marches", 43.5, 13.15, 2446, "Stazione"],
+  [3166182, "Stazzano", "IT", "Piedmont", 44.73, 8.87, 2021, "Stazzano"],
+  [8949003, "Stazione", "IT", "Tuscany", 43.91, 11.01, 1960, "Stazione"],
+  [
+    8949072,
+    "Stazione Montalto-Coretto",
+    "IT",
+    "Calabria",
+    39.41,
+    16.24,
+    1712,
+    "Stazione Montalto-Coretto"
+  ],
+  [8949327, "Stazione Masotti", "IT", "Tuscany", 43.91, 10.85, 1128, "Stazione Masotti"],
+  [8949344, "Stazione di Allerona", "IT", "Umbria", 42.79, 12.04, 1107, "Stazione di Allerona"],
+  [3171717, "Stazione di Padule", "IT", "Umbria", 43.31, 12.62, 1014, "Stazione di Padule"],
+  [6534453, "Stazzona", "IT", "Lombardy", 46.14, 9.28, 634, "Stazzona"],
+  [6534660, "Stazione Valmozzola", "IT", "Emilia-Romagna", 44.58, 9.94, 58, "Stazione Valmozzola"]
+]

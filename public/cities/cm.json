@@ -1,0 +1,16 @@
+[
+  [4024263, "Sarabia", "MX", "Guanajuato", 20.52, -101.06, 5280, "C. Militar Sarabia"],
+  [2778439, "Gmünd", "AT", "Lower Austria", 48.77, 14.98, 4423, "Cmunt"],
+  [774058, "Cmolas", "PL", "Subcarpathia", 50.3, 21.74, 4000, "Cmolas"],
+  [
+    774069,
+    "Ćmielów",
+    "PL",
+    "Świętokrzyskie",
+    50.89,
+    21.51,
+    3194,
+    "Ćmielów|Cmeljuv|Cmelova|Cmjelov"
+  ],
+  [2771010, "Mureck", "AT", "Styria", 46.71, 15.77, 1501, "Cmurek"]
+]

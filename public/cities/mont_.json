@@ -1,0 +1,24 @@
+[
+  [2790869, "Mons", "BE", "Wallonia", 50.45, 3.95, 95299, "Mont|Montes"],
+  [
+    2992126,
+    "Mont-près-Chambord",
+    "FR",
+    "Centre-Val de Loire",
+    47.56,
+    1.46,
+    3149,
+    "Mont-près-Chambord|Mont"
+  ],
+  [
+    2991954,
+    "Mont-sous-Vaudrey",
+    "FR",
+    "Bourgogne-Franche-Comté",
+    46.98,
+    5.6,
+    1214,
+    "Mont-sous-Vaudrey|Mont"
+  ],
+  [2993189, "Mont", "FR", "New Aquitaine", 43.43, -0.65, 1049, "Mont"]
+]

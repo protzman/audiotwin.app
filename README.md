@@ -5,8 +5,9 @@ Vite+ · React · TypeScript · Zod · shadcn/ui · Firebase (Auth, Firestore, H
 
 ## How matching works (no backend)
 
-Both twins compute the same `pairKey = sha256(shared slide fields + sorted city pair)` on their phones
-(`src/lib/match/`). `firestore.rules` lets at most two people claim a pair, requires mirrored cities,
+Both twins compute the same `pairKey = sha256(shared slide fields + sorted country pair)` on their phones
+(`src/lib/match/`). Pairs live in numbered slots `pairs/{key}-0..4`. `firestore.rules` lets at most two
+people claim a pair, requires mirrored cities within ~100 km (Spotify may label you by a nearby big city),
 locks each account to one card forever, and limits reads of the pair/chat to its two members.
 Field roles live in `src/lib/match/fields.ts`. Adjust them once real screenshots are in.
 
@@ -20,7 +21,7 @@ vp test                       # unit tests
 vp check                      # format + lint + types
 ```
 
-City data: put GeoNames `cities15000.txt` in `scripts/data/` and run `vpr cities` (already generated).
+City data: put GeoNames `cities1000.txt` + `admin1CodesASCII.txt` in `scripts/data/` and run `vpr cities` (already generated into `public/cities/`).
 
 ## Launch checklist
 

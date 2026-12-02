@@ -1,0 +1,45 @@
+[
+  [2036933, "Helong", "CN", "Jilin", 42.54, 129, 85756, "San-tao-kou"],
+  [
+    1529239,
+    "Sandaohezi",
+    "CN",
+    "Xinjiang",
+    44.33,
+    85.62,
+    60129,
+    "San-tao-ho|San-tao-ho-tzu|San-tao-ho-tzu-chen|San-tao-ho-tzu-hsiang"
+  ],
+  [
+    3109705,
+    "Santa Olalla",
+    "ES",
+    "Castille-La Mancha",
+    40.02,
+    -4.43,
+    3024,
+    "Santa Olalla|Santa Olalla de Toledo"
+  ],
+  [3109693, "Santa Oliva", "ES", "Catalonia", 41.25, 1.55, 2761, "Santa Oliva"],
+  [
+    3109699,
+    "Santa Olalla de Bureba",
+    "ES",
+    "Castille and León",
+    42.48,
+    -3.44,
+    31,
+    "Santa Olalla de Bureba"
+  ],
+  [2033298, "Youyi", "CN", "Heilongjiang", 46.76, 131.8, 0, "San-tao-kang"],
+  [
+    2511103,
+    "Santa Olalla del Cala",
+    "ES",
+    "Andalusia",
+    37.9,
+    -6.22,
+    0,
+    "Santa Olalla del Cala|Santa Olalla|Santa Olalla de Cala|Santa Ololla del Cala"
+  ]
+]

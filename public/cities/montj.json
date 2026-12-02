@@ -1,0 +1,30 @@
+[
+  [525404, "Monchegorsk", "RU", "Murmansk", 67.94, 32.87, 49868, "Montjegorsk"],
+  [3380892, "Rémire-Montjoly", "GF", "Guyane", 4.92, -52.27, 19029, "Montjoli"],
+  [2869756, "Monschau", "DE", "North Rhine-Westphalia", 50.55, 6.24, 12945, "Montjoie"],
+  [6944113, "Mont-Joli", "CA", "Quebec", 48.58, -68.19, 6568, "Mont-Joli"],
+  [3021397, "Dieulefit", "FR", "Auvergne-Rhône-Alpes", 44.53, 5.06, 3214, "Mont-Jabron"],
+  [
+    2992354,
+    "Montjean-sur-Loire",
+    "FR",
+    "Pays de la Loire",
+    47.39,
+    -0.86,
+    2796,
+    "Montjean-sur-Loire|Montjean"
+  ],
+  [2991935, "Montussan", "FR", "New Aquitaine", 44.88, -0.43, 2596, "Montjussan"],
+  [3172658, "Montjovet", "IT", "Aosta Valley", 45.71, 7.67, 1742, "Montjovet"],
+  [2992347, "Montjoire", "FR", "Occitanie", 43.77, 1.53, 1145, "Montjoire"],
+  [
+    2992350,
+    "Montjoie-en-Couserans",
+    "FR",
+    "Occitanie",
+    43,
+    1.16,
+    1037,
+    "Montjoie-en-Couserans|Montjoie|Montjoie-en Conserans"
+  ]
+]

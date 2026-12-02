@@ -1,0 +1,51 @@
+[
+  [6155721, "St. Catharines", "CA", "Ontario", 43.17, -79.24, 136803, "St. Catharines"],
+  [213940, "Kasongo", "CD", "Maniema", -4.43, 26.67, 81629, "St Charles"],
+  [5044407, "Saint Cloud", "US", "MN", 45.56, -94.16, 65842, "St. Cloud"],
+  [4406831, "Saint Charles", "US", "MO", 38.78, -90.48, 65794, "St. Charles"],
+  [5010978, "Saint Clair Shores", "US", "MI", 42.5, -82.89, 59715, "St. Clair Shores"],
+  [4796512, "Saint Croix", "VI", "Saint Croix Island", 17.73, -64.75, 50601, "St Croix"],
+  [4367734, "Saint Charles", "US", "MD", 38.6, -76.94, 36376, "St. Charles"],
+  [4170965, "Saint Cloud", "US", "FL", 28.25, -81.28, 35183, "St. Cloud"],
+  [
+    7259034,
+    "St. Charles",
+    "US",
+    "MD",
+    38.61,
+    -76.92,
+    33379,
+    "St. Charles|St. Charl'z|St. Charles CDP"
+  ],
+  [4908737, "St. Charles", "US", "IL", 41.91, -88.31, 32974, "St. Charles"],
+  [8349321, "St Clair", "AU", "New South Wales", -33.8, 150.78, 19856, "St Clair"],
+  [
+    2980933,
+    "Saint-Cyr-sur-Mer",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.18,
+    5.7,
+    12185,
+    "St-Cyr-sur-Mer"
+  ],
+  [2981209, "Saint-Chamas", "FR", "Provence-Alpes-Côte d'Azur", 43.55, 5.04, 6901, "St Chamas"],
+  [5169130, "Saint Clairsville", "US", "OH", 40.08, -80.9, 5184, "St. Clairsville"],
+  [4406840, "Saint Clair", "US", "MO", 38.35, -90.98, 4724, "St. Clair"],
+  [8521413, "Saint Catherine", "EG", "South Sinai", 28.56, 33.95, 4603, "St. Catherine"],
+  [5044374, "Saint Charles", "US", "MN", 43.97, -92.06, 3735, "St. Charles"],
+  [2638828, "Saint Columb Major", "GB", "England", 50.43, -4.94, 3679, "St Columb"],
+  [12217595, "St Clair", "AU", "South Australia", -34.87, 138.54, 1712, "St Clair"],
+  [
+    3167680,
+    "Santa Cristina Valgardena",
+    "IT",
+    "Trentino-Alto Adige",
+    46.56,
+    11.73,
+    1477,
+    "St. Christina|St. Christina in Groeden"
+  ],
+  [6155763, "St. Clements", "CA", "Ontario", 43.52, -80.65, 1240, "St. Clements"],
+  [12536488, "Sānt Kātrīnā", "EG", "South Sinai", 28.56, 33.95, 0, "St Catherine|StCatherine"]
+]

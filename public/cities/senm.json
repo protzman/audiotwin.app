@@ -1,0 +1,487 @@
+[
+  [1796663, "Sanming", "CN", "Fujian", 26.25, 117.62, 602166, "Senming shehiri"],
+  [3717588, "Saint-Marc", "HT", "Artibonite", 19.11, -72.7, 266642, "Sen-Mark"],
+  [
+    3717560,
+    "Saint-Michel de l'Atalaye",
+    "HT",
+    "Artibonite",
+    19.37,
+    -72.33,
+    95216,
+    "Sen Michel Latalay"
+  ],
+  [
+    2978179,
+    "Saint-Maur-des-Fossés",
+    "FR",
+    "Île-de-France",
+    48.79,
+    2.49,
+    75402,
+    "Sen Mor de Fose|Sen-Mor-de-Fosse"
+  ],
+  [2978640, "Saint-Malo", "FR", "Brittany", 48.65, -2.01, 50676, "Sen Malo|Senmalo"],
+  [
+    2978317,
+    "Saint-Martin-d'Hères",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.18,
+    5.76,
+    35528,
+    "Sen-Marten-d'Ehr|Sen-Marten-d'Er"
+  ],
+  [
+    2978072,
+    "Saint-Médard-en-Jalles",
+    "FR",
+    "New Aquitaine",
+    44.9,
+    -0.72,
+    29742,
+    "Sen Medar an Zhal"
+  ],
+  [2978621, "Saint-Mandé", "FR", "Île-de-France", 48.84, 2.42, 21261, "Sen Mande"],
+  [
+    2977952,
+    "Saint-Michel-sur-Orge",
+    "FR",
+    "Île-de-France",
+    48.63,
+    2.31,
+    20824,
+    "Sen Mishel sir Orzh|Sen-Mishel'-sjur-Orzh"
+  ],
+  [
+    2978100,
+    "Saint-Maximin-la-Sainte-Baume",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.45,
+    5.86,
+    15225,
+    "Sen-Maksimen-la-Sent-Bom"
+  ],
+  [
+    2978439,
+    "Saint-Martin-Boulogne",
+    "FR",
+    "Hauts-de-France",
+    50.73,
+    1.62,
+    12414,
+    "Sen-Marten-Bulon'"
+  ],
+  [
+    2978396,
+    "Saint-Martin-de-Crau",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.64,
+    4.81,
+    11555,
+    "Sen-Marten-de-Kro"
+  ],
+  [2978105, "Saint-Max", "FR", "Grand Est", 48.7, 6.21, 11123, "Sen-Maks"],
+  [
+    1822227,
+    "Sen Monorom",
+    "KH",
+    "Mondolkiri",
+    12.46,
+    107.19,
+    7944,
+    "Sen Monorom|Sen Monorum|Sen Moronom|Senmanorum|Senmonorom|Senmonourom"
+  ],
+  [
+    2978618,
+    "Saint-Mandrier-sur-Mer",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.08,
+    5.93,
+    6987,
+    "Sen-Mandrie-sjur-Mer"
+  ],
+  [
+    2978658,
+    "Saint-Macaire-en-Mauges",
+    "FR",
+    "Pays de la Loire",
+    47.12,
+    -0.99,
+    6033,
+    "Sen-Makehr-an-Mozh|Sen-Maker-an-Mozh"
+  ],
+  [
+    2977947,
+    "Saint-Mitre-les-Remparts",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.46,
+    5.01,
+    5758,
+    "Sen-Mitr-le-Rampar"
+  ],
+  [
+    2978238,
+    "Saint-Martin-le-Vinoux",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.2,
+    5.72,
+    5589,
+    "Sen-Marten-le-Vinu"
+  ],
+  [2977948, "Saint-Mihiel", "FR", "Grand Est", 48.89, 5.55, 5325, "Sen-Miel'"],
+  [3168070, "San Marino", "SM", "San Marino", 43.94, 12.45, 4500, "Sen Maren"],
+  [
+    2978199,
+    "Saint-Mathieu-de-Tréviers",
+    "FR",
+    "Occitanie",
+    43.77,
+    3.86,
+    4482,
+    "Sen-Mat'e-De-Trev'e|Sen-Mat'e-de-Treve"
+  ],
+  [
+    2978163,
+    "Saint-Maurice-de-Beynost",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.83,
+    4.98,
+    4379,
+    "Sen Moris de Beno|Sen-Moris-de-Bejno"
+  ],
+  [
+    2978344,
+    "Saint-Martin-de-Seignanx",
+    "FR",
+    "New Aquitaine",
+    43.54,
+    -1.39,
+    4345,
+    "Sen-Marten-De-Sen'jan"
+  ],
+  [2978067, "Saint-Méen-le-Grand", "FR", "Brittany", 48.19, -2.19, 4028, "Sen-Mean-Le-Gran"],
+  [
+    2978447,
+    "Saint-Martin-au-Laërt",
+    "FR",
+    "Hauts-de-France",
+    50.75,
+    2.24,
+    3881,
+    "Sen-Marten-O-Laer"
+  ],
+  [
+    2978263,
+    "Saint-Martin-la-Plaine",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.55,
+    4.6,
+    3482,
+    "Sen-Marten-La-Plen"
+  ],
+  [
+    2978565,
+    "Saint-Marcellin-en-Forez",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.5,
+    4.17,
+    3440,
+    "Sen-Marsellen-An-Fore"
+  ],
+  [
+    2978004,
+    "Saint-Michel-Chef-Chef",
+    "FR",
+    "Pays de la Loire",
+    47.18,
+    -2.16,
+    3435,
+    "Sen-Mishel'-Shef-Shef"
+  ],
+  [2978622, "Saint-Mammès", "FR", "Île-de-France", 48.38, 2.82, 3429, "Sen-Mamme"],
+  [
+    2978636,
+    "Saint-Malo-de-Guersac",
+    "FR",
+    "Pays de la Loire",
+    47.35,
+    -2.18,
+    3408,
+    "Sen-Malo-De-Gersak"
+  ],
+  [
+    2977986,
+    "Saint-Michel-de-Maurienne",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.22,
+    6.47,
+    3174,
+    "Sen-Mishel'-de-Morenn"
+  ],
+  [2977943, "Saint-Molf", "FR", "Pays de la Loire", 47.39, -2.43, 2860, "Sen-Mol'"],
+  [2978361, "Saint-Martin-de-Ré", "FR", "New Aquitaine", 46.2, -1.37, 2812, "Sen-Marten-de-Re"],
+  [
+    2978582,
+    "Saint-Marcel-d'Ardèche",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    44.33,
+    4.62,
+    2393,
+    "Sen-Marsel'-d'Ardesh"
+  ],
+  [
+    2978520,
+    "Saint-Mars-la-Jaille",
+    "FR",
+    "Pays de la Loire",
+    47.53,
+    -1.18,
+    2371,
+    "Sen-Mars-La-Zhaj"
+  ],
+  [
+    2978529,
+    "Saint-Mars-de-Coutais",
+    "FR",
+    "Pays de la Loire",
+    47.11,
+    -1.74,
+    2360,
+    "Sen-Mars-de-Kute"
+  ],
+  [
+    2978197,
+    "Saint-Mathurin-sur-Loire",
+    "FR",
+    "Pays de la Loire",
+    47.41,
+    -0.32,
+    2356,
+    "Sen-Matjuren-Sjur-Luar"
+  ],
+  [
+    2977957,
+    "Saint-Michel-Mont-Mercure",
+    "FR",
+    "Pays de la Loire",
+    46.83,
+    -0.88,
+    2073,
+    "Sen-Mishel'-Mon-Merkjur"
+  ],
+  [
+    2978065,
+    "Saint-Melaine-sur-Aubance",
+    "FR",
+    "Pays de la Loire",
+    47.37,
+    -0.5,
+    2052,
+    "Sen-Melen-sjur-Obans"
+  ],
+  [
+    2977953,
+    "Saint-Michel-sur-Meurthe",
+    "FR",
+    "Grand Est",
+    48.32,
+    6.89,
+    1993,
+    "Sen-Mishel'-Sjur-Mert"
+  ],
+  [
+    2978394,
+    "Saint-Martin-de-Fontenay",
+    "FR",
+    "Normandy",
+    49.12,
+    -0.37,
+    1962,
+    "Sen-Marten-de-Fontene"
+  ],
+  [
+    2978440,
+    "Saint-Martin-Bellevue",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.96,
+    6.16,
+    1938,
+    "Sen-Marten-Bel'vju"
+  ],
+  [
+    2978412,
+    "Saint-Martin-de-Boscherville",
+    "FR",
+    "Normandy",
+    49.44,
+    0.96,
+    1539,
+    "Sen-Marten-De-Boshervil'"
+  ],
+  [
+    2978112,
+    "Saint-Maurice-sur-Moselle",
+    "FR",
+    "Grand Est",
+    47.86,
+    6.82,
+    1507,
+    "Sen Moris sur Mozelis|Sen-Moris-sjur-Mozel'"
+  ],
+  [2978235, "Saint-Martin-Longueau", "FR", "Hauts-de-France", 49.34, 2.6, 1476, "Sen-Marten-Longo"],
+  [
+    2978126,
+    "Saint-Maurice-Montcouronne",
+    "FR",
+    "Île-de-France",
+    48.58,
+    2.13,
+    1440,
+    "Sen-Moris-Monkuronn"
+  ],
+  [2978211, "Saint-Martin-sur-Oust", "FR", "Brittany", 47.75, -2.25, 1384, "Sen-Marten-Sjur-Ust"],
+  [
+    2978208,
+    "Saint-Martin-Vésubie",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    44.07,
+    7.26,
+    1345,
+    "Sen-Marten-Vezjubi"
+  ],
+  [
+    2977962,
+    "Saint-Michel-le-Cloucq",
+    "FR",
+    "Pays de la Loire",
+    46.48,
+    -0.75,
+    1320,
+    "Sen-Mishel'-le-Kluk"
+  ],
+  [
+    2978142,
+    "Saint-Maurice-en-Gourgois",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.4,
+    4.18,
+    1296,
+    "Sen-Moris-an-Gurgua"
+  ],
+  [
+    2978570,
+    "Saint-Marcel-lès-Annonay",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.29,
+    4.63,
+    1231,
+    "Sen-Marsel'-lez-Annone"
+  ],
+  [
+    2977959,
+    "Saint-Michel-l'Observatoire",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.91,
+    5.72,
+    1142,
+    "Sen-Mishel'-l'Observatuar"
+  ],
+  [2978057, "Saint-Même-le-Tenu", "FR", "Pays de la Loire", 47.02, -1.79, 1138, "Sen-Mem-Le-Tenju"],
+  [
+    2978376,
+    "Saint-Martin-de-la-Place",
+    "FR",
+    "Pays de la Loire",
+    47.32,
+    -0.15,
+    1135,
+    "Sen-Marten-De-La-Plas"
+  ],
+  [
+    2978561,
+    "Saint-Marc-Jaumegarde",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.55,
+    5.52,
+    1132,
+    "Sen-Mark-Zhomgard"
+  ],
+  [
+    2978386,
+    "Saint-Martin-de-Hinx",
+    "FR",
+    "New Aquitaine",
+    43.58,
+    -1.27,
+    1115,
+    "Sen-Marten-de-Enks"
+  ],
+  [
+    2978355,
+    "Saint-Martin-des-Besaces",
+    "FR",
+    "Normandy",
+    49.01,
+    -0.84,
+    1105,
+    "Sen-Marten-de-Bezas"
+  ],
+  [
+    2978116,
+    "Saint-Maurice-sur-Fessard",
+    "FR",
+    "Centre-Val de Loire",
+    47.99,
+    2.62,
+    1094,
+    "Sen-Moris-Sjur-Fessar"
+  ],
+  [
+    2978058,
+    "Saint-Même-les-Carrières",
+    "FR",
+    "New Aquitaine",
+    45.64,
+    -0.14,
+    1084,
+    "Sen-Mem-le-Kar'er|Sen-Mem-le-Karrer"
+  ],
+  [
+    2978136,
+    "Saint-Maurice-la-Clouère",
+    "FR",
+    "New Aquitaine",
+    46.38,
+    0.41,
+    1081,
+    "Sen-Moris-la-Kluer"
+  ],
+  [2978053, "Saint-Menges", "FR", "Grand Est", 49.74, 4.93, 1040, "Sen-Manzh"],
+  [
+    2978362,
+    "Saint-Martin-de-Queyrières",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    44.82,
+    6.58,
+    1007,
+    "Sen-Marten-de-Kejrer|Sen-Marten-de-Ker'er"
+  ]
+]

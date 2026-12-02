@@ -1,0 +1,38 @@
+[
+  [1796236, "Shanghai", "CN", "Shanghai", 31.22, 121.46, 24874500, "Sanxay"],
+  [5392171, "San Jose", "US", "CA", 37.34, -121.89, 997368, "San Xose"],
+  [4568127, "San Juan", "PR", "San Juan", 18.47, -66.11, 418140, "San Xoan|San Xuan"],
+  [3621849, "San José", "CR", "San José", 9.93, -84.08, 335007, "San Xose"],
+  [1670106, "Sanxia", "TW", "Taipei", 24.93, 121.37, 115185, "Sanxia|Sanxia District|Sanxia Zhen"],
+  [3837213, "San Juan", "AR", "San Juan", -31.54, -68.53, 109123, "San Xuan"],
+  [
+    3828545,
+    "San José del Guaviare",
+    "CO",
+    "Guaviare Department",
+    2.57,
+    -72.64,
+    52815,
+    "San Xose del Quavyare"
+  ],
+  [3576022, "Saint John’s", "AG", "Saint John Parish", 17.12, -61.84, 51737, "San Xuan"],
+  [5392229, "San Juan Capistrano", "US", "CA", 33.5, -117.66, 36454, "San Xuan Kapistrano"],
+  [
+    3440639,
+    "San José de Mayo",
+    "UY",
+    "San José Department",
+    -34.34,
+    -56.71,
+    35883,
+    "San Xose de Mayo"
+  ],
+  [3117409, "Marín", "ES", "Galicia", 42.39, -8.7, 25969, "San Xiao Ancorados"],
+  [8398672, "Sanxi", "CN", "Chongqing", 31.13, 110.09, 18961, "Sanxi|Sanxi Xiang"],
+  [3110610, "Sanxenxo", "ES", "Galicia", 42.4, -8.81, 17212, "Sanxenxo"],
+  [3837240, "San José de Jáchal", "AR", "San Juan", -30.24, -68.75, 13810, "San Xose de Jachal"],
+  [3837373, "San José", "AR", "Catamarca", -28.39, -65.7, 12700, "San Xose"],
+  [8405704, "Sanxi", "CN", "Chongqing", 30.06, 107.45, 11327, "Sanxi|Sanxi Xiang"],
+  [8404769, "Sanxing", "CN", "Chongqing", 29.9, 108.11, 7725, "Sanxing|Sanxing Xiang"],
+  [3126915, "Camariñas", "ES", "Galicia", 43.13, -9.18, 6440, "San Xurxo"]
+]

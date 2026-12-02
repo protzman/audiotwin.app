@@ -1,0 +1,30 @@
+[
+  [1793900, "Suining", "CN", "Sichuan", 30.51, 105.57, 656760, "Sujnin"],
+  [1793879, "Suizhou", "CN", "Hubei", 31.71, 113.36, 618582, "Sujchzhou"],
+  [1851483, "Suita", "JP", "Osaka", 34.76, 135.52, 385567, "Sujta"],
+  [1793899, "Suicheng", "CN", "Jiangsu", 33.9, 117.93, 256665, "Sujchehn"],
+  [2034655, "Suihua", "CN", "Heilongjiang", 46.65, 126.97, 252245, "Sujkhua"],
+  [1255560, "Sūjāngarh", "IN", "Rajasthan", 27.7, 74.47, 183808, "Sūjāngarh"],
+  [2034638, "Sujiatun", "CN", "Liaoning", 41.66, 123.34, 148113, "Sujiatun"],
+  [1787828, "Xuyong", "CN", "Sichuan", 28.17, 105.43, 108352, "Sujong"],
+  [2034657, "Suifenhe", "CN", "Heilongjiang", 44.4, 131.15, 100000, "Sujfyn'kheh"],
+  [611847, "Sokhumi", "GE", "Abkhazia", 43.01, 40.99, 65439, "Sujumi"],
+  [493231, "Shuya", "RU", "Ivanovo Oblast", 56.85, 41.39, 60705, "Suja"],
+  [10684789, "Sujānpur", "IN", "Punjab", 32.32, 75.61, 28270, "Sujānpur"],
+  [3427897, "Suipacha", "AR", "Buenos Aires", -34.77, -59.69, 9609, "Sujpacha"],
+  [
+    1254415,
+    "Tīra Sujānpur",
+    "IN",
+    "Himachal Pradesh",
+    31.83,
+    76.51,
+    7943,
+    "Sujanpur|Sujanpur Tira"
+  ],
+  [114163, "Sojās", "IR", "Zanjan", 36.24, 48.55, 7037, "Sujas"],
+  [933995, "Souillac", "MU", "Savanne", -20.52, 57.52, 4434, "Sujak|Sujlak|Sujllak"],
+  [1793875, "Haixing", "CN", "Hebei", 38.14, 117.49, 0, "Suji"],
+  [2030085, "Lün", "MN", "Central Aimak", 47.87, 105.25, 0, "Sujji"],
+  [3691763, "Sojo", "PE", "Piura", -4.9, -80.82, 0, "Sujo"]
+]

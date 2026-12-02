@@ -1,0 +1,44 @@
+[
+  [2761369, "Vienna", "AT", "Vienna", 48.21, 16.37, 1691468, "Wjedzyn"],
+  [548408, "Kirov", "RU", "Kirov Oblast", 58.6, 49.66, 507155, "Wjatka"],
+  [
+    3089684,
+    "Ostrów Wielkopolski",
+    "PL",
+    "Greater Poland",
+    51.66,
+    17.81,
+    72898,
+    "Wjelgopolski Uostruw"
+  ],
+  [
+    1487281,
+    "Verkhnyaya Pyshma",
+    "RU",
+    "Sverdlovsk Oblast",
+    56.97,
+    60.58,
+    59061,
+    "Wjerchnjaja Pysma"
+  ],
+  [470676, "Vyaz’ma", "RU", "Smolensk Oblast", 55.21, 34.3, 55500, "Wjasma"],
+  [
+    1487277,
+    "Verkhnyaya Salda",
+    "RU",
+    "Sverdlovsk Oblast",
+    58.05,
+    60.55,
+    48992,
+    "Wjerchnjaja Salda"
+  ],
+  [470666, "Vyazniki", "RU", "Vladimir Oblast", 56.24, 42.15, 39243, "Wjasnik"],
+  [475881, "Venëv", "RU", "Tula Oblast", 54.35, 38.26, 15700, "Wjenjow"],
+  [474462, "Verkhnyaya Tura", "RU", "Sverdlovsk Oblast", 58.36, 59.81, 10608, "Wjerchnjaja Tura"],
+  [473910, "Vetluga", "RU", "Nizhny Novgorod Oblast", 57.86, 45.78, 8455, "Wjetluga"],
+  [2808406, "Wilthen", "DE", "Saxony", 51.1, 14.39, 6304, "Wjelecin"],
+  [2864771, "Neukirch/Lausitz", "DE", "Saxony", 51.1, 14.31, 5567, "Wjazonca"],
+  [2811348, "Welzow", "DE", "Brandenburg", 51.58, 14.17, 4240, "Wjelcej|Wjeljcej"],
+  [3093649, "Łęknica", "PL", "Lubusz", 51.54, 14.74, 2565, "Wjeska"],
+  [2810985, "Werben", "DE", "Brandenburg", 51.82, 14.18, 1891, "Wjerbno"]
+]

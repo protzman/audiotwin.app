@@ -1,0 +1,73 @@
+[
+  [1861835, "Iizuka", "JP", "Fukuoka", 33.64, 130.69, 126364, "Iizuka|Iidzuka|Iisuka|Iizuka-chhi"],
+  [311665, "Iğdır", "TR", "Iğdır", 39.92, 44.05, 101700, "Iidir"],
+  [1861864, "Iida", "JP", "Nagano", 35.52, 137.82, 101536, "Iida|Iida-chhi"],
+  [2973189, "Paris 03 Temple", "FR", "Île-de-France", 48.86, 2.36, 32179, "IIIe"],
+  [656820, "Iisalmi", "FI", "North Savo", 63.56, 27.19, 20330, "Iisalmi|Iisalmi linn|Iisalmo"],
+  [1861838, "Iiyama", "JP", "Nagano", 36.85, 138.37, 20118, "Iiyama"],
+  [3030864, "Paris 02 Bourse", "FR", "Île-de-France", 48.87, 2.34, 19847, "IIe"],
+  [9865313, "Iijima", "JP", "Fukui", 36.09, 136.36, 18965, "Iijima"],
+  [555624, "Ivangorod", "RU", "Leningradskaya Oblast'", 59.37, 28.22, 11074, "Iivananlinna"],
+  [1861840, "Iitomi", "JP", "Yamanashi", 35.43, 138.43, 10663, "Iitomi"],
+  [1856411, "Mure", "JP", "Nagano", 36.75, 138.24, 10296, "Iizuna"],
+  [656851, "Ii", "FI", "North Ostrobothnia", 65.32, 25.37, 9800, "Ii|Ii vald|Iio"],
+  [1861852, "Iijima", "JP", "Nagano", 35.67, 137.93, 9446, "Iijima|Iijima-machi"],
+  [2513595, "Montoro", "ES", "Andalusia", 38.02, -4.38, 9436, "Iipora"],
+  [1857567, "Matsubara", "JP", "Yamagata", 38.03, 139.99, 6613, "Iide"],
+  [656807, "Iitti", "FI", "Paijat-Hame", 60.89, 26.34, 6410, "Iitti"],
+  [2112642, "Iizakamachi", "JP", "Fukushima", 37.83, 140.45, 5977, "Iizakamachi|Iizaka"],
+  [
+    13733062,
+    "Mikrorayon III",
+    "UA",
+    "Kharkiv",
+    48.88,
+    36.28,
+    5616,
+    "III Mikroraion|III Mikrorajon|III Mikrorayon"
+  ],
+  [1865536, "Akana", "JP", "Shimane", 35, 132.72, 4577, "Iinan"],
+  [
+    13733068,
+    "Mikrorayon II",
+    "UA",
+    "Kharkiv",
+    48.88,
+    36.29,
+    4332,
+    "II Mikroraion|II Mikrorajon|II Mikrorayon"
+  ],
+  [
+    13132014,
+    "III kaupunginosa",
+    "FI",
+    "Southwest Finland",
+    60.44,
+    22.27,
+    3492,
+    "III kaupunginosa|III District|III stadsdel"
+  ],
+  [
+    7647247,
+    "Vartiovuori",
+    "FI",
+    "Southwest Finland",
+    60.45,
+    22.28,
+    3104,
+    "II District|II kaupunginosa|II stadsdel"
+  ],
+  [10903380, "Iidabashi", "JP", "Tokyo", 35.7, 139.75, 3104, "Iidabashi"],
+  [5322652, "Ahwahnee", "US", "CA", 37.37, -119.73, 2246, "Iih Yili"],
+  [
+    592062,
+    "Iisaku",
+    "EE",
+    "Ida-Virumaa",
+    59.1,
+    27.31,
+    1425,
+    "Iisaku|Iisaku Parish|Iisaku kommune|Iisaku vald"
+  ],
+  [2112056, "Kusano", "JP", "Fukushima", 37.7, 140.75, 1318, "Iitate"]
+]

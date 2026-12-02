@@ -1,0 +1,59 @@
+[
+  [727011, "Sofia", "BG", "Sofia-Capital", 42.7, 23.32, 1152556, "Soifia"],
+  [1793900, "Suining", "CN", "Sichuan", 30.51, 105.57, 656760, "Soi-ning"],
+  [2236967, "Soyo", "AO", "Zaire", -6.13, 12.37, 221555, "Soio"],
+  [2974389, "Soissons", "FR", "Hauts-de-France", 49.38, 3.32, 31100, "Soissons"],
+  [2786420, "Soignies", "BE", "Wallonia", 50.58, 4.07, 24869, "Soignies"],
+  [
+    2974385,
+    "Soisy-sous-Montmorency",
+    "FR",
+    "Île-de-France",
+    48.99,
+    2.3,
+    17436,
+    "Soisy-sous-Montmorency|Soisy"
+  ],
+  [3012664, "Issoire", "FR", "Auvergne-Rhône-Alpes", 45.54, 3.25, 15984, "Soire"],
+  [1851617, "Soeda", "JP", "Fukuoka", 33.57, 130.85, 9802, "Soida"],
+  [2974383, "Soisy-sur-Seine", "FR", "Île-de-France", 48.65, 2.45, 7552, "Soisy-sur-Seine|Soisy"],
+  [666524, "Şoimuş", "RO", "Hunedoara County", 45.92, 22.9, 3502, "Şoimuş"],
+  [666533, "Şoimari", "RO", "Prahova", 45.18, 26.2, 3127, "Şoimari"],
+  [666528, "Şoimi", "RO", "Bihor County", 46.68, 22.12, 2951, "Şoimi"],
+  [
+    2974396,
+    "Soignolles-en-Brie",
+    "FR",
+    "Île-de-France",
+    48.65,
+    2.7,
+    2138,
+    "Soignolles-en-Brie|Soignolles"
+  ],
+  [636393, "Soini", "FI", "South Ostrobothnia", 62.87, 24.22, 1793, "Soini"],
+  [3033691, "Bellegarde", "FR", "Centre-Val de Loire", 47.98, 2.43, 1703, "Soisy|Soisy-aux-Loges"],
+  [6534770, "Soiano", "IT", "Lombardy", 45.53, 10.51, 1605, "Soiano"],
+  [794040, "Soinaste", "EE", "Tartu", 58.34, 26.69, 1430, "Soinaste"],
+  [
+    2974384,
+    "Soisy-sur-École",
+    "FR",
+    "Île-de-France",
+    48.48,
+    2.49,
+    1395,
+    "Soisy-sur-École|Soisy|Soisy-Marat"
+  ],
+  [
+    2974391,
+    "Soings-en-Sologne",
+    "FR",
+    "Centre-Val de Loire",
+    47.41,
+    1.52,
+    1357,
+    "Soings-en-Sologne|Soings"
+  ],
+  [693052, "Soymy", "UA", "Zakarpattia", 48.57, 23.47, 1068, "Soimy"],
+  [7510944, "Soi Dao", "TH", "Chanthaburi", 13.13, 102.21, 0, "Soi Dao"]
+]

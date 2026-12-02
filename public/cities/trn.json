@@ -1,0 +1,44 @@
+[
+  [3183875, "Tirana", "AL", "Tirana", 41.33, 19.82, 418495, "Trnava"],
+  [3057124, "Trnava", "SK", "Trnava Region", 48.38, 17.59, 62806, "Trnava|Trnawa"],
+  [725993, "Veliko Tŭrnovo", "BG", "Veliko Tarnovo", 43.08, 25.63, 59166, "Trnova|Trnovo"],
+  [252848, "Týrnavos", "GR", "Thessaly", 39.74, 22.29, 10796, "Trnovo"],
+  [3188817, "Trn", "BA", "Srpska", 44.86, 17.24, 7553, "Trn"],
+  [
+    3188785,
+    "Trnovec Bartolovečki",
+    "HR",
+    "Varaždin",
+    46.29,
+    16.4,
+    3750,
+    "Trnovec Bartolovečki|Trnovec"
+  ],
+  [726307, "Tran", "BG", "Pernik", 42.84, 22.65, 3102, "Trn"],
+  [3057113, "Trnovec nad Váhom", "SK", "Nitra Region", 48.15, 17.93, 2692, "Trnovec nad Váhom"],
+  [3070823, "Městečko Trnávka", "CZ", "Pardubice Region", 49.71, 16.73, 1425, "Trnavka"],
+  [
+    3188775,
+    "Trnovlje pri Celju",
+    "SI",
+    "Urban Municipality of Celje",
+    46.26,
+    15.3,
+    1234,
+    "Trnovlje pri Celju|Trnovle pri Celu|Trnovle-pri-Celju|Trnovlje"
+  ],
+  [3063984, "Trnava", "CZ", "Zlín", 49.3, 17.84, 1118, "Trnava"],
+  [3188813, "Trnava", "HR", "County of Osijek-Baranja", 45.26, 18.25, 524, "Trnava"],
+  [3188155, "Velika Trnovitica", "HR", "Bjelovar-Bilogora", 45.68, 16.95, 486, "Trnovitica"],
+  [
+    3188767,
+    "Trnovska Vas",
+    "SI",
+    "Municipality of Trnovska Vas",
+    46.52,
+    15.89,
+    367,
+    "Trnovska Vas|Trnovska Ves"
+  ],
+  [3188773, "Trnovo", "BA", "Srpska", 43.67, 18.45, 0, "Trnovo"]
+]

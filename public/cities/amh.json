@@ -1,0 +1,25 @@
+[
+  [5107129, "Amherst", "US", "NY", 42.98, -78.8, 122366, "Amherst"],
+  [1317402, "Kyaikkami", "MM", "Mon", 16.08, 97.56, 48100, "Amherst"],
+  [4929022, "Amherst", "US", "MA", 42.37, -72.52, 39833, "Amherst|Amherst Village"],
+  [4929023, "Amherst Center", "US", "MA", 42.38, -72.52, 19065, "Amherst Center"],
+  [5884472, "Amherstburg", "CA", "Ontario", 42.1, -83.1, 13910, "Amherstburg"],
+  [12110941, "Am Hagenring", "DE", "Lower Saxony", 52.27, 10.54, 12602, "Am Hagenring"],
+  [
+    5145695,
+    "Amherst",
+    "US",
+    "OH",
+    41.4,
+    -82.22,
+    12135,
+    "Amherst|Amherst Corners|Amherstville|Amhurst"
+  ],
+  [11725330, "Amha", "IN", "Bihar", 26.05, 86.69, 10396, "Amha"],
+  [5884467, "Amherst", "CA", "Nova Scotia", 45.83, -64.2, 9404, "Amherst|Amherst Nova Scotia"],
+  [5884492, "Amherstview", "CA", "Ontario", 44.22, -76.65, 7959, "Amherstview"],
+  [4744326, "Amherst", "US", "VA", 37.59, -79.05, 2210, "Amherst|Amherst Court House"],
+  [5884468, "Amherst", "CA", "Quebec", 46.05, -74.77, 1559, "Amherst"],
+  [2656076, "Beauly", "GB", "Scotland", 57.48, -4.46, 1360, "A Mhanachainn"],
+  [5243883, "Amherst", "US", "WI", 44.45, -89.28, 1038, "Amherst"]
+]

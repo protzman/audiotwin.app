@@ -1,0 +1,160 @@
+[
+  [2786578, "Sint-Niklaas", "BE", "Flanders", 51.17, 4.14, 69010, "Saint-Nicolas"],
+  [2977921, "Saint-Nazaire", "FR", "Pays de la Loire", 47.28, -2.22, 67054, "Saint-Nazaire"],
+  [2638717, "Saint Neots", "GB", "England", 52.22, -0.27, 30811, "Saint Neots"],
+  [2787356, "Saint-Nicolas", "BE", "Wallonia", 50.63, 5.53, 22586, "Saint-Nicolas"],
+  [2790824, "Montegnée", "BE", "Wallonia", 50.65, 5.51, 11417, "Saint-Nicolas (Montegnee)"],
+  [5866063, "Kenai", "US", "AK", 60.55, -151.26, 7661, "Saint Nicholas Fort"],
+  [
+    2977880,
+    "Saint-Nicolas-de-Port",
+    "FR",
+    "Grand Est",
+    48.63,
+    6.3,
+    7653,
+    "Saint-Nicolas-de-Port|Saint-Nicolas|Saint-Nicolas-du-Port"
+  ],
+  [
+    2977901,
+    "Saint-Nicolas",
+    "FR",
+    "Hauts-de-France",
+    50.3,
+    2.78,
+    5791,
+    "Saint-Nicolas|Saint Nicolas Les Arras|Saint-Nicolas-lez-Arras"
+  ],
+  [
+    2977854,
+    "Saint-Nom-la-Bretêche",
+    "FR",
+    "Île-de-France",
+    48.86,
+    2.02,
+    4828,
+    "Saint-Nom-la-Bretêche"
+  ],
+  [252854, "Tínos", "GR", "South Aegean", 37.54, 25.16, 4573, "Saint Nicholas"],
+  [2785436, "Tilleur", "BE", "Wallonia", 50.62, 5.53, 4189, "Saint-Nicolas (Tilleur)"],
+  [
+    2977892,
+    "Saint-Nicolas-d'Aliermont",
+    "FR",
+    "Normandy",
+    49.88,
+    1.22,
+    4045,
+    "Saint-Nicolas-d'Aliermont|Saint-Nicolas"
+  ],
+  [2977929, "Saint-Nabord", "FR", "Grand Est", 48.05, 6.58, 3970, "Saint-Nabord"],
+  [2977855, "Saint-Nolff", "FR", "Brittany", 47.7, -2.65, 3571, "Saint-Nolff"],
+  [
+    2977879,
+    "Saint-Nicolas-de-Redon",
+    "FR",
+    "Pays de la Loire",
+    47.64,
+    -2.07,
+    3055,
+    "Saint-Nicolas-de-Redon|Saint-Nicolas"
+  ],
+  [2977926, "Saint-Nazaire", "FR", "Occitanie", 42.67, 2.99, 2611, "Saint-Nazaire"],
+  [
+    2977922,
+    "Saint-Nazaire-les-Eymes",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.25,
+    5.85,
+    2531,
+    "Saint-Nazaire-les-Eymes|Saint-Nazaire"
+  ],
+  [
+    2977885,
+    "Saint-Nicolas-de-la-Grave",
+    "FR",
+    "Occitanie",
+    44.06,
+    1.02,
+    2147,
+    "Saint-Nicolas-de-la-Grave|Saint-Nicolas|Saint-Nicolas-la-Grave"
+  ],
+  [
+    2977869,
+    "Saint-Nicolas-du-Pélem",
+    "FR",
+    "Brittany",
+    48.31,
+    -3.17,
+    1959,
+    "Saint-Nicolas-du-Pélem|Saint-Nicolas"
+  ],
+  [
+    2977918,
+    "Saint-Nazaire-d'Aude",
+    "FR",
+    "Occitanie",
+    43.24,
+    2.89,
+    1849,
+    "Saint-Nazaire-d'Aude|Saint-Nazaire"
+  ],
+  [6138813, "Saint-Narcisse", "CA", "Quebec", 46.56, -72.47, 1801, "Saint-Narcisse"],
+  [13665230, "St. Norbert", "CA", "Manitoba", 49.77, -97.15, 1735, "Saint Norbert"],
+  [
+    2977857,
+    "Saint-Nizier-sous-Charlieu",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    46.15,
+    4.12,
+    1632,
+    "Saint-Nizier-sous-Charlieu|Saint-Nizier"
+  ],
+  [2977927, "Saint-Nauphary", "FR", "Occitanie", 43.96, 1.43, 1314, "Saint-Nauphary"],
+  [
+    13732342,
+    "Saint-Norbert-d'Arthabaska",
+    "CA",
+    "Quebec",
+    46.09,
+    -71.77,
+    1247,
+    "Saint-Norbert-d'Arthabaska"
+  ],
+  [
+    2977889,
+    "Saint-Nicolas-de-Bourgueil",
+    "FR",
+    "Centre-Val de Loire",
+    47.28,
+    0.13,
+    1243,
+    "Saint-Nicolas-de-Bourgueil|Saint-Nicolas"
+  ],
+  [2977925, "Saint-Nazaire", "FR", "Occitanie", 44.2, 4.62, 1222, "Saint-Nazaire"],
+  [
+    13732346,
+    "Saint-Narcisse-de-Beaurivage",
+    "CA",
+    "Quebec",
+    46.48,
+    -71.23,
+    1152,
+    "Saint-Narcisse-de-Beaurivage"
+  ],
+  [
+    2977883,
+    "Saint-Nicolas-de-la-Taille",
+    "FR",
+    "Normandy",
+    49.51,
+    0.47,
+    1069,
+    "Saint-Nicolas-de-la-Taille|Saint-Nicolas"
+  ],
+  [11429023, "Saint-Norbert", "CA", "Quebec", 46.17, -73.31, 1059, "Saint-Norbert"],
+  [6534763, "Saint-Nicolas", "IT", "Aosta Valley", 45.72, 7.17, 313, "Saint-Nicolas"],
+  [6138815, "Saint-Nazaire", "CA", "Quebec", 48.59, -71.55, 0, "Saint-Nazaire"]
+]

@@ -26,6 +26,16 @@ service cloud.firestore {
         && g.lng is number && g.lng >= -180 && g.lng <= 180;
     }
     function validText(s, max) { return s is string && s.size() > 0 && s.size() <= max; }
+    // Same country and within roughly 100 km. Keep identical to isNear() in src/lib/match/pairKey.ts.
+    function near(a, b) {
+      let dLat = math.abs(a.lat - b.lat);
+      let dLngRaw = math.abs(a.lng - b.lng);
+      let dLng = dLngRaw > 180 ? 360 - dLngRaw : dLngRaw;
+      let lngTol = math.abs(a.lat) <= 50 ? 1.3 : 2.6;
+      return a.cc == b.cc && dLat <= 1.0 && dLng <= lngTol;
+    }
+    function validPairId(k) { return k is string && k.matches('^[0-9a-f]{64}-[0-4]$'); }
+
     function validName(d) {
       return !('displayName' in d) || (d.displayName is string && d.displayName.size() <= 40);
     }
@@ -38,7 +48,7 @@ service cloud.firestore {
         let d = card();
         return d.keys().hasAll(['pairKey', 'role', 'selfGeo', 'twinGeo', 'revealName', 'createdAt'])
           && d.keys().hasOnly(['pairKey', 'role', 'selfGeo', 'twinGeo', 'revealName', 'createdAt', 'displayName'])
-          && d.pairKey is string && d.pairKey.matches('^[0-9a-f]{64}$')
+          && validPairId(d.pairKey)
           && validGeo(d.selfGeo) && validGeo(d.twinGeo)
           && d.revealName is bool && validName(d)
           && d.createdAt == request.time;
@@ -116,8 +126,8 @@ service cloud.firestore {
           && d.memberB == me() && d.status == 'active' && d.joinedAt == request.time
           && !exists(userPath(me()))
           && u.pairKey == pairKey && u.role == 'B'
-          // mirrored cities: my city is the creator's twin city and vice versa
-          && u.selfGeo.id == r.aTwinGeo.id && u.twinGeo.id == r.aSelfGeo.id;
+          // mirrored cities, by proximity: I'm near the creator's twin city and vice versa
+          && near(u.selfGeo, r.aTwinGeo) && near(u.twinGeo, r.aSelfGeo);
       }
 
       function isBlock() {
@@ -162,7 +172,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['pairKey', 'reporterId', 'reason', 'createdAt'])
         && request.resource.data.reporterId == me()
-        && request.resource.data.pairKey is string && request.resource.data.pairKey.size() == 64
+        && validPairId(request.resource.data.pairKey)
         && request.resource.data.reason is string && request.resource.data.reason.size() <= 500
         && request.resource.data.createdAt == request.time;
       allow read, update, delete: if false;

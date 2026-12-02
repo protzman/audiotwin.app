@@ -1,0 +1,111 @@
+[
+  [294514, "Kfar Saba", "IL", "Central District", 32.17, 34.91, 99410, "Kfar Saba|Kfar Sava"],
+  [293222, "Yavné", "IL", "Central District", 31.88, 34.74, 58090, "Kfar Yavne|Kfar Yavneh"],
+  [282457, "Qalqīlyah", "PS", "West Bank", 32.19, 34.97, 43212, "Kfar Saba"],
+  [294492, "Kfar Yona", "IL", "Central District", 32.32, 34.94, 29820, "Kfar Yona"],
+  [294604, "Kafr Qāsim", "IL", "Central District", 32.11, 34.98, 27996, "Kfar Kassem"],
+  [293254, "Yāfā", "IL", "Northern District", 32.69, 35.28, 18837, "Kfar Yafia"],
+  [293203, "Yeroẖam", "IL", "Southern District", 30.99, 34.93, 11989, "Kfar Yeroham"],
+  [294600, "Kfar Yasif", "IL", "Northern District", 32.95, 35.16, 10526, "Kfar Yasif"],
+  [
+    294545,
+    "Kfar H̱abad",
+    "IL",
+    "Central District",
+    31.99,
+    34.85,
+    6598,
+    "Kfar H̱abad|KfarHabad|Kfar Chabad|Kfar-Khabad"
+  ],
+  [272849, "Kfar Kila", "LB", "Nabatieh", 33.28, 35.55, 5878, "Kfar Kila|Kfarkila"],
+  [386445, "Kfar Vradim", "IL", "Northern District", 32.99, 35.28, 5534, "Kfar Vradim"],
+  [283314, "Kefar Adummim", "PS", "West Bank", 31.83, 35.34, 4513, "Kfar Adumim"],
+  [294502, "Kfar Tavor", "IL", "Northern District", 32.69, 35.42, 4276, "Kfar Tavor"],
+  [8199384, "Kfar NaOranim", "IL", "", 31.92, 35.04, 2314, "Kfar NaOranim|Kfar HaOranim"],
+  [294498, "Kefar Vitqin", "IL", "Central District", 32.38, 34.88, 1973, "Kfar Vitkin"],
+  [
+    294508,
+    "Kfar Shmaryahu",
+    "IL",
+    "Tel Aviv",
+    32.19,
+    34.82,
+    1938,
+    "Kfar Shmaryahu|KfarShmaryahu|Kfar Shemaryahu|Kfar Smarjahu|Kfar Smaryahu|Kfar-Shmar'jagu"
+  ],
+  [
+    294533,
+    "Kfar Hess",
+    "IL",
+    "Central District",
+    32.25,
+    34.94,
+    1593,
+    "Kfar Hess|Kfar Gess|Kfar-Khess"
+  ],
+  [
+    294537,
+    "Kfar HaRo’e",
+    "IL",
+    "Central District",
+    32.39,
+    34.91,
+    1460,
+    "Kfar HaRo’e|KfarHaRo'e|Kfar Haroeh"
+  ],
+  [294505, "Kfar Sirkin", "IL", "Central District", 32.08, 34.93, 1439, "Kfar Sirkin|Kfar Syrkin"],
+  [
+    294526,
+    "Kfar Menaẖem",
+    "IL",
+    "Southern District",
+    31.73,
+    34.84,
+    1366,
+    "Kfar Menaẖem|KfarMenahem"
+  ],
+  [
+    294517,
+    "Kfar Rosh HaNiqra",
+    "IL",
+    "Northern District",
+    33.09,
+    35.12,
+    1363,
+    "Kfar Rosh HaNiqra|KfarRoshHaNiqra|Kfar Ras en Naqoura"
+  ],
+  [294558, "Kfar Bilu", "IL", "Central District", 31.88, 34.82, 1258, "Kfar Bilu|KfarBilu"],
+  [
+    294497,
+    "Kfar Warburg",
+    "IL",
+    "Southern District",
+    31.72,
+    34.72,
+    1199,
+    "Kfar Warburg|KfarWarburg"
+  ],
+  [294521, "Kfar Netter", "IL", "Central District", 32.27, 34.87, 1193, "Kfar Netter|KfarNetter"],
+  [
+    294532,
+    "Kfar H̱ittim",
+    "IL",
+    "Northern District",
+    32.8,
+    35.5,
+    1190,
+    "Kfar H̱ittim|KfarHittim|Kfar Hitim"
+  ],
+  [
+    283313,
+    "Kefar ‘Eẕyon",
+    "PS",
+    "West Bank",
+    31.65,
+    35.12,
+    1152,
+    "Kfar Ecjon|Kfar Etzion|Kfar Etziyon|Kfar-Ehcion|Kfar-Etsion"
+  ],
+  [293092, "Tselafon", "IL", "Jerusalem", 31.8, 34.93, 1115, "Kfar Uriyah Bet|KfarUriyahBet"],
+  [294520, "Kfar Pines", "IL", "Haifa", 32.48, 35, 1034, "Kfar Pines|KfarPines"]
+]

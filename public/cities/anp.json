@@ -1,0 +1,23 @@
+[
+  [1818116, "Anbu", "CN", "Guangdong", 23.45, 116.68, 162964, "An-pu"],
+  [1818004, "Mabai", "CN", "Yunnan", 23.01, 104.45, 63569, "Anping"],
+  [1583882, "Đan Phượng", "VN", "Hanoi", 21.09, 105.66, 39917, "Đan Phượng"],
+  [1879672, "Anbyŏn-ŭp", "KP", "Kangwŏn-do", 39.04, 127.52, 31845, "Anpen"],
+  [1818002, "Anping", "CN", "Chongqing", 30.96, 109.35, 24767, "Anping|Anping Xiang"],
+  [13132761, "Anpachi", "JP", "Gifu", 35.34, 136.67, 14355, "Anpachi"],
+  [2634743, "Warrenpoint", "GB", "Northern Ireland", 54.1, -6.26, 7670, "An Phointe"],
+  [2962066, "Passage West", "IE", "Munster", 51.87, -8.34, 5843, "An Pasaiste"],
+  [1792171, "Anping", "CN", "Hunan", 27.87, 110.12, 2630, "Anping"],
+  [2962257, "Newport", "IE", "Munster", 52.71, -8.41, 1806, "An Port Nua"],
+  [
+    1817998,
+    "Anping",
+    "CN",
+    "Hebei",
+    38.23,
+    115.51,
+    0,
+    "Anping|An-p'ing-ch'eng-kuan|An-p'ing-hsien"
+  ],
+  [8540986, "An Phú", "VN", "An Giang", 10.82, 105.09, 0, "An Phú"]
+]

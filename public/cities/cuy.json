@@ -1,0 +1,23 @@
+[
+  [3465038, "Cuiabá", "BR", "Mato Grosso", -15.6, -56.1, 618124, "Cuyaba"],
+  [5151613, "Cuyahoga Falls", "US", "OH", 41.13, -81.48, 49146, "Cuyahoga Falls"],
+  [337152, "Gebre Guracha", "ET", "Oromiya", 9.8, 38.4, 41200, "Cuyu"],
+  [2508275, "’Aïn Benian", "DZ", "Algiers", 36.8, 2.92, 31102, "Cuyotville"],
+  [3597750, "Cuyotenango", "GT", "Suchitepeque", 14.54, -91.57, 10825, "Cuyotenango"],
+  [1716401, "Cuyapo", "PH", "Central Luzon", 15.78, 120.66, 8595, "Cuyapo|Cuya"],
+  [1716397, "Cuyo", "PH", "Mimaropa", 10.85, 121.01, 7549, "Cuyo"],
+  [4012080, "San Miguel Cuyutlán", "MX", "Jalisco", 20.42, -103.39, 7533, "Cuyutlan"],
+  [568085, "Chiri-Yurt", "RU", "Chechnya", 43.09, 45.74, 5136, "Cuyrin-Evl"],
+  [3612929, "Cuyamel", "HN", "Cortés Department", 15.67, -88.19, 5022, "Cuyamel"],
+  [2757874, "Cuijk", "NL", "North Brabant", 51.73, 5.88, 3610, "Cuyk"],
+  [3529866, "Cuyoaco", "MX", "Puebla", 19.6, -97.62, 1903, "Cuyoaco|Cuyuaco"],
+  [3612937, "Cuyalí", "HN", "El Paraíso Department", 13.88, -86.55, 1572, "Cuyalí"],
+  [3529047, "El Cuyo", "MX", "Yucatán", 21.52, -87.68, 1567, "Cuyo"],
+  [3822078, "Cuyuxtlahuac", "MX", "Guerrero", 17.48, -98.34, 1480, "Cuyuxtlahuac|Cuyuxtlahuaca"],
+  [4028091, "Cuyutlán", "MX", "Colima", 18.92, -104.07, 1002, "Cuyutlán"],
+  [3892797, "Cuya", "CL", "Arica y Parinacota Region", -19.16, -70.18, 166, "Cuya"],
+  [3658533, "Cuyabeno", "EC", "Sucumbíos", -0.27, -75.89, 0, "Cuyabeno|Cuyavenus"],
+  [3941524, "Cuyocuyo", "PE", "Puno", -14.47, -69.54, 0, "Cuyocuyo|Cuyo Cuyo"],
+  [3942014, "Coyllurqui", "PE", "Apurímac Department", -13.84, -72.43, 0, "Cuyllurqui"],
+  [12866350, "Cuyuja", "EC", "Napo", -0.41, -78.03, 0, "Cuyuja"]
+]

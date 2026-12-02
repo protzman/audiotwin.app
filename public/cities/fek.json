@@ -1,0 +1,37 @@
+[
+  [677106, "Giurgiu", "RO", "Giurgiu County", 43.89, 25.96, 54551, "Fekete Gyergyo"],
+  [2817812, "Vechta", "DE", "Lower Saxony", 52.73, 8.29, 29729, "Fekhta"],
+  [3018794, "Fécamp", "FR", "Normandy", 49.76, 0.37, 22003, "Fekam|Fekan"],
+  [681179, "Codlea", "RO", "Brașov County", 45.7, 25.45, 20534, "Feketehalom"],
+  [2817813, "Vechelde", "DE", "Lower Saxony", 52.26, 10.36, 16219, "Fekhel'de|Fekhelde"],
+  [
+    3060291,
+    "Chorvátsky Grob - Čierna Voda",
+    "SK",
+    "Bratislava Region",
+    48.22,
+    17.23,
+    7885,
+    "Feketevizpuszta"
+  ],
+  [2658176, "Vechigen", "CH", "Bern", 46.95, 7.56, 4619, "Fekhigen"],
+  [315000, "Feke", "TR", "Adana", 37.81, 35.91, 4592, "Feke"],
+  [2762343, "Vöcklabruck", "AT", "Upper Austria", 48, 13.66, 4229, "Feklabruk"],
+  [3200859, "Feketić", "RS", "Vojvodina", 45.66, 19.7, 3980, "Feketić|Feketich|Feketisch"],
+  [2768242, "Purbach am Neusiedler See", "AT", "Burgenland", 47.91, 16.7, 3128, "Feketevaros"],
+  [
+    2798357,
+    "Fexhe-le-Haut-Clocher",
+    "BE",
+    "Wallonia",
+    50.67,
+    5.4,
+    3082,
+    "Feks l'o O Kloshe|Feks-le-O-Kloshe"
+  ],
+  [710678, "Chornotysiv", "UA", "Zakarpattia", 48.08, 23.05, 2232, "Feketeardo"],
+  [3060674, "Čierna Voda", "SK", "Trnava Region", 48.13, 17.65, 1417, "Fekete-Nyek"],
+  [710626, "Chornyi Potik", "UA", "Zakarpattia", 48.18, 22.9, 1074, "Feketepatak"],
+  [2765472, "Schwarzenbach", "AT", "Lower Austria", 47.64, 16.35, 915, "Feketevar"],
+  [321678, "Bucak", "TR", "Şanlıurfa", 37.87, 39.06, 0, "Fek"]
+]

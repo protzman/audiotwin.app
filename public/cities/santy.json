@@ -1,0 +1,39 @@
+[
+  [
+    3536729,
+    "Santiago de Cuba",
+    "CU",
+    "Santiago de Cuba Province",
+    20.02,
+    -75.82,
+    555865,
+    "Santyago de Kuba|Santyaqo de Kuba"
+  ],
+  [1838069, "Santyoku", "KR", "Gangwon-do", 37.44, 129.17, 42145, "Santyoku"],
+  [
+    2979344,
+    "Saint-Jean-de-Boiseau",
+    "FR",
+    "Pays de la Loire",
+    47.19,
+    -1.72,
+    4906,
+    "Sant-Yann-ar-Granneg"
+  ],
+  [2979179, "Saint-Joachim", "FR", "Pays de la Loire", 47.38, -2.2, 4087, "Sant-Yoasin"],
+  [2979160, "Saint-Jouan-des-Guérets", "FR", "Brittany", 48.6, -1.97, 2725, "Sant-Yowan-an-Havreg"],
+  [2979370, "Saint-Jean-Brévelay", "FR", "Brittany", 47.85, -2.72, 2647, "Sant-Yann-Brevele"],
+  [2979405, "Saint-Jacut-les-Pins", "FR", "Brittany", 47.69, -2.21, 1677, "Sant-Yagu-ar-Bineg"],
+  [2979230, "Saint-Jean-la-Poterie", "FR", "Brittany", 47.64, -2.13, 1453, "Sant-Yann-ar-Wern"],
+  [2979021, "Saint-Just", "FR", "Brittany", 47.77, -1.96, 1020, "Sant-Yust"],
+  [
+    2979195,
+    "Saint-Jean-sur-Couesnon",
+    "FR",
+    "Brittany",
+    48.29,
+    -1.37,
+    1015,
+    "Sant-Yann-ar-C'houenon"
+  ]
+]

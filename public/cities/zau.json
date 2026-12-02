@@ -1,0 +1,42 @@
+[
+  [2218970, "Az Zāwīyah", "LY", "Az Zawiyah", 32.76, 12.73, 200000, "Zauia"],
+  [89055, "Al Bayḑā’", "LY", "Al Jabal al Akhdar", 32.76, 21.76, 129439, "Zauia el Beda"],
+  [921900, "Dzaoudzi", "YT", "Dzaoudzi", -12.78, 45.26, 15339, "Zaudzi"],
+  [
+    81071,
+    "Umm ar Rizam",
+    "LY",
+    "Darnah",
+    32.53,
+    23.01,
+    8742,
+    "Zauia Umm er-Rzem|Zauiet Umm er-Rzem"
+  ],
+  [87192, "Daryānah", "LY", "Banghazi", 32.35, 20.31, 7558, "Zauiet Driana"],
+  [5393611, "Sausalito", "US", "CA", 37.86, -122.49, 7156, "Zaucito"],
+  [
+    1485389,
+    "Zaural’skiy",
+    "RU",
+    "Chelyabinsk",
+    54.79,
+    61.24,
+    6878,
+    "Zaural’skiy|Zaural'skij|Zauralskij"
+  ],
+  [2841178, "Sauerlach", "DE", "Bavaria", 47.97, 11.65, 5991, "Zauehrlakh|Zauerlakh|Zauerlax"],
+  [2474862, "Zaouiet ed Debarh", "DZ", "Timimoun", 29.7, 0.71, 5915, "Zauija-Debag"],
+  [8468645, "Suchdol nad Odrou", "CZ", "Moravian-Silesian Region", 49.66, 17.93, 2902, "Zauchtel"],
+  [2841128, "Sauldorf", "DE", "Baden-Wurttemberg", 47.94, 9.11, 2501, "Zaul'dorf|Zauldorf"],
+  [662266, "Zau de Câmpie", "RO", "Mureș County", 46.61, 24.13, 2393, "Zau de Câmpie"],
+  [2841204, "Sauensiek", "DE", "Lower Saxony", 53.38, 9.6, 2281, "Zauehnzik|Zauensik"],
+  [3979694, "Sauta", "MX", "Nayarit", 21.72, -105.14, 2220, "Zauta"],
+  [3036067, "Aups", "FR", "Provence-Alpes-Côte d'Azur", 43.63, 6.22, 2113, "Zaups"],
+  [3519903, "San Andrés Zautla", "MX", "Oaxaca", 17.19, -96.86, 1852, "Zautla"],
+  [2841124, "Saulgrub", "DE", "Bavaria", 47.67, 11.02, 1664, "Zaul'grub|Zaulgrub"],
+  [2743822, "Zoutelande", "NL", "Zeeland", 51.5, 3.48, 1315, "Zautelande"],
+  [3064713, "Sudkov", "CZ", "Olomouc Region", 49.92, 16.95, 1185, "Zautke"],
+  [662270, "Zăuan", "RO", "Sălaj County", 47.22, 22.66, 1163, "Zăuan"],
+  [3516905, "Zautla", "MX", "Puebla", 19.71, -97.67, 614, "Zautla"],
+  [753910, "Załuski", "PL", "Mazovia", 52.51, 20.53, 402, "Załuski"]
+]

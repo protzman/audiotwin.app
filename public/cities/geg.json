@@ -1,0 +1,37 @@
+[
+  [1281105, "Yushu", "CN", "Qinghai", 33, 97.01, 141308, "G'egu"],
+  [616065, "Yeghvard", "AM", "Kotayk", 40.32, 44.48, 13238, "Gegvarnt"],
+  [616108, "Vardenis", "AM", "Gegharkunik", 40.18, 45.73, 12651, "Gegamabak|Geghamabak"],
+  [174710, "Yeghegnadzor", "AM", "Vayots Dzor", 39.76, 45.33, 7300, "Gegenknantzor"],
+  [823819, "Geghhovit", "AM", "Gegharkunik", 40.1, 45.29, 6025, "Geghhovit|Geghovit"],
+  [616284, "Geghashen", "AM", "Kotayk", 40.23, 44.72, 4634, "Geghashen|Gegasen"],
+  [
+    613065,
+    "Martvili",
+    "GE",
+    "Samegrelo and Zemo Svaneti",
+    42.41,
+    42.38,
+    3966,
+    "Gegechkari|Gegechkori"
+  ],
+  [616682, "Geghanist", "AM", "Ararat", 40.15, 44.43, 3419, "Geghanist|Geganist"],
+  [616278, "Geghakert", "AM", "Armavir", 40.19, 44.24, 2868, "Geghakert|Gegakert"],
+  [3014421, "Guégon", "FR", "Brittany", 47.94, -2.56, 2587, "Gegon"],
+  [720574, "Gégény", "HU", "Szabolcs-Szatmár-Bereg", 48.15, 21.95, 2093, "Gégény"],
+  [616692, "Geghamavan", "AM", "Gegharkunik", 40.56, 44.89, 1870, "Geghamavan|Gegamavan"],
+  [
+    616688,
+    "Gegharkunik",
+    "AM",
+    "Gegharkunik",
+    40.26,
+    45.15,
+    1790,
+    "Gegharkunik|Gegarkunik|Geghark'unik'"
+  ],
+  [3185614, "Gegë", "AL", "Berat County", 40.84, 19.93, 1571, "Gegë|Gega|Gegaj|Gegalara|Gegallari"],
+  [616681, "Geghanist", "AM", "Shirak", 40.68, 44.02, 1225, "Geghanist|Gegadir|Geganist|Geghadir"],
+  [616646, "Geghamasar", "AM", "Gegharkunik", 40.31, 45.68, 1083, "Geghamasar|Gegamasar"],
+  [1280477, "Geji", "CN", "Tibet", 32.4, 81.14, 0, "Ge'gyai"]
+]

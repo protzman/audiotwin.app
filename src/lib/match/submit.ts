@@ -6,26 +6,29 @@ import {
   FirestoreError,
   type Firestore,
 } from "firebase/firestore";
-import { computePairKey } from "./pairKey";
+import { computePairKey, slotIds } from "./pairKey";
 import { cardInputSchema, citySchema, type CardInput } from "./schema";
 import type { UserDoc } from "./types";
 
+/** `pairKey` is the full pair document id, e.g. "<sha256>-0". */
 export type SubmitOutcome = { role: UserDoc["role"]; pairKey: string; alreadySubmitted: boolean };
 
-const RETRYABLE = new Set(["permission-denied", "not-found", "failed-precondition", "aborted"]);
+const REJECTED = new Set(["permission-denied", "not-found", "failed-precondition", "aborted"]);
 
 function isRuleRejection(e: unknown) {
   return e instanceof FirestoreError
-    ? RETRYABLE.has(e.code)
-    : typeof e === "object" && e !== null && RETRYABLE.has(String((e as { code?: unknown }).code));
+    ? REJECTED.has(e.code)
+    : typeof e === "object" && e !== null && REJECTED.has(String((e as { code?: unknown }).code));
 }
 
 /**
- * Lock in the user's card and pair them. The Firestore rules decide what is allowed:
- *  1. join an existing waiting pair (I become memberB)  → role "B", connected
- *  2. otherwise create the pair (I become memberA)       → role "A", waiting
- *  3. retry join once (lost a create race to my twin)
- *  4. otherwise the slot is taken                        → role "conflict"
+ * Lock in the user's card and pair them. The Firestore rules decide what is allowed.
+ * Cards with the same shared fields + country pair share a key; up to PAIR_SLOTS different
+ * twin pairs can use that key, one per slot. In order:
+ *  1. join any waiting slot whose creator is my mirror (cities within ~100 km)  → role "B"
+ *  2. otherwise create the first free slot                                        → role "A"
+ *  3. if a slot was taken mid-way (my twin raced me), retry joining it            → role "B"
+ *  4. otherwise every slot is taken                                               → role "conflict"
  * Every path writes users/{uid} exactly once, so a card can never be resubmitted.
  */
 export async function submitCard(
@@ -42,66 +45,80 @@ export async function submitCard(
     return { role: d.role, pairKey: d.pairKey, alreadySubmitted: true };
   }
 
-  const pairKey = await computePairKey(input);
-  const pairRef = doc(db, "pairs", pairKey);
+  const slots = slotIds(await computePairKey(input));
   const selfGeo = citySchema.parse(input.selfCity);
   const twinGeo = citySchema.parse(input.twinCity);
   const name = input.displayName?.trim();
 
-  const card = {
+  const card = (pairKey: string, role: UserDoc["role"]) => ({
     pairKey,
+    role,
     selfGeo,
     twinGeo,
     revealName: false,
     createdAt: serverTimestamp(),
     ...(name ? { displayName: name } : {}),
-  };
+  });
 
-  const join = async () => {
-    const b = writeBatch(db);
-    b.set(userRef, { ...card, role: "B" });
-    b.update(pairRef, { memberB: uid, status: "active", joinedAt: serverTimestamp() });
-    await b.commit();
-  };
-
-  const create = async () => {
-    const b = writeBatch(db);
-    b.set(userRef, { ...card, role: "A" });
-    b.set(pairRef, {
-      memberA: uid,
-      memberB: null,
-      aSelfGeo: selfGeo,
-      aTwinGeo: twinGeo,
-      artistA: input.artistA,
-      artistB: input.artistB,
-      listeningDecade: input.listeningDecade,
-      topGenre: input.topGenre,
-      status: "waiting",
-      createdAt: serverTimestamp(),
-      joinedAt: null,
-    });
-    await b.commit();
-  };
-
-  const conflict = async () => {
-    const b = writeBatch(db);
-    b.set(userRef, { ...card, role: "conflict" });
-    await b.commit();
-  };
-
-  for (const [role, attempt] of [
-    ["B", join],
-    ["A", create],
-    ["B", join],
-  ] as const) {
+  /** Run a write; true if it committed, false if the rules rejected it. */
+  const attempt = async (write: () => Promise<void>) => {
     try {
-      await attempt();
-      return { role, pairKey, alreadySubmitted: false };
+      await write();
+      return true;
     } catch (e) {
-      if (!isRuleRejection(e)) throw e;
+      if (isRuleRejection(e)) return false;
+      throw e;
     }
+  };
+
+  const join = (id: string) =>
+    attempt(async () => {
+      const b = writeBatch(db);
+      b.set(userRef, card(id, "B"));
+      b.update(doc(db, "pairs", id), {
+        memberB: uid,
+        status: "active",
+        joinedAt: serverTimestamp(),
+      });
+      await b.commit();
+    });
+
+  const create = (id: string) =>
+    attempt(async () => {
+      const b = writeBatch(db);
+      b.set(userRef, card(id, "A"));
+      b.set(doc(db, "pairs", id), {
+        memberA: uid,
+        memberB: null,
+        aSelfGeo: selfGeo,
+        aTwinGeo: twinGeo,
+        artistA: input.artistA,
+        artistB: input.artistB,
+        listeningDecade: input.listeningDecade,
+        topGenre: input.topGenre,
+        status: "waiting",
+        createdAt: serverTimestamp(),
+        joinedAt: null,
+      });
+      await b.commit();
+    });
+
+  const joinAny = async () => {
+    for (const id of slots) if (await join(id)) return id;
+    return null;
+  };
+
+  const id = await joinAny();
+  if (id) return { role: "B", pairKey: id, alreadySubmitted: false };
+
+  for (const slot of slots) {
+    if (await create(slot)) return { role: "A", pairKey: slot, alreadySubmitted: false };
+    // The slot was just taken — possibly by my twin submitting at the same moment. Try it again.
+    if (await join(slot)) return { role: "B", pairKey: slot, alreadySubmitted: false };
   }
 
-  await conflict();
-  return { role: "conflict", pairKey, alreadySubmitted: false };
+  const b = writeBatch(db);
+  b.set(userRef, card(slots[0], "conflict"));
+  await b.commit();
+  return { role: "conflict", pairKey: slots[0], alreadySubmitted: false };
 }

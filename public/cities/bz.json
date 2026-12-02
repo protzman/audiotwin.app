@@ -1,0 +1,64 @@
+[
+  [3102459, "Brzeg", "PL", "Opole Voivodeship", 50.86, 17.47, 38259, "Bzega|Bzegas|Bzheg|Bzhehg"],
+  [775183, "Brzesko", "PL", "Lesser Poland", 49.97, 20.61, 16866, "Bzhesko"],
+  [
+    3102456,
+    "Brzeg Dolny",
+    "PL",
+    "Lower Silesia",
+    51.27,
+    16.71,
+    12511,
+    "Bzegdolni|Bzenk Ntolni|Bzheg Dolni|Bzheg-Dol'ni|Bzheg-Dol'ny|Bzhehg Dol'ny"
+  ],
+  [
+    3102390,
+    "Brzeziny",
+    "PL",
+    "Łódź Voivodeship",
+    51.8,
+    19.75,
+    12289,
+    "Bzezini|Bzhezhini|Bzhezini|Bzheziny"
+  ],
+  [
+    3102444,
+    "Brzeszcze",
+    "PL",
+    "Lesser Poland",
+    49.98,
+    19.15,
+    10935,
+    "Bzesce|Bzhehshchy|Bzheshche|Bzheshhe"
+  ],
+  [775086, "Brzozów", "PL", "Subcarpathia", 49.7, 22.02, 7836, "Bz'ozuv|Bzhozov|Bzhozuv|Bzozova"],
+  [711359, "Bryukhovychi", "UA", "Lviv", 49.9, 23.96, 6440, "Bzhukhovitse"],
+  [823852, "Bzibta", "GE", "Abkhazia", 43.25, 40.36, 4835, "Bzibta|Bzybta"],
+  [615321, "Bzipi", "GE", "Abkhazia", 43.23, 40.38, 4820, "Bzipi|Bzyb"],
+  [2553654, "Bzou", "MA", "Beni Mellal-Khenifra", 32.09, -7.05, 4588, "Bzou|Bzou Aghbalou"],
+  [
+    3102447,
+    "Brześć Kujawski",
+    "PL",
+    "Kujawsko-Pomorskie",
+    52.61,
+    18.9,
+    4522,
+    "Bzesca Kujavska|Bzhesc'-Kujavs'kij|Bzhesc'-Kujavskij|Bzheshc Kujavski"
+  ],
+  [3078275, "Bzenec", "CZ", "South Moravian", 48.97, 17.27, 4315, "Bzenec|Bzeneca"],
+  [611219, "Vani", "GE", "Imereti", 42.08, 42.51, 3151, "Bzvani"],
+  [616789, "Bjni", "AM", "Kotayk", 40.45, 44.65, 2865, "Bzhni"],
+  [775110, "Brzostek", "PL", "Subcarpathia", 49.88, 21.41, 2599, "Bzhostek|Bzosteka"],
+  [
+    3060847,
+    "Bzince pod Javorinou",
+    "SK",
+    "Trenčín Region",
+    48.79,
+    17.77,
+    1998,
+    "Bzince pod Javorinou|Bzince"
+  ],
+  [616806, "Bazum", "AM", "Lori", 40.87, 44.44, 1417, "Bzobdal|Bzovdal|Bzovdan"]
+]

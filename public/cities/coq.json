@@ -1,0 +1,46 @@
+[
+  [
+    2312895,
+    "Mbandaka",
+    "CD",
+    "Équateur",
+    0.05,
+    18.26,
+    455011,
+    "Coquilhalville|Coquilhatstad|Coquilhatville"
+  ],
+  [3893629, "Coquimbo", "CL", "Coquimbo Region", -29.95, -71.34, 161317, "Coquimbo"],
+  [5927690, "Coquitlam", "CA", "British Columbia", 49.28, -122.78, 148625, "Coquitlam"],
+  [13512933, "Coquitlam West", "CA", "British Columbia", 49.26, -122.88, 25656, "Coquitlam West"],
+  [
+    13512932,
+    "Coquitlam Town Centre",
+    "CA",
+    "British Columbia",
+    49.28,
+    -122.8,
+    24282,
+    "Coquitlam Town Centre"
+  ],
+  [3406333, "Barra de Santo Antônio", "BR", "Alagoas", -9.4, -35.51, 16735, "Coqueiral Cupe"],
+  [4012905, "Coquimatlán", "MX", "Colima", 19.2, -103.81, 13358, "Coquimatlán"],
+  [3465584, "Coqueiral", "BR", "Minas Gerais", -21.19, -45.44, 9023, "Coqueiral|Coqueiros"],
+  [3401751, "Coqueiro Seco", "BR", "Alagoas", -9.64, -35.8, 5700, "Coqueiro Seco|Coqueiro Secco"],
+  [5720575, "Coquille", "US", "OR", 43.18, -124.19, 3858, "Coquille|Coquille City"],
+  [4563988, "Coquí", "PR", "Salinas", 17.97, -66.23, 3590, "Coquí"],
+  [13403297, "Coqueiro Castelão", "CV", "Praia", 14.94, -23.5, 3497, "Coqueiro Castelão"],
+  [3023787, "Coquelles", "FR", "Hauts-de-France", 50.93, 1.8, 2439, "Coquelles"],
+  [
+    3465557,
+    "Coqueiros do Sul",
+    "BR",
+    "Rio Grande do Sul",
+    -28.12,
+    -52.78,
+    2211,
+    "Coqueiros do Sul|Coqueiros"
+  ],
+  [688732, "Dniprovka", "UA", "Crimea", 45.71, 34.36, 2068, "Coqraqli Seyh Eli"],
+  [6316915, "Coqueiro Baixo", "BR", "Rio Grande do Sul", -29.18, -52.09, 1290, "Coqueiro Baixo"],
+  [1280645, "Maindong", "CN", "Tibet", 31.33, 85.42, 0, "Coqen"]
+]

@@ -1,0 +1,25 @@
+[
+  [3841679, "Pehuajó", "AR", "Buenos Aires", -35.81, -61.9, 36507, "Peuakho"],
+  [3876383, "Peumo", "CL", "O'Higgins Region", -34.39, -71.18, 8667, "Peumo"],
+  [3880108, "Melipeuco", "CL", "Araucania", -38.85, -71.69, 2733, "Peuco"],
+  [2789020, "Peutie", "BE", "Flanders", 50.93, 4.45, 2667, "Peutie|Peuthy"],
+  [2986418, "Pommeret", "FR", "Brittany", 48.46, -2.63, 1796, "Peunvrid"],
+  [2768996, "Peuerbach", "AT", "Upper Austria", 48.35, 13.77, 1717, "Peuerbach"],
+  [2987577, "Peujard", "FR", "New Aquitaine", 45.04, -0.44, 1606, "Peujard"],
+  [2138555, "Poum", "NC", "North Province", -20.23, 164.02, 1405, "Peum"],
+  [
+    2986411,
+    "Pommerit-Jaudy",
+    "FR",
+    "Brittany",
+    48.73,
+    -3.24,
+    1187,
+    "Peurid-ar-Roc'h|Peurid-ar-Roch"
+  ],
+  [1213918, "Serawai", "ID", "Aceh", 4.35, 98.19, 0, "Peukan Seruway"],
+  [1214168, "Peureulak", "ID", "Aceh", 4.81, 97.89, 0, "Peureulak|Peureula"],
+  [1214198, "Penaron", "ID", "Aceh", 4.64, 97.68, 0, "Peunaron"],
+  [8571713, "Peuleumat", "ID", "Aceh", 3.53, 97.03, 0, "Peuleumat"],
+  [8571864, "Peukanbada", "ID", "Aceh", 5.54, 95.23, 0, "Peukanbada"]
+]

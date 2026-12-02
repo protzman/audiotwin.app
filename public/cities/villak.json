@@ -1,0 +1,49 @@
+[
+  [
+    3832778,
+    "Villa Constitución",
+    "AR",
+    "Santa Fe",
+    -33.23,
+    -60.33,
+    44271,
+    "Villa Konstituciondagy|Villa Konstituciondigi"
+  ],
+  [
+    3836993,
+    "Villa General San Martín",
+    "AR",
+    "San Juan",
+    -31.44,
+    -68.52,
+    29789,
+    "Villa Kheneral' San-Martin"
+  ],
+  [3980161, "Villa Juárez", "MX", "Sonora", 27.13, -109.84, 13770, "Villa Khuares"],
+  [3514683, "Villa Cuauhtémoc", "MX", "México", 19.42, -99.56, 11241, "Villa Kuautemok"],
+  [3514684, "Villa Corzo", "MX", "Chiapas", 16.18, -93.27, 10841, "Villa Korso"],
+  [3980198, "Villa Corona", "MX", "Jalisco", 20.42, -103.66, 7603, "Villa Korona"],
+  [4312088, "Villa Hills", "US", "KY", 39.06, -84.59, 7468, "Villa Khills"],
+  [3514685, "Villa Comaltitlán", "MX", "Chiapas", 15.21, -92.58, 7201, "Villa Komaltitlan"],
+  [3980162, "Villa Juárez", "MX", "Durango", 25.49, -103.59, 7069, "Villa Khuares"],
+  [3832719, "Villa Huidobro", "AR", "Cordoba", -34.84, -64.59, 5155, "Villa Khuidobro"],
+  [4021449, "Villa Juárez", "MX", "Aguascalientes", 22.09, -102.07, 4888, "Villa Khuares"],
+  [3832773, "Villa Cura Brochero", "AR", "Cordoba", -31.71, -65.02, 4707, "Villa Kura Brochero"],
+  [8858301, "Villa Jiménez", "MX", "Michoacán", 19.92, -101.75, 4249, "Villa Khimenes"],
+  [3973756, "Villa Juárez", "MX", "San Luis Potosí", 22.33, -100.27, 3474, "Villa Khuares"],
+  [3980163, "Villa Juárez", "MX", "Nayarit", 21.69, -105.39, 3000, "Villa Khuares"],
+  [4231065, "Willacoochee", "US", "GA", 31.34, -83.05, 1393, "Villakuchi"],
+  [3818708, "Villa Cuauhtémoc", "MX", "Puebla", 19.78, -98.1, 1193, "Villa Kuautemok"],
+  [
+    3832712,
+    "Villa Krause",
+    "AR",
+    "San Juan",
+    -31.57,
+    -68.53,
+    0,
+    "Villa Krause|Villa Krausse|Villa Krauze"
+  ],
+  [3832785, "Villa Castelli", "AR", "La Rioja", -29.01, -68.22, 0, "Villa Kastelli"],
+  [13100570, "Villa Kintiarina", "PE", "Cuzco Department", -12.92, -73.53, 0, "Villa Kintiarina"]
+]

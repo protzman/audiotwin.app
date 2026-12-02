@@ -1,0 +1,38 @@
+[
+  [756135, "Warsaw", "PL", "Mazovia", 52.23, 21.01, 1702139, "Wawa"],
+  [4990729, "Detroit", "US", "MI", 42.33, -83.05, 645705, "Wawyachtenok"],
+  [363885, "Wau", "SS", "Western Bahr al Ghazal", 7.7, 27.99, 127384, "Waw"],
+  [756092, "Wawer", "PL", "Mazovia", 52.2, 21.18, 77205, "Wawer"],
+  [1693618, "Pinamalayan", "PH", "Mimaropa", 13.05, 121.46, 43521, "Wawa"],
+  [1286591, "Waw", "MM", "Bago Region", 17.48, 96.68, 23143, "Waw"],
+  [5143443, "Wawarsing", "US", "NY", 41.76, -74.36, 12925, "Wawarsing|Wawasink"],
+  [2319078, "Wawa", "NG", "Niger State", 9.9, 4.41, 10200, "Wawa"],
+  [1679649, "Wawa", "PH", "Mimaropa", 13.46, 120.74, 4881, "Wawa"],
+  [1679648, "Wawa", "PH", "Calabarzon", 13.74, 121.05, 4416, "Wawa"],
+  [756084, "Wawrzeńczyce", "PL", "Lesser Poland", 50.11, 20.32, 3000, "Wawrzeńczyce"],
+  [6177178, "Wawa", "CA", "Ontario", 47.99, -84.77, 2905, "Wawa"],
+  [1679645, "Wawa", "PH", "Calabarzon", 14.3, 121.46, 2873, "Wawa"],
+  [
+    1978799,
+    "Marinaut",
+    "PH",
+    "Autonomous Region in Muslim Mindanao",
+    7.99,
+    124.3,
+    2589,
+    "Wawaylan Marinaut"
+  ],
+  [
+    1978801,
+    "Wawaylan Calocan",
+    "PH",
+    "Autonomous Region in Muslim Mindanao",
+    7.99,
+    124.3,
+    2589,
+    "Wawaylan Calocan"
+  ],
+  [3600280, "Wawina", "HN", "Gracias a Dios Department", 15.42, -84.43, 1481, "Wawina"],
+  [3082537, "Wawrów", "PL", "Lubusz", 52.75, 15.3, 1200, "Wawrów"],
+  [756091, "Wąwolnica", "PL", "Lublin", 51.29, 22.15, 1041, "Wąwolnica"]
+]

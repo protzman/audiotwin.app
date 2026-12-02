@@ -1,0 +1,39 @@
+[
+  [1797264, "Quzhou", "CN", "Zhejiang", 28.96, 118.87, 902767, "Gu-ciu"],
+  [1809571, "Gucun", "CN", "Shanghai", 31.35, 121.39, 240185, "Gucun"],
+  [
+    1809610,
+    "Gucheng Chengguanzhen",
+    "CN",
+    "Hubei",
+    32.27,
+    111.63,
+    74038,
+    "Gucheng Chengguanzhen|Gucheng"
+  ],
+  [12324486, "Gucheng", "CN", "Shandong", 36.95, 118.76, 60149, "Gucheng"],
+  [8418774, "Guchang", "CN", "Chongqing", 29.49, 105.59, 18327, "Guchang|Guchang Zhen"],
+  [3099169, "Głuchołazy", "PL", "Opole Voivodeship", 50.32, 17.38, 15120, "Głuchołazy|Gucholazy"],
+  [1907968, "Gucheng", "CN", "Gansu", 34.48, 105.17, 11096, "Gucheng"],
+  [313794, "Güçlükonak", "TR", "Şırnak", 37.47, 41.91, 4549, "Güçlükonak"],
+  [3199463, "Gusinje", "ME", "Gusinje Municipality", 42.56, 19.83, 1673, "Guci|Gucia"],
+  [772069, "Głuchów", "PL", "Subcarpathia", 50.08, 22.27, 1500, "Głuchów"],
+  [313184, "Gücünkaya", "TR", "Aksaray", 38.38, 34.13, 1222, "Gücünkaya|Gucunkaya Koyu"],
+  [2913905, "Gückingen", "DE", "Rheinland-Pfalz", 50.39, 8.01, 1041, "Gückingen"],
+  [772066, "Głuchów", "PL", "Łódź Voivodeship", 51.78, 20.08, 1000, "Głuchów"],
+  [4761277, "Goochland", "US", "VA", 37.68, -77.89, 861, "Guchland"],
+  [313791, "Gücük", "TR", "Kahramanmaraş", 38.19, 37.48, 0, "Gücük"],
+  [1784691, "Zhengkou", "CN", "Hebei", 37.35, 115.96, 0, "Gucheng"],
+  [
+    2032857,
+    "Arguut",
+    "MN",
+    "Övörhangay",
+    45.46,
+    102.42,
+    0,
+    "Guchin|Guchin Suma|Guchin Usa Suma|Guchin somon|Guchin usu sumu|Guchin-Us|Guchin-Usu|Guchin-Usu-Somon|Guchun Usu"
+  ],
+  [7569266, "Güce", "TR", "Giresun", 40.89, 38.8, 0, "Güce"],
+  [8400700, "Gucheng", "CN", "Zhejiang", 28.85, 121.12, 0, "Gucheng|Gucheng Jiedao"]
+]

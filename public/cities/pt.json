@@ -1,0 +1,43 @@
+[
+  [964137, "Pretoria", "ZA", "Gauteng", -25.74, 28.19, 2112693, "Pta"],
+  [5746545, "Portland", "US", "OR", 45.52, -122.68, 652503, "P-town"],
+  [3991328, "Puerto Vallarta", "MX", "Jalisco", 20.62, -105.23, 224166, "Pto Vallarta"],
+  [360773, "Al Minshāh", "EG", "Sohag", 26.48, 31.8, 91149, "Ptolemais Hernnon"],
+  [
+    2518207,
+    "El Puerto de Santa María",
+    "ES",
+    "Andalusia",
+    36.59,
+    -6.23,
+    88364,
+    "Pto. de Sta. Maria"
+  ],
+  [295721, "Acre", "IL", "Northern District", 32.93, 35.08, 52885, "Ptolemais"],
+  [
+    734426,
+    "Ptolemaḯda",
+    "GR",
+    "West Macedonia",
+    40.51,
+    21.68,
+    30045,
+    "Ptolemaḯda|Ptolemaidha|Ptolemais|Ptolemak|Ptolemeda"
+  ],
+  [3578682, "Petit-Bourg", "GP", "Guadeloupe", 16.19, -61.59, 24994, "Pti Bur|Pti-Burg"],
+  [1607983, "Pathum Thani", "TH", "Pathum Thani", 14.01, 100.53, 24547, "Pthumthani"],
+  [3192241, "Ptuj", "SI", "Urban Municipality of Ptuj", 46.42, 15.87, 17984, "Ptuj"],
+  [2063036, "Port Lincoln", "AU", "South Australia", -34.73, 135.87, 13810, "Pt Lincoln"],
+  [2789096, "Lettelingen", "BE", "Wallonia", 50.68, 4.08, 6611, "P'tit Ingi"],
+  [934195, "Petite Rivière", "MU", "Black River", -20.2, 57.45, 5331, "Ptit-Riv'er"],
+  [5102798, "Point Pleasant Beach", "US", "NJ", 40.09, -74.05, 4552, "Pt. Pleasant Beach"],
+  [4818750, "Point Pleasant", "US", "WV", 38.84, -82.14, 4276, "Pt Pleasant"],
+  [616289, "Ptghunk", "AM", "Armavir", 40.16, 44.36, 2006, "Ptghunk|Ptgunk|Ptkhunk|Ptxunq"],
+  [254442, "Pteleós", "GR", "Thessaly", 39.05, 22.95, 1990, "Pteleós|Pteleon"],
+  [616288, "Ptghni", "AM", "Kotayk", 40.26, 44.58, 1915, "Ptghni|Ptgni|Ptkhni|Ptxni|Ptykhni"],
+  [5791132, "Coupeville", "US", "WA", 48.22, -122.69, 1887, "P't-sa-tl-y"],
+  [13589074, "Çärjew", "TM", "Lebap", 39.09, 63.49, 1825, "Pticesovkhoz"],
+  [697051, "Plotycha", "UA", "Ternopil", 49.62, 25.56, 1390, "Ptotycz"],
+  [3067351, "Ptení", "CZ", "Olomouc Region", 49.51, 16.96, 1097, "Ptení|Ptin"],
+  [750539, "Boğazkale", "TR", "Çorum", 40.02, 34.61, 0, "Pteria"]
+]

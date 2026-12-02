@@ -1,0 +1,29 @@
+[
+  [
+    3099434,
+    "Gdańsk",
+    "PL",
+    "Pomerania",
+    54.35,
+    18.65,
+    487371,
+    "Gdańsk|Gdan'sk|Gdanjsk|Gdans'k|Gdanska|Gdanskas|Gdunsk"
+  ],
+  [
+    3099424,
+    "Gdynia",
+    "PL",
+    "Pomerania",
+    54.52,
+    18.53,
+    257000,
+    "Gdynia|Gdina|Gdingen|Gdinio|Gdinja|Gdinya|Gdyna|Gdyne|Gdynja"
+  ],
+  [3084826, "Starogard Gdański", "PL", "Pomerania", 53.96, 18.53, 47272, "Gdansko Starogardas"],
+  [2496059, "Gdyel", "DZ", "Oran", 35.78, -0.43, 32774, "Gdyel|Gdeyel"],
+  [3088034, "Pruszcz Gdański", "PL", "Pomerania", 54.26, 18.64, 23618, "Gdansko Pruscas"],
+  [3102343, "Brzeźno Gdańskie", "PL", "Pomerania", 54.4, 18.63, 10938, "Gdansk Brzezno"],
+  [5424152, "Gypsum", "US", "CO", 39.65, -106.95, 6922, "Gdzhpsum"],
+  [561679, "Gdov", "RU", "Pskov Oblast", 58.74, 27.82, 5521, "Gdov|Gdou|Gdova|Gdovas|Gdow"],
+  [772270, "Gdów", "PL", "Lesser Poland", 49.91, 20.2, 4500, "Gdów"]
+]

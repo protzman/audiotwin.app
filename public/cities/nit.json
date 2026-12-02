@@ -1,0 +1,42 @@
+[
+  [3456283, "Niterói", "BR", "Rio de Janeiro", -22.88, -43.1, 515317, "Niterói|Niteroj"],
+  [2990440, "Nice", "FR", "Provence-Alpes-Côte d'Azur", 43.7, 7.27, 342669, "Nitza"],
+  [3058531, "Nitra", "SK", "Nitra Region", 48.31, 18.08, 86329, "Nitra"],
+  [1855476, "Nichinan", "JP", "Miyazaki", 31.6, 131.37, 51241, "Nitinan|Nitinan-chhi"],
+  [13157008, "Nithari", "IN", "Delhi", 28.7, 77.05, 50464, "Nithari"],
+  [2641843, "Neath", "GB", "Wales", 51.66, -3.8, 46126, "Nit|Nitas"],
+  [1794461, "Shuikou", "CN", "Guizhou", 25.91, 109.31, 26827, "Ni-tung-chai"],
+  [924492, "Ntcheu", "MW", "Central Region", -14.82, 34.64, 23956, "Nitcheu"],
+  [516576, "Nytva", "RU", "Perm Krai", 57.94, 55.34, 20525, "Nitv|Nitva"],
+  [2862347, "Nittendorf", "DE", "Bavaria", 49.02, 11.96, 9226, "Nittendorf|Nitendorf"],
+  [2862348, "Nittenau", "DE", "Bavaria", 49.19, 12.27, 8478, "Nittenau|Nitenau"],
+  [4816665, "Nitro", "US", "WV", 38.41, -81.84, 6763, "Nitro"],
+  [3090470, "Nowy Staw", "PL", "Pomerania", 54.14, 19.01, 4403, "Nitech"],
+  [3058524, "Nitrianske Pravno", "SK", "Trenčín Region", 48.87, 18.63, 3116, "Nitrianske Pravno"],
+  [457142, "Nīca", "LV", "South Kurzeme Municipality", 56.35, 21.06, 3113, "Nitsa"],
+  [3056823, "Veľký Kýr", "SK", "Nitra Region", 48.18, 18.16, 2975, "Nitriansky Kyr"],
+  [
+    3058525,
+    "Nitrianske Hrnčiarovce",
+    "SK",
+    "Nitra Region",
+    48.33,
+    18.13,
+    2412,
+    "Nitrianske Hrnčiarovce"
+  ],
+  [2862351, "Nittel", "DE", "Rheinland-Pfalz", 49.65, 6.45, 1920, "Nittel|Nitel"],
+  [
+    672185,
+    "Niţchidorf",
+    "RO",
+    "Timiș County",
+    45.58,
+    21.53,
+    1567,
+    "Niţchidorf|Nitzkidorf|Nitzkydorf"
+  ],
+  [294012, "Nitsane ‘Oz", "IL", "Central District", 32.31, 35, 1288, "Nitsane ‘Oz"],
+  [2641480, "Niton", "GB", "England", 50.59, -1.28, 1162, "Niton"],
+  [2770477, "Nitscha", "AT", "Styria", 47.13, 15.75, 795, "Nitscha"]
+]

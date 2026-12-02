@@ -1,0 +1,37 @@
+[
+  [1263494, "Mormugao", "IN", "Goa", 15.39, 73.81, 102345, "Porio"],
+  [640999, "Pori", "FI", "Satakunta", 61.48, 21.79, 83157, "Pori|Poris"],
+  [2184397, "Porirua", "NZ", "Wellington Region", -41.13, 174.85, 61500, "Porirua|Poriroua"],
+  [2640090, "Poringland", "GB", "England", 52.57, 1.35, 5132, "Poringland"],
+  [
+    293906,
+    "Poriyya",
+    "IL",
+    "Northern District",
+    32.74,
+    35.54,
+    1630,
+    "Poriyya|Poria - Neve Oved|Poriya"
+  ],
+  [3067789, "Poříčany", "CZ", "Central Bohemia", 50.11, 14.92, 1572, "Poříčany|Porican"],
+  [
+    293905,
+    "Poria Illit",
+    "IL",
+    "Northern District",
+    32.73,
+    35.55,
+    1441,
+    "Poria Illit|Poriah|Poriah Illit|Porija Ilit|Poriya|Poriyah|Poriyya|Poriyya `Illit"
+  ],
+  [
+    3067783,
+    "Poříčí nad Sázavou",
+    "CZ",
+    "Central Bohemia",
+    49.84,
+    14.67,
+    1441,
+    "Poříčí nad Sázavou|Poric"
+  ]
+]

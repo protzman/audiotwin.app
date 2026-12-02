@@ -1,0 +1,33 @@
+[
+  [2639996, "Portsmouth", "GB", "England", 50.8, -1.09, 208100, "Porchemue"],
+  [2852566, "Porz am Rhein", "DE", "North Rhine-Westphalia", 50.89, 7.06, 113415, "Porc"],
+  [2639998, "Portslade", "GB", "England", 50.84, -0.22, 20000, "Porclade"],
+  [3453010, "Porciúncula", "BR", "Rio de Janeiro", -20.96, -42.04, 17832, "Porciúncula"],
+  [3170154, "Porcia", "IT", "Friuli Venezia Giulia", 45.96, 12.62, 12987, "Porcia"],
+  [506278, "Porkhov", "RU", "Pskov Oblast", 57.77, 29.56, 11886, "Porchov|Porchow"],
+  [2512408, "Porcuna", "ES", "Andalusia", 37.87, -4.19, 6951, "Porcuna"],
+  [3170163, "Porcari", "IT", "Tuscany", 43.84, 10.62, 6732, "Porcari"],
+  [3907669, "Porco", "BO", "Potosí Department", -21.05, -66.43, 5959, "Porco"],
+  [2512272, "Pruna", "ES", "Andalusia", 36.97, -5.22, 3047, "Porcuna"],
+  [2941028, "Burkau", "DE", "Saxony", 51.18, 14.17, 3000, "Porchow"],
+  [716343, "Porcsalma", "HU", "Szabolcs-Szatmár-Bereg", 47.88, 22.57, 2770, "Porcsalma"],
+  [2986071, "Porcheville", "FR", "Île-de-France", 48.97, 1.78, 2630, "Porcheville"],
+  [664436, "Turnu Roşu", "RO", "Sibiu County", 45.63, 24.3, 2578, "Porcesti"],
+  [2986077, "Porcelette", "FR", "Grand Est", 49.16, 6.66, 2550, "Porcelette"],
+  [672901, "Moldoveni", "RO", "Neamț County", 46.83, 26.77, 2508, "Porcesti"],
+  [2264519, "Porches", "PT", "Faro", 37.13, -8.4, 2011, "Porches"],
+  [
+    2986070,
+    "Porcieu",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.83,
+    5.4,
+    1420,
+    "Porcieu|Porcieu-Amblagnieu|Porcieux"
+  ],
+  [663255, "Vălenii de Mureș", "RO", "Mureș County", 46.89, 24.8, 1341, "Porcesti"],
+  [3170162, "Porcellengo", "IT", "Veneto", 45.71, 12.14, 1307, "Porcellengo"],
+  [5768046, "Porcupine", "US", "SD", 43.24, -102.33, 1062, "Porcupine"],
+  [3702632, "Pocrí", "PA", "Los Santos Province", 7.66, -80.12, 494, "Porci"]
+]

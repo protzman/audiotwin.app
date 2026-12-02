@@ -1,0 +1,220 @@
+[
+  [2246452, "Saint-Louis", "SN", "Saint-Louis", 16.02, -16.49, 254171, "Sen Lui|Sen Luji"],
+  [6138610, "Saint-Laurent", "CA", "Quebec", 45.5, -73.67, 98828, "Sen Loran"],
+  [935223, "Saint-Louis", "RE", "Reunion", -21.29, 55.41, 53935, "Sen-Lui"],
+  [
+    2978891,
+    "Saint-Laurent-du-Var",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.67,
+    7.19,
+    29516,
+    "Sen Loren di Var|Sen-Loran-dju-Var"
+  ],
+  [
+    3380387,
+    "Saint-Laurent-du-Maroni",
+    "GF",
+    "Guyane",
+    5.5,
+    -54.03,
+    24287,
+    "Sen Loran di Maroni|Sen Loren du Maroni|Sen-Loran-dju-Maroni"
+  ],
+  [2978758, "Saint-Lô", "FR", "Normandy", 49.12, -1.09, 21722, "Sen Lo"],
+  [2978742, "Saint-Louis", "FR", "Grand Est", 47.59, 7.56, 20871, "Sen-Lui"],
+  [6138617, "Saint-Lazare", "CA", "Quebec", 45.4, -74.13, 19889, "Sen Lazar"],
+  [2975088, "Senlis", "FR", "Hauts-de-France", 49.21, 2.59, 19160, "Senlis"],
+  [2974494, "Sin-le-Noble", "FR", "Hauts-de-France", 50.36, 3.13, 17682, "Sen-le-Nobl'"],
+  [
+    2978768,
+    "Saint-Leu-la-Forêt",
+    "FR",
+    "Île-de-France",
+    49.02,
+    2.25,
+    16075,
+    "Sen-Le-la-Fore|Sen-Ljo-la-Fore"
+  ],
+  [3717600, "Saint-Louis du Nord", "HT", "Nord-Ouest", 19.93, -72.72, 11849, "Sen Lwi di No"],
+  [2978749, "Saint-Loubès", "FR", "New Aquitaine", 44.92, -0.43, 7678, "Sen-Lubes"],
+  [2978661, "Saint-Lys", "FR", "Occitanie", 43.51, 1.18, 6130, "Sen-Li|Sen-Lis"],
+  [
+    2978949,
+    "Saint-Laurent-Blangy",
+    "FR",
+    "Hauts-de-France",
+    50.29,
+    2.81,
+    5713,
+    "Sen-Loran-Blanzhi"
+  ],
+  [
+    2978865,
+    "Saint-Laurent-sur-Sèvre",
+    "FR",
+    "Pays de la Loire",
+    46.96,
+    -0.89,
+    4799,
+    "Sen-Loran-sjur-Sevr"
+  ],
+  [
+    2978782,
+    "Saint-Léonard-de-Noblat",
+    "FR",
+    "New Aquitaine",
+    45.84,
+    1.49,
+    4655,
+    "Sen-Leonar-De-Nobla"
+  ],
+  [
+    2978893,
+    "Saint-Laurent-du-Pont",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.39,
+    5.73,
+    4585,
+    "Sen-Loran-dju-Pon"
+  ],
+  [
+    2978688,
+    "Saint-Loup-sur-Semouse",
+    "FR",
+    "Bourgogne-Franche-Comté",
+    47.88,
+    6.28,
+    4424,
+    "Sen-Lu-sjur-Semuz"
+  ],
+  [2978911, "Saint-Laurent-Nouan", "FR", "Centre-Val de Loire", 47.72, 1.6, 3830, "Sen-Loran-Nuan"],
+  [
+    2978809,
+    "Saint-Léger-sous-Cholet",
+    "FR",
+    "Pays de la Loire",
+    47.09,
+    -0.91,
+    2797,
+    "Sen-Lezhe-Su-Shole"
+  ],
+  [2978668, "Saint-Lunaire", "FR", "Brittany", 48.63, -2.11, 2480, "Sen-Ljuner"],
+  [
+    2978983,
+    "Saint-Lambert-la-Potherie",
+    "FR",
+    "Pays de la Loire",
+    47.48,
+    -0.68,
+    2405,
+    "Sen-Lamber-la-Potri"
+  ],
+  [
+    2978726,
+    "Saint-Louis-de-Montferrand",
+    "FR",
+    "New Aquitaine",
+    44.95,
+    -0.53,
+    2022,
+    "Sen-Lui-De-Monferran"
+  ],
+  [2658868, "Saint-Léonard", "CH", "Valais", 46.25, 7.42, 1937, "Sen-Leonar"],
+  [2978918, "Saint-Laurent-des-Arbres", "FR", "Occitanie", 44.05, 4.7, 1905, "Sen-Loran-dez-Arbr"],
+  [
+    2978936,
+    "Saint-Laurent-de-Chamousset",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.74,
+    4.46,
+    1905,
+    "Sen-Loran-de-Shamusse"
+  ],
+  [
+    2978669,
+    "Saint-Lumine-de-Coutais",
+    "FR",
+    "Pays de la Loire",
+    47.05,
+    -1.73,
+    1770,
+    "Sen-Ljumin-de-Kute"
+  ],
+  [2978760, "Saint-Lizier", "FR", "Occitanie", 43, 1.14, 1698, "Sen-Liz'e"],
+  [
+    2978927,
+    "Saint-Laurent-de-la-Plaine",
+    "FR",
+    "Pays de la Loire",
+    47.32,
+    -0.8,
+    1633,
+    "Sen-Loran-de-la-Plen"
+  ],
+  [
+    2978917,
+    "Saint-Laurent-des-Autels",
+    "FR",
+    "Pays de la Loire",
+    47.29,
+    -1.19,
+    1590,
+    "Sen-Loran-dez-Otel'"
+  ],
+  [
+    2978985,
+    "Saint-Lambert-du-Lattay",
+    "FR",
+    "Pays de la Loire",
+    47.3,
+    -0.63,
+    1550,
+    "Sen-Lamber-Dju-Latte"
+  ],
+  [3717596, "Saint-Louis du Sud", "HT", "Sud", 18.26, -73.55, 1528, "Sen Lwi di Sid"],
+  [
+    2978926,
+    "Saint-Laurent-de-la-Prée",
+    "FR",
+    "New Aquitaine",
+    45.98,
+    -1.04,
+    1455,
+    "Sen-Loran-de-la-Pre"
+  ],
+  [
+    2978670,
+    "Saint-Lumine-de-Clisson",
+    "FR",
+    "Pays de la Loire",
+    47.08,
+    -1.34,
+    1451,
+    "Sen-Ljumin-de-Klisson"
+  ],
+  [
+    2978822,
+    "Saint-Léger-en-Yvelines",
+    "FR",
+    "Île-de-France",
+    48.72,
+    1.77,
+    1395,
+    "Sen-Lezhe-an-Ivelin|Sen-Lezhe-an-Ivlin"
+  ],
+  [
+    2978885,
+    "Saint-Laurent-en-Royans",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.03,
+    5.33,
+    1344,
+    "Sen-Loran-an-Ruajan"
+  ],
+  [2978975, "Saint-Lary-Soulan", "FR", "Occitanie", 42.82, 0.32, 1068, "Sen-Lari-Sulan"]
+]

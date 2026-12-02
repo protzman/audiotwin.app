@@ -1,0 +1,53 @@
+[
+  [
+    1795855,
+    "Shaoxing",
+    "CN",
+    "Zhejiang",
+    30,
+    120.58,
+    2300000,
+    "Shaoxing|Shao-hsing|Shaohing|Shaohingfu|Shaosin|Shaosing|Shaoxing City"
+  ],
+  [
+    1795874,
+    "Shaoguan",
+    "CN",
+    "Guangdong",
+    24.8,
+    113.58,
+    1028460,
+    "Shaoguan|Shao-chou|Shao-kuan|Shaokwan"
+  ],
+  [
+    1816920,
+    "Shaoyang",
+    "CN",
+    "Hunan",
+    27.24,
+    111.46,
+    753194,
+    "Shaoyang|Shao-yang-ch'eng|Shao-yang-hsien|Shao-yang-shih|Shaojan|Shaojang"
+  ],
+  [1795860, "Shaoshan", "CN", "Hunan", 27.92, 112.52, 118000, "Shaoshan"],
+  [1795857, "Shaowu", "CN", "Fujian", 27.34, 117.48, 112585, "Shaowu|Shao-wu-hsien|Shaovu"],
+  [12324473, "Shaozhuang", "CN", "Shandong", 36.75, 118.32, 66728, "Shaozhuang"],
+  [1795880, "Shaodian", "CN", "Jiangsu", 34.13, 118.43, 32448, "Shaodian|Shao-tien"],
+  [8419799, "Shaoyun", "CN", "Chongqing", 29.98, 105.98, 19174, "Shaoyun|Shaoyun Zhen"],
+  [7373739, "Shaoyu", "CN", "Gansu", 34.06, 105.37, 18327, "Shaoyu"],
+  [1818911, "Shau Kei Wan", "HK", "Eastern District", 22.28, 114.23, 13442, "Shaojiwan"],
+  [7329875, "Xiaoliang", "CN", "Gansu", 33.76, 105.09, 7214, "Shaoliang"],
+  [
+    7343453,
+    "Shaowa",
+    "CN",
+    "Gansu",
+    34.98,
+    103.56,
+    1808,
+    "Shaowa|Shaowa Tuzuxiang|Shaowatuzuxiang"
+  ],
+  [1793440, "Tangdukou", "CN", "Hunan", 26.97, 111.24, 0, "Shao-yang-hsien|Shaoyang"],
+  [1794779, "Chaoyang", "CN", "Shanxi", 37.91, 113.15, 0, "Shaoyang"],
+  [8262129, "Shaoyang", "CN", "Jiangsu", 32.93, 119.84, 0, "Shaoyang"]
+]

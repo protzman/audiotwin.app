@@ -1,0 +1,54 @@
+[
+  [2867714, "Munich", "DE", "Bavaria", 48.14, 11.58, 1505005, "Mnichov|Mnichow"],
+  [13132710, "Mnihla", "TN", "Ariana Governorate", 36.85, 10.11, 58641, "Mnihla"],
+  [
+    3070451,
+    "Mnichovo Hradiště",
+    "CZ",
+    "Central Bohemia",
+    50.53,
+    14.97,
+    9123,
+    "Mnichovo Hradiště|Mnikhovo Gradishte|Mnikhovo Khradishte"
+  ],
+  [
+    3070446,
+    "Mníšek pod Brdy",
+    "CZ",
+    "Central Bohemia",
+    49.87,
+    14.26,
+    6377,
+    "Mníšek pod Brdy|Mnischek|Mnisek|Mnishek pod Brdom|Mnishek-pod-Brdi"
+  ],
+  [3091605, "Mnich", "PL", "Silesia", 49.89, 18.81, 3541, "Mnich"],
+  [
+    2019935,
+    "Mnogovershinnyy",
+    "RU",
+    "Khabarovsk",
+    53.93,
+    139.93,
+    2719,
+    "Mnogovershinnyy|Mnogovershinnyj|Mnogoversjinnyj"
+  ],
+  [3070452, "Mnichovice", "CZ", "Central Bohemia", 49.94, 14.71, 2256, "Mnichovice|Mnichowitz"],
+  [764578, "Mniów", "PL", "Świętokrzyskie", 51.01, 20.48, 1876, "Mniów"],
+  [724122, "Mníšek nad Hnilcom", "SK", "Košice Region", 48.8, 20.8, 1842, "Mníšek nad Hnilcom"],
+  [3070447, "Mníšek", "CZ", "Liberec Region", 50.83, 15.06, 1830, "Mníšek|Mnisk"],
+  [
+    2019936,
+    "Mnogoudobnoye",
+    "RU",
+    "Primorye",
+    43.47,
+    132.47,
+    1317,
+    "Mnogoudobnoye|Mnogoubodnoye|Mnogoudobnaya|Mnogoudobnoe|Mnogoudobnoje|Mnogoyedobnaya"
+  ],
+  [12718679, "M'Nabha", "MA", "Marrakesh-Safi", 31.87, -8.18, 1276, "M'Nabha"],
+  [3058678, "Mnichova Lehota", "SK", "Trenčín Region", 48.84, 18.06, 1230, "Mnichova Lehota"],
+  [3091598, "Mników", "PL", "Lesser Poland", 50.06, 19.73, 1212, "Mników"],
+  [1091996, "Mnoungou", "KM", "Grande Comore", -11.52, 43.37, 1013, "Mnoungou"],
+  [764572, "Mniszków", "PL", "Łódź Voivodeship", 51.37, 20.04, 525, "Mniszków"]
+]

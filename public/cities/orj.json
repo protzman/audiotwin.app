@@ -1,0 +1,33 @@
+[
+  [473249, "Vladikavkaz", "RU", "North Ossetia–Alania", 43.04, 44.67, 306258, "Orjonikidze"],
+  [515012, "Orël", "RU", "Oryol oblast", 52.97, 36.08, 303696, "Orjol"],
+  [515024, "Orekhovo-Zuyevo", "RU", "Moscow Oblast", 55.81, 38.99, 120000, "Orjechowo Sujewo"],
+  [
+    1220855,
+    "Vahdat",
+    "TJ",
+    "Republican Subordination",
+    38.56,
+    69.01,
+    45693,
+    "Orjonikidzeabad|Orjonikidzeobod"
+  ],
+  [293962, "Or Yehuda", "IL", "Tel Aviv", 32.03, 34.85, 41130, "Or Jehuda|Or-Jekhuda"],
+  [3036012, "Auriol", "FR", "Provence-Alpes-Côte d'Azur", 43.37, 5.63, 9872, "Orjol'"],
+  [
+    728565,
+    "Oryahovo",
+    "BG",
+    "Vratsa",
+    43.74,
+    23.96,
+    5007,
+    "Orjahovo|Orjakhovo|Orjechovo|Orjekhovo"
+  ],
+  [803494, "Orël-Izumrud", "RU", "Krasnodar Krai", 43.46, 39.92, 4614, "Orjol-Izumrud"],
+  [698347, "Orzhiv", "UA", "Rivne Oblast", 50.75, 26.12, 3835, "Orjiv"],
+  [698346, "Orzhytsya", "UA", "Poltava", 49.79, 32.7, 3488, "Orjytsia"],
+  [3143427, "Ørje", "NO", "Østfold", 59.48, 11.66, 1722, "Orje"],
+  [147364, "Orjonikidze", "AZ", "Beyləqan", 39.64, 47.71, 1557, "Orjonikidze"],
+  [7626403, "Sørreisa", "NO", "Troms", 69.15, 18.15, 0, "Orjjes-Raisa"]
+]

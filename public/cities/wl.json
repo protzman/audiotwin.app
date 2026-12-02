@@ -1,0 +1,63 @@
+[
+  [2013348, "Vladivostok", "RU", "Primorye", 43.11, 131.87, 604901, "Wladiwostok|Wladywostok"],
+  [
+    473247,
+    "Vladimir",
+    "RU",
+    "Vladimir Oblast",
+    56.14,
+    40.4,
+    357024,
+    "Wladimir|Wladymir|Wlodzimierz"
+  ],
+  [
+    473249,
+    "Vladikavkaz",
+    "RU",
+    "North Ossetia–Alania",
+    43.04,
+    44.67,
+    306258,
+    "Wladikafkaz|Wladikawkas|Wladikawkaz|Wladykaukaz"
+  ],
+  [3081741, "Włocławek", "PL", "Kujawsko-Pomorskie", 52.65, 19.07, 120339, "Wloclawek"],
+  [3183719, "Vlorë", "AL", "Vlorë County", 40.47, 19.48, 115261, "Wlora"],
+  [3081677, "Wodzisław Śląski", "PL", "Silesia", 50, 18.47, 49521, "Wladzisluw"],
+  [
+    689378,
+    "Volodymyr-Volynskyi",
+    "UA",
+    "Volyn",
+    50.85,
+    24.32,
+    37910,
+    "Wladimir-Wolynsk|Wlodzimierz|Wlodzimierz Wolynski|Wlodzimierzec"
+  ],
+  [755475, "Włochy", "PL", "Mazovia", 52.18, 20.95, 36276, "Wlochy"],
+  [3081752, "Władysławowo", "PL", "Pomerania", 54.79, 18.4, 14889, "Wladyslawowo"],
+  [755474, "Włodawa", "PL", "Lublin", 51.55, 23.55, 13142, "Wlodawa"],
+  [3062759, "Vlašim", "CZ", "Central Bohemia", 49.71, 14.9, 11329, "Wlaschim"],
+  [3081699, "Włoszczowa", "PL", "Świętokrzyskie", 50.85, 19.97, 10661, "Wloszczowa|Wloszczowo"],
+  [689428, "Volodymyrets", "UA", "Rivne Oblast", 51.42, 26.14, 9315, "Wlodzimierzec"],
+  [689363, "Vlasivka", "UA", "Kirovohrad", 49.12, 33.28, 7587, "Wlassiwka"],
+  [473166, "Vladimirskaya", "RU", "Krasnodar Krai", 44.55, 40.79, 7278, "Wladimirskaja"],
+  [3081701, "Włoszakowice", "PL", "Greater Poland", 51.93, 16.36, 3159, "Wloszakowice"],
+  [3062710, "Vlčnov", "CZ", "Zlín", 49.01, 17.58, 2956, "Wltschnau"],
+  [
+    597904,
+    "Kudirkos Naumiestis",
+    "LT",
+    "Marijampolė County",
+    54.77,
+    22.86,
+    1961,
+    "Wladislawow|Wladyslawow"
+  ],
+  [3081748, "Wleń", "PL", "Lower Silesia", 51.02, 15.67, 1888, "Wleń"],
+  [3081760, "Władysławów", "PL", "Greater Poland", 52.1, 18.48, 1625, "Wladyslawow"],
+  [3062777, "Vlachovice", "CZ", "Zlín", 49.12, 17.94, 1532, "Wlachowitz"],
+  [3081711, "Włosienica", "PL", "Lesser Poland", 50.02, 19.32, 1491, "Wlosienica"],
+  [3081733, "Włodowice", "PL", "Silesia", 50.56, 19.45, 1248, "Wlodowice"],
+  [3062773, "Vladislav", "CZ", "Vysocina", 49.21, 15.99, 1225, "Wladislau"],
+  [1621500, "Wlingi", "ID", "East Java", -8.08, 112.33, 0, "Wlingi"]
+]

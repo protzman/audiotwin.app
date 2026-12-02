@@ -1,0 +1,43 @@
+[
+  [1793771, "Suqian", "CN", "Jiangsu", 33.95, 118.3, 1437685, "Suqian"],
+  [2479215, "Souk Ahras", "DZ", "Souk Ahras", 36.29, 7.95, 153479, "Suq Ahras"],
+  [2470088, "Jendouba", "TN", "Jendouba Governorate", 36.5, 8.78, 51408, "Suq al Arba`a'"],
+  [106667, "Fayfā’", "SA", "Jazan Region", 17.28, 43.14, 29793, "Suq al Ithnayn"],
+  [2471956, "Bou Salem", "TN", "Jendouba Governorate", 36.61, 8.97, 14571, "Suq al Khamis"],
+  [163921, "As Suqaylibīyah", "SY", "Hama", 35.37, 36.39, 13920, "Suqaylabiyah|Suqaylibiyah"],
+  [
+    2532420,
+    "Jem’at Oulad ’Abbou",
+    "MA",
+    "Casablanca-Settat",
+    33.11,
+    -7.93,
+    12338,
+    "Suq Jum`ah Awlad `Abbu"
+  ],
+  [5812723, "Suquamish", "US", "WA", 47.73, -122.55, 4140, "Suquamish"],
+  [70346, "Al ‘Inān", "YE", "Al Jawf", 16.72, 44.31, 100, "Suq al Ghinan|Suq al `Inan"],
+  [30616, "Judaydah", "YE", "Ma’rib", 15.08, 45.3, 0, "Suq al Jadidah"],
+  [30729, "Sūq ar Rubū‘", "YE", "Dhamār", 14.51, 44.02, 0, "Sūq ar Rubū‘"],
+  [34703, "Sūq Şirwāḩ", "YE", "Ma’rib", 15.45, 45.02, 0, "Sūq Şirwāḩ"],
+  [34862, "Sūq Shamar", "YE", "Ḩajjah", 15.89, 43.37, 0, "Sūq Shamar"],
+  [34886, "Mustabā’", "YE", "Ḩajjah", 16.23, 43.25, 0, "Suq Khamis Mustaba"],
+  [70357, "Abs", "YE", "Ḩajjah", 16, 43.2, 0, "Suq `Abs"],
+  [70808, "Sharas", "YE", "Ḩajjah", 15.71, 43.65, 0, "Suq Shiras"],
+  [73125, "Al Malāḩīţ", "YE", "Şa‘dah", 16.77, 43.28, 0, "Suq al Malahit"],
+  [76930, "As Sūq al Jadīd", "YE", "Omran", 15.82, 44.06, 0, "Suq Bayt Harrash"],
+  [77017, "Bayḩān", "YE", "Shabwah", 14.8, 45.72, 0, "Suq `Abd Allab"],
+  [79284, "Al Jarrāḩī", "YE", "Al Hudaydah", 14.13, 43.39, 0, "Suq al Jarrahi"],
+  [
+    90510,
+    "Sūq ash Shuyūkh",
+    "IQ",
+    "Dhi Qar",
+    30.89,
+    46.45,
+    0,
+    "Sūq ash Shuyūkh|Suq al-Shyukh|Suq ash Shaykh"
+  ],
+  [7345827, "Sūq al Khamīs", "YE", "Şa‘dah", 17.18, 43.29, 0, "Sūq al Khamīs"],
+  [7931040, "Sūq Sibāḩ", "YE", "Abyan Governorate", 13.81, 45.39, 0, "Sūq Sibāḩ"]
+]

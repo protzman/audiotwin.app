@@ -1,0 +1,38 @@
+[
+  [2165798, "Geelong", "AU", "Victoria", -38.15, 144.36, 282809, "Geelong"],
+  [2797779, "Geel", "BE", "Flanders", 51.17, 4.99, 34697, "Geel"],
+  [2797638, "Geraardsbergen", "BE", "Flanders", 50.77, 3.88, 30807, "Geeraardsbergen"],
+  [2922102, "Geesthacht", "DE", "Schleswig-Holstein", 53.44, 10.37, 29487, "Geesthacht"],
+  [2755669, "Geertruidenberg", "NL", "North Brabant", 51.7, 4.86, 20941, "Geertruidenberg"],
+  [2922112, "Geeste", "DE", "Lower Saxony", 52.6, 7.27, 11281, "Geeste"],
+  [
+    3205535,
+    "Höhenkirchen-Siegertsbrunn",
+    "DE",
+    "Bavaria",
+    48.02,
+    11.72,
+    9465,
+    "Geenkirkhen-Zigertsbrunn"
+  ],
+  [1271215, "Gīdam", "IN", "Chhattisgarh", 18.97, 81.4, 7440, "Geedam"],
+  [2165796, "Geelong West", "AU", "Victoria", -38.14, 144.35, 6775, "Geelong West"],
+  [11523841, "Geelong city centre", "AU", "Victoria", -38.15, 144.36, 5881, "Geelong city centre"],
+  [2797761, "Geetbets", "BE", "Flanders", 50.89, 5.11, 5813, "Geetbets|Geet Betz"],
+  [8347841, "Geebung", "AU", "Queensland", -27.37, 153.05, 4569, "Geebung"],
+  [2755685, "Geenhoven", "NL", "North Brabant", 51.36, 5.46, 3270, "Geenhoven"],
+  [2797770, "Geer", "BE", "Wallonia", 50.67, 5.17, 2682, "Geer"],
+  [2787525, "Rummen", "BE", "Flanders", 50.89, 5.17, 2177, "Geetbets (Rummen)"],
+  [
+    2797764,
+    "Geest-Gérompont-Petit-Rosière",
+    "BE",
+    "Wallonia",
+    50.64,
+    4.86,
+    1545,
+    "Geest-Gérompont-Petit-Rosière"
+  ],
+  [2165791, "Geeveston", "AU", "Tasmania", -43.16, 146.93, 1262, "Geeveston"],
+  [1281184, "Golmud", "CN", "Qinghai", 36.41, 94.9, 0, "Ge'ermu|Ge'ermu Zhen"]
+]

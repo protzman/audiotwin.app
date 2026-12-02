@@ -1,0 +1,41 @@
+[
+  [3941584, "Cusco", "PE", "Cuzco Department", -13.53, -71.97, 428450, "Qusqu"],
+  [350422, "Qūş", "EG", "Qena", 25.92, 32.76, 84386, "Qūş"],
+  [92138, "Al Qā’im", "IQ", "Anbar", 34.39, 40.99, 74100, "Qusaybah"],
+  [1280186, "Qushi", "CN", "Yunnan", 25.22, 98.6, 42380, "Qushi|Qushilian"],
+  [1279681, "Quxu", "CN", "Tibet", 29.36, 90.73, 41851, "Qushui|Qushui Xian"],
+  [173322, "Al Quşayr", "SY", "Homs", 34.51, 36.58, 41062, "Qusair|Qusayr|Qusir"],
+  [2467856, "Ksour Essaf", "TN", "Mahdia Governorate", 35.42, 10.99, 37683, "Qusur as Saf"],
+  [557882, "Gusev", "RU", "Kaliningrad Oblast", 54.59, 22.2, 28690, "Qusev"],
+  [360531, "Al Quşayr", "EG", "Red Sea", 26.11, 34.28, 24653, "Quseir"],
+  [1512978, "Qo’shko’pir", "UZ", "Xorazm Region", 41.53, 60.35, 17800, "Qushkupir"],
+  [585220, "Qusar", "AZ", "Qusar District", 41.43, 48.43, 16022, "Qusar"],
+  [
+    2467890,
+    "Ksibet el Mediouni",
+    "TN",
+    "Monastir Governorate",
+    35.69,
+    10.84,
+    14490,
+    "Qusaybat al Madyuni"
+  ],
+  [2467889, "Ksiba", "TN", "Sousse Governorate", 35.77, 10.63, 11312, "Qusaybat Susah"],
+  [1797297, "Qushui", "CN", "Chongqing", 30.68, 108.02, 10359, "Qushui|Qushui Xiang"],
+  [1519924, "Qusmuryn", "KZ", "Kostanay", 52.45, 64.62, 8049, "Qusmuryn"],
+  [3579132, "Gustavia", "BL", "", 17.9, -62.85, 5988, "Qustaviya"],
+  [41979, "Qeshlāq-e Malārd", "IR", "Tehran", 35.64, 50.98, 5110, "Qusheh Qeshlaq|Qushen Qeshlaq"],
+  [282283, "Quşrah", "PS", "West Bank", 32.09, 35.33, 4316, "Quşrah|Qusra"],
+  [1521677, "Kushoky", "KZ", "Karaganda", 50.23, 73.4, 3920, "Qushoqy"],
+  [282284, "Qūşīn", "PS", "West Bank", 32.24, 35.18, 1691, "Qūşīn|Qusein"],
+  [
+    446174,
+    "Qushtepe",
+    "IQ",
+    "Erbil",
+    36.01,
+    44.03,
+    0,
+    "Qushtepe|Qush Tabbah|Qush Tappah|Qushtabah|Qushtapa"
+  ]
+]

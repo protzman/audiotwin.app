@@ -1,0 +1,30 @@
+[
+  [490377, "Sosnovaya Polyana", "RU", "St. Petersburg", 59.84, 30.15, 48271, "Vahvaisi"],
+  [616062, "Vagharshapat", "AM", "Armavir", 40.17, 44.29, 47989, "Vaharsapatas"],
+  [1220855, "Vahdat", "TJ", "Republican Subordination", 38.56, 69.01, 45693, "Vahdat"],
+  [
+    404592,
+    "Vaḩīdīyeh",
+    "IR",
+    "Tehran",
+    35.71,
+    51.47,
+    33249,
+    "Vaḩīdīyeh|Vahidieh|Vahidiyeh Gharbi|Vahidiyyeh"
+  ],
+  [8420881, "Vaḩīdīyeh", "IR", "Tehran", 35.61, 51.03, 33249, "Vaḩīdīyeh|Vahidieh"],
+  [6651758, "Vaḩdattīyeh", "IR", "Bushehr", 29.48, 51.23, 11222, "Vaḩdattīyeh|Vahdatiyeh"],
+  [606086, "Gällivare", "SE", "Norrbotten", 67.13, 20.65, 10362, "Vahcir|Vahtjer"],
+  [11611456, "Vahrenheide", "DE", "Lower Saxony", 52.42, 9.75, 9808, "Vahrenheide"],
+  [2781017, "Deutsch-Wagram", "AT", "Lower Austria", 48.3, 16.57, 9389, "Vahram"],
+  [298053, "Başverimli", "TR", "Şırnak", 37.2, 42.54, 7214, "Vahsat|Vahset|Vahsit"],
+  [1221802, "Vahdat", "TJ", "Republican Subordination", 39.22, 71.19, 6400, "Vahdat"],
+  [1090254, "Vahibé", "YT", "Mamoudzou", -12.79, 45.18, 6067, "Vahibé|Vahibeni"],
+  [632923, "Vähäkyrö", "FI", "Ostrobothnia", 63.06, 22.11, 4638, "Vähäkyrö"],
+  [492712, "Sinyavino", "RU", "Leningradskaya Oblast'", 59.91, 31.07, 3593, "Vahriselkae"],
+  [3150639, "Kabelvåg", "NO", "Nordland", 68.21, 14.48, 2291, "Vahki"],
+  [632860, "Vahto", "FI", "Southwest Finland", 60.6, 22.3, 1916, "Vahto"],
+  [3164691, "Varna", "IT", "Trentino-Alto Adige", 46.74, 11.64, 1848, "Vahrn|Vahrn bei Brixen"],
+  [841887, "Vähäheikkilä", "FI", "Southwest Finland", 60.43, 22.26, 1153, "Vähäheikkilä"],
+  [616120, "Vahagni", "AM", "Lori", 40.91, 44.61, 1081, "Vahagni"]
+]

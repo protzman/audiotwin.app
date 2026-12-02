@@ -1,0 +1,79 @@
+[
+  [1795940, "Shantou", "CN", "Guangdong", 23.35, 116.68, 3838900, "San-tchou"],
+  [
+    3110718,
+    "Sant Cugat del Vallès",
+    "ES",
+    "Catalonia",
+    41.47,
+    2.09,
+    79253,
+    "Sant Cugat del Vallès|Sant Cugat"
+  ],
+  [1688232, "Santa Cruz", "PH", "Central Luzon", 15.77, 119.91, 66647, "Sant Cruz"],
+  [3110813, "Sant Celoni", "ES", "Catalonia", 41.69, 2.49, 16860, "Sant Celoni"],
+  [
+    3110821,
+    "Sant Carles de la Ràpita",
+    "ES",
+    "Catalonia",
+    40.62,
+    0.6,
+    15511,
+    "Sant Carles de la Ràpita"
+  ],
+  [2979309, "Saint-Jean-de-Luz", "FR", "New Aquitaine", 43.39, -1.66, 14514, "Sant Chuan de Luz"],
+  [
+    2980933,
+    "Saint-Cyr-sur-Mer",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.18,
+    5.7,
+    12185,
+    "Sant Ceri de Mar"
+  ],
+  [
+    6533820,
+    "Sant Cristòfol de les Fonts",
+    "ES",
+    "Catalonia",
+    42.17,
+    2.5,
+    8791,
+    "Sant Cristòfol de les Fonts"
+  ],
+  [2981073, "Saint-Clément-de-Rivière", "FR", "Occitanie", 43.68, 3.83, 5216, "Sant Clamenc"],
+  [2981259, "Saint-Cannat", "FR", "Provence-Alpes-Côte d'Azur", 43.62, 5.3, 4879, "Sant Canat"],
+  [
+    2981217,
+    "Saint-Cézaire-sur-Siagne",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    43.65,
+    6.79,
+    3383,
+    "Sant Cesari de Sianha"
+  ],
+  [
+    2511428,
+    "Sant Carles de Peralta",
+    "ES",
+    "Balearic Islands",
+    39.03,
+    1.57,
+    3195,
+    "Sant Carles de Peralta"
+  ],
+  [
+    2979207,
+    "Saint-Jean-Pied-de-Port",
+    "FR",
+    "New Aquitaine",
+    43.16,
+    -1.24,
+    1824,
+    "Sant Chuan Piet de Puerto"
+  ],
+  [2511090, "Es Migjorn Gran", "ES", "Balearic Islands", 39.95, 4.05, 0, "Sant Cristofol"]
+]

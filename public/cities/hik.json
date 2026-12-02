@@ -1,0 +1,23 @@
+[
+  [1862636, "Hikone", "JP", "Shiga", 35.25, 136.25, 113647, "Hikone"],
+  [6822136, "Higashiyamato", "JP", "Tokyo", 35.76, 139.45, 83901, "Hikasiyamato"],
+  [1896348, "Hikari", "JP", "Yamaguchi", 33.96, 131.95, 51040, "Hikari|Hikari-chhi"],
+  [9633084, "Hikiso", "JP", "Nara", 34.54, 135.74, 33810, "Hikiso"],
+  [8572883, "Hikarigaoka", "JP", "Tokyo", 35.76, 139.63, 26127, "Hikarigaoka"],
+  [8572885, "Hikawadai", "JP", "Tokyo", 35.76, 139.67, 13410, "Hikawadai"],
+  [11193762, "Wakasu", "JP", "Kumamoto", 32.6, 130.64, 11094, "Hikawa"],
+  [11777452, "Hikiji", "JP", "Oita", 33.23, 131.18, 8541, "Hikiji"],
+  [1862665, "Hikawa", "JP", "Tokyo", 35.8, 139.1, 4750, "Hikawa"],
+  [
+    2189978,
+    "Hikurangi",
+    "NZ",
+    "Northland",
+    -35.6,
+    174.3,
+    1800,
+    "Hikurangi|Hikurangi Town District"
+  ],
+  [1244178, "Hikkaduwa", "LK", "Southern Province", 6.14, 80.1, 1300, "Hikkaduwa"],
+  [748355, "Büyükderbent", "TR", "Kocaeli", 40.71, 30.11, 0, "Hikmetiye"]
+]

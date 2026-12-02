@@ -1,0 +1,107 @@
+[
+  [
+    3080251,
+    "Zgierz",
+    "PL",
+    "Łódź Voivodeship",
+    51.86,
+    19.41,
+    58036,
+    "Zgierz|Zgeza|Zgezas|Zgezh|Zgjezh"
+  ],
+  [2918987, "Görlitz", "DE", "Saxony", 51.16, 14.99, 57751, "Zgorjelc"],
+  [
+    3080231,
+    "Zgorzelec",
+    "PL",
+    "Lower Silesia",
+    51.15,
+    15.01,
+    33247,
+    "Zgorzelec|Zgorzelice|Zgozeleca|Zgozelecas|Zgozhelec"
+  ],
+  [3061695, "Žďár nad Sázavou", "CZ", "Vysocina", 49.56, 15.94, 20247, "Zgar nad Sazavou"],
+  [12047640, "Zgorzelisko", "PL", "Lower Silesia", 51.14, 17.13, 11967, "Zgorzelisko"],
+  [2769623, "Oberwart", "AT", "Burgenland", 47.29, 16.21, 7799, "Zgornja Borta"],
+  [
+    687277,
+    "Zhurivka",
+    "UA",
+    "Kyiv Oblast",
+    50.5,
+    31.78,
+    4868,
+    "Zghurivka|Zgurivka|Zgurovka|Zguryuka"
+  ],
+  [664755, "Topliceni", "RO", "Buzău County", 45.42, 27, 4374, "Zgirciti"],
+  [7302565, "Rzgów", "PL", "Łódź Voivodeship", 51.66, 19.49, 3370, "Zgova"],
+  [6615326, "Vecrīga", "LV", "Riga", 56.95, 24.1, 2140, "Zgodovinsko sredisce Rige"],
+  [3186494, "Zgornji Duplek", "SI", "Municipality of Duplek", 46.51, 15.72, 1824, "Zgornji Duplek"],
+  [753319, "Zgłobień", "PL", "Subcarpathia", 50.01, 21.85, 1542, "Zgłobień|Zglobien"],
+  [3166562, "Sgurgola", "IT", "Lazio", 41.67, 13.15, 1485, "Zgurgola"],
+  [
+    3186520,
+    "Zgornje Bitnje",
+    "SI",
+    "Urban Municipality of Kranj",
+    46.22,
+    14.34,
+    1480,
+    "Zgornje Bitnje|Zgorne Bitne"
+  ],
+  [
+    3186506,
+    "Zgornje Pirniče",
+    "SI",
+    "Municipality of Medvode",
+    46.14,
+    14.43,
+    1267,
+    "Zgornje Pirniče|Zgorne Pirniche"
+  ],
+  [
+    3186533,
+    "Zgornja Polskava",
+    "SI",
+    "Municipality of Slovenska Bistrica",
+    46.43,
+    15.61,
+    1208,
+    "Zgornja Polskava|Zgorna Polskava"
+  ],
+  [3061709, "Žďár", "CZ", "Central Bohemia", 50.54, 15.08, 1181, "Zgar"],
+  [9290340, "Zhar", "UA", "Cherkasy", 49.65, 32.1, 1004, "Zgar|Zghar"],
+  [
+    3186543,
+    "Zgornja Hajdina",
+    "SI",
+    "Hajdina",
+    46.41,
+    15.84,
+    858,
+    "Zgornja Hajdina|Zgornja-Khajdina"
+  ],
+  [
+    3186509,
+    "Zgornje Jezersko",
+    "SI",
+    "Municipality of Jezersko",
+    46.39,
+    14.51,
+    568,
+    "Zgornje Jezersko|Zgorn'e-Ezersko"
+  ],
+  [
+    3186538,
+    "Zgornja Kungota",
+    "SI",
+    "Municipality of Kungota",
+    46.64,
+    15.61,
+    535,
+    "Zgornja Kungota|Zgornja Spodnja Kungota|Zgornja Sveta Kungota"
+  ],
+  [3186514, "Zgornje Gorje", "SI", "Gorje", 46.38, 14.07, 500, "Zgornje Gorje|Zgorn'e-Gor'e"],
+  [3166564, "Sgonico", "IT", "Friuli Venezia Giulia", 45.74, 13.75, 200, "Zgonik"],
+  [265846, "Zghartā", "LB", "North Lebanon", 34.4, 35.89, 0, "Zghartā"]
+]

@@ -1,0 +1,40 @@
+[
+  [2507480, "Algiers", "DZ", "Algiers", 36.73, 3.09, 2364230, "Jazoir"],
+  [111822, "Yazd", "IR", "Yazd Province", 31.9, 54.37, 477905, "Jazd|Jazdo"],
+  [318253, "Cizre", "TR", "Şırnak", 37.33, 42.18, 134041, "Jazirhe-a-ibn-a Omar"],
+  [105299, "Jizan", "SA", "Jazan Region", 16.89, 42.55, 105198, "Jazan"],
+  [98459, "Aş Şuwayrah", "IQ", "Wasit", 32.93, 44.78, 77200, "Jazira"],
+  [418830, "Gaz-e Borkhar", "IR", "Isfahan", 32.8, 51.62, 24433, "Jaz"],
+  [4451810, "Yazoo City", "US", "MS", 32.86, -90.41, 11245, "Jazu Siti|Jazuu Siti"],
+  [130216, "Khārk", "IR", "Bushehr", 29.26, 50.33, 8193, "Jazireh Khark|Jazireh-ye Khark"],
+  [418748, "Jowzdān", "IR", "Isfahan", 32.56, 51.37, 6998, "Jazun"],
+  [468483, "Yazykovo", "RU", "Bashkortostan Republic", 55.22, 56.14, 5929, "Jazykovo"],
+  [
+    3198799,
+    "Jastrebarsko",
+    "HR",
+    "Zagreb County",
+    45.67,
+    15.65,
+    5312,
+    "Jazka|Jazterbarzka|Jaztravicz"
+  ],
+  [
+    468486,
+    "Yazykovo",
+    "RU",
+    "Ulyanovsk",
+    54.29,
+    47.39,
+    4918,
+    "Jazikovo|Jazykova|Jazykovo|Jazykowo"
+  ],
+  [13645631, "Jazīreh-ye Shīf", "IR", "Bushehr", 29.07, 50.88, 3969, "Jazīreh-ye Shīf"],
+  [724574, "Jasov", "SK", "Košice Region", 48.68, 20.98, 3718, "Jazo"],
+  [130226, "Jazan", "IR", "Semnan", 36.21, 54.39, 1818, "Jazan"],
+  [130223, "Jezzeh", "IR", "Fars", 28.96, 53.22, 1620, "Jazeh"],
+  [789828, "Jazovo", "RS", "Vojvodina", 45.9, 20.22, 1261, "Jazovo|Jazova"],
+  [297339, "Yazır", "TR", "Antalya", 36.48, 29.97, 1120, "Jazir|Jazyr"],
+  [273360, "Jezzine", "LB", "South Governorate", 33.54, 35.58, 0, "Jazzin"],
+  [468484, "Yazykovo", "RU", "Bashkortostan Republic", 54.69, 55.01, 0, "Jazykovo"]
+]

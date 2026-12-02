@@ -1,0 +1,110 @@
+[
+  [3436728, "Villa Elisa", "PY", "Central Department", -25.37, -57.59, 64099, "Villa Elisa"],
+  [2735787, "Póvoa de Varzim", "PT", "Porto", 41.38, -8.76, 29044, "Villa Euracini"],
+  [3980184, "Santa Clara del Cobre", "MX", "Michoacán", 19.41, -101.64, 14359, "Villa Escalante"],
+  [3697083, "Eten", "PE", "Lambayeque", -6.91, -79.86, 13693, "Villa Eten"],
+  [3427443, "Villa Elisa", "AR", "Entre Rios", -32.16, -58.4, 9334, "Villa Elisa"],
+  [3532996, "Altamirano", "MX", "Chiapas", 16.88, -92.15, 6672, "Villa Enriquez"],
+  [
+    3832764,
+    "Villa El Salvador",
+    "AR",
+    "San Juan",
+    -31.45,
+    -68.4,
+    6103,
+    "Villa El Salvador|Villa Ehl' Sal'vador"
+  ],
+  [
+    3527869,
+    "Villa Emilio Carranza",
+    "MX",
+    "Veracruz",
+    19.97,
+    -96.61,
+    5727,
+    "Villa Emilio Carranza|Villa Ehmilio Karransa"
+  ],
+  [3514678, "El Triunfo", "MX", "Tabasco", 17.92, -91.17, 5627, "Villa el Triunfo"],
+  [3620473, "Villa El Carmen", "NI", "Managua Department", 11.98, -86.51, 5219, "Villa El Carmen"],
+  [
+    3527878,
+    "Villa Emiliano Zapata",
+    "MX",
+    "Veracruz",
+    19.36,
+    -96.66,
+    4469,
+    "Villa Emiliano Zapata|Villa Ehmiliano Sapata"
+  ],
+  [3105651, "Villaescusa", "ES", "Cantabria", 42.96, -4.17, 3434, "Villaescusa"],
+  [3464331, "Elisiário", "BR", "São Paulo", -21.17, -49.11, 3138, "Villa Elizario"],
+  [
+    3980185,
+    "Villa Emiliano Zapata",
+    "MX",
+    "Jalisco",
+    20.17,
+    -102.99,
+    2869,
+    "Villa Emiliano Zapata|Villa Ehmiliano Sapata"
+  ],
+  [
+    8859041,
+    "Villa Hermosa (Las Pozas)",
+    "MX",
+    "Guerrero",
+    17.63,
+    -101.47,
+    1519,
+    "Villa Ehrmosa (las Posas)"
+  ],
+  [3164252, "Villa Estense", "IT", "Veneto", 45.17, 11.67, 1369, "Villa Estense"],
+  [8859231, "Villa Hermosa", "MX", "Guerrero", 16.94, -99.33, 1358, "Villa Ehrmosa"],
+  [
+    3427439,
+    "Villa Escolar",
+    "AR",
+    "Formosa",
+    -26.62,
+    -58.67,
+    1261,
+    "Villa Escolar|Villa Escobar Navegacion Rio Bermejo"
+  ],
+  [3491943, "Villa Elisa", "DO", "Monte Cristi Province", 19.69, -71.27, 1143, "Villa Elisa"],
+  [3105676, "Villa del Campo", "ES", "Extremadura", 40.14, -6.43, 615, "Villa el Campu"],
+  [3980181, "Escobedo", "MX", "Coahuila", 27.23, -101.41, 533, "Villa Escobedo"],
+  [3105652, "Villaescusa", "ES", "Castille and León", 41.21, -5.46, 353, "Villaescusa"],
+  [
+    3105644,
+    "Villaescusa de Roa",
+    "ES",
+    "Castille and León",
+    41.73,
+    -4.02,
+    129,
+    "Villaescusa de Roa"
+  ],
+  [
+    3105654,
+    "Villaeles de Valdavia",
+    "ES",
+    "Castille and León",
+    42.57,
+    -4.58,
+    71,
+    "Villaeles de Valdavia"
+  ],
+  [
+    3105641,
+    "Villaescusa la Sombría",
+    "ES",
+    "Castille and León",
+    42.42,
+    -3.42,
+    65,
+    "Villaescusa la Sombría"
+  ],
+  [3105640, "Villaespasa", "ES", "Castille and León", 42.1, -3.4, 21, "Villaespasa"],
+  [3858935, "El Alto", "AR", "Catamarca", -28.31, -65.36, 0, "Villa El Alto"]
+]

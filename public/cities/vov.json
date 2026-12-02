@@ -1,0 +1,22 @@
+[
+  [5278159, "Wauwatosa", "US", "WI", 43.05, -88.01, 47614, "Vovatosa"],
+  [620391, "Vaukavysk", "BY", "Grodnenskaya", 53.16, 24.45, 41020, "Vovkovis'k"],
+  [2658145, "Vevey", "CH", "Vaud", 46.46, 6.84, 19891, "V'ove"],
+  [689304, "Vovchansk", "UA", "Kharkiv", 50.29, 36.94, 17459, "Vovchansk|Vovcansk|Vovchans'k"],
+  [1253081, "Vovale", "IN", "Maharashtra", 18.98, 73.06, 4275, "Vovale"],
+  [2967595, "Voves", "FR", "Centre-Val de Loire", 48.27, 1.63, 3041, "Voves|Vov"],
+  [6177178, "Wawa", "CA", "Ontario", 47.99, -84.77, 2905, "Vova"],
+  [689225, "Vovkovyntsi", "UA", "Khmelnytskyi", 49.21, 27.66, 2458, "Vovkovyntsi|Vovkovinci"],
+  [689274, "Vovchyk", "UA", "Poltava", 50.08, 33.19, 1346, "Vovchyk|Vovchik"],
+  [
+    689302,
+    "Vovchanski Khutori",
+    "UA",
+    "Kharkiv",
+    50.3,
+    37.03,
+    1340,
+    "Vovchanski Khutori|Vovchans'ki Khutori|Vovchans'ki Khutory"
+  ],
+  [689293, "Vovchynets", "UA", "Chernivtsi", 48.46, 26.92, 1325, "Vovchynets|Vovchinec'"]
+]

@@ -1,0 +1,16 @@
+[
+  [2805615, "Würzburg", "DE", "Bavaria", 49.79, 9.95, 133731, "Viurcburgas"],
+  [2805910, "Wülfrath", "DE", "North Rhine-Westphalia", 51.28, 7.04, 20731, "Viulfratas"],
+  [
+    2967837,
+    "Viuz-en-Sallaz",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    46.15,
+    6.41,
+    3749,
+    "Viuz-en-Sallaz|Viux-en-Sallaz|Viuz"
+  ],
+  [2967836, "Viuz-la-Chiésaz", "FR", "Auvergne-Rhône-Alpes", 45.81, 6.07, 1208, "Viuz-la-Chiésaz"],
+  [3164023, "Viù", "IT", "Piedmont", 45.24, 7.37, 476, "Viù"]
+]

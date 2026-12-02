@@ -1,0 +1,56 @@
+[
+  [
+    3184271,
+    "Rrashbull",
+    "AL",
+    "Durrës County",
+    41.32,
+    19.51,
+    20099,
+    "Rrashbull|Rrashbulle|Rrashbulli|Rrashbulli Arapaj"
+  ],
+  [781795, "Rajcë", "AL", "Elbasan County", 41.09, 20.58, 8421, "Rrajca|Rrajce"],
+  [
+    3184252,
+    "Rrogozhinë",
+    "AL",
+    "Tirana",
+    41.08,
+    19.67,
+    7049,
+    "Rrogozhinë|Rrogozesa|Rrogozhina|Rrogzhine"
+  ],
+  [
+    3184264,
+    "Rrëshen",
+    "AL",
+    "Lezhë County",
+    41.77,
+    19.88,
+    6773,
+    "Rrëshen|Rresen|Rresheni|Rrshen|Rrsheni"
+  ],
+  [3184290, "Roskovec", "AL", "Fier County", 40.74, 19.7, 6657, "Rroskoveci"],
+  [3141332, "Røros", "NO", "Trøndelag", 62.57, 11.38, 5572, "Røros"],
+  [790002, "Isniq", "XK", "Gjakova", 42.56, 20.3, 5500, "Rrezari"],
+  [3141310, "Rørvik", "NO", "Trøndelag", 64.86, 11.24, 2615, "Rørvik"],
+  [781798, "Roshnik Qender", "AL", "Berat County", 40.73, 20.04, 2513, "Rroshniku"],
+  [3184238, "Rubik", "AL", "Lezhë County", 41.77, 19.79, 2332, "Rrubig|Rrubigu|Rrumbiku"],
+  [786156, "Irzniq", "XK", "Gjakova", 42.52, 20.35, 2200, "Rrezar|Rrezari|Rrezniq|Rrznic"],
+  [174794, "Rind", "AM", "Vayots Dzor", 39.76, 45.18, 1510, "Rrind"],
+  [616285, "Ranchpar", "AM", "Ararat", 40.03, 44.37, 1241, "Rranch'par"],
+  [791836, "Cerrcë", "XK", "Pec", 42.78, 20.45, 1032, "Rranza|Rranze"],
+  [
+    3184276,
+    "Rrasa e Sipërme",
+    "AL",
+    "Elbasan County",
+    40.97,
+    19.82,
+    0,
+    "Rrasa e Sipërme|Rrase e Siperme"
+  ],
+  [3184283, "Rrapë", "AL", "Shkodër County", 42.04, 19.97, 0, "Rrapë|Rrapa|Rrapaj|Rrapja|Rrype"],
+  [3184316, "Remas", "AL", "Fier County", 40.89, 19.51, 0, "Rremas|Rremasi"],
+  [3186208, "Allkaj", "AL", "Fier County", 40.86, 19.76, 0, "Rrethi"]
+]

@@ -1,0 +1,21 @@
+[
+  [1275339, "Mumbai", "IN", "Maharashtra", 19.07, 72.88, 12691836, "Vomvai"],
+  [3163948, "Vomero", "IT", "Campania", 40.84, 14.23, 44791, "Vomero|Vommero"],
+  [
+    3082734,
+    "Wąbrzeźno",
+    "PL",
+    "Kujawsko-Pomorskie",
+    53.28,
+    18.95,
+    13911,
+    "Vombzezno|Vombzhez'no|Vombzhezhno|Vombzhezno"
+  ],
+  [2319407, "Vom", "NG", "Plateau State", 9.73, 8.79, 12000, "Vom"],
+  [4281227, "Wamego", "US", "KS", 39.2, -96.3, 4627, "Vomego"],
+  [2762303, "Vomp", "AT", "Tyrol", 47.33, 11.68, 3477, "Vomp"],
+  [5219972, "Womelsdorf", "US", "PA", 40.36, -76.18, 2859, "Vomelsdorf"],
+  [2744191, "Wommels", "NL", "Friesland", 53.11, 5.59, 2395, "Vomelsas|Vommels"],
+  [4252425, "Wamac", "US", "IL", 38.51, -89.14, 1143, "Vomak"],
+  [2970448, "Vaumoise", "FR", "Hauts-de-France", 49.24, 2.98, 1008, "Vomuaz"]
+]

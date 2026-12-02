@@ -1,0 +1,16 @@
+[
+  [3164603, "Venice", "IT", "Veneto", 45.44, 12.33, 51298, "V'nise"],
+  [857689, "Vnukovo", "RU", "Moscow", 55.61, 37.3, 20000, "Vnukovo"],
+  [11888170, "Vniissok", "RU", "Moscow Oblast", 55.66, 37.21, 7876, "Vniissok"],
+  [3062658, "Vnorovy", "CZ", "South Moravian", 48.93, 17.35, 2914, "Vnorovy"],
+  [
+    3187505,
+    "Vnanje Gorice",
+    "SI",
+    "Municipality of Brezovica",
+    46.01,
+    14.42,
+    2195,
+    "Vnanje Gorice|Vnane Gorice"
+  ]
+]

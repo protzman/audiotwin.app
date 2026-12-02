@@ -1,0 +1,37 @@
+[
+  [
+    3082707,
+    "Wałbrzych",
+    "PL",
+    "Lower Silesia",
+    50.77,
+    16.28,
+    127431,
+    "Valbzhikh|Valbzhykh|Valbziha|Valbzychas"
+  ],
+  [2610802, "Valby", "DK", "Capital Region", 55.67, 12.51, 46161, "Valby|Val'bju"],
+  [3038266, "Albertville", "FR", "Auvergne-Rhône-Alpes", 45.67, 6.39, 19113, "Valbeau"],
+  [2733249, "Valbom", "PT", "Porto", 41.13, -8.56, 14443, "Valbom"],
+  [2971117, "Valbonne", "FR", "Provence-Alpes-Côte d'Azur", 43.63, 7, 12633, "Valbonne|Val'bonn"],
+  [2665691, "Valbo", "SE", "Gävleborg", 60.65, 17.03, 7147, "Valbo"],
+  [5175538, "Walbridge", "US", "OH", 41.59, -83.49, 3109, "Valbridzh"],
+  [2665708, "Vålberg", "SE", "Värmland", 59.39, 13.19, 2848, "Vålberg"],
+  [6534484, "Valbrona", "IT", "Lombardy", 45.88, 9.3, 2451, "Valbrona"],
+  [4372590, "Walbrook", "US", "MD", 39.31, -76.67, 2244, "Valbruk"],
+  [11071349, "Valbandon", "HR", "Istria", 44.92, 13.81, 1675, "Valbandon"],
+  [2745885, "Valburg", "NL", "Gelderland", 51.91, 5.79, 1660, "Valburg"],
+  [3132893, "Våler", "NO", "Innlandet", 60.67, 11.83, 1145, "Valbyen"],
+  [3107074, "Valbuena de Duero", "ES", "Castille and León", 41.64, -4.29, 497, "Valbuena de Duero"],
+  [3107084, "Valbona", "ES", "Aragon", 40.23, -0.81, 220, "Valbona"],
+  [
+    3107071,
+    "Valbuena de Pisuerga",
+    "ES",
+    "Castille and León",
+    42.15,
+    -4.24,
+    66,
+    "Valbuena de Pisuerga|Valbuena"
+  ],
+  [3184193, "Valbonë", "AL", "Kukës County", 42.45, 19.89, 0, "Valbonë|Valbona"]
+]

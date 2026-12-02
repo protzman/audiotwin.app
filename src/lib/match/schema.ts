@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { LISTENING_DECADES, ZODIAC } from "./fields";
 
-/** A city from the bundled GeoNames list (public/cities.json). */
+/** A city from the bundled GeoNames list (public/cities/). */
 export const citySchema = z.object({
   id: z.number().int().positive(),
   name: z.string().min(1).max(120),

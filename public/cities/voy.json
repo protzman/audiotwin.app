@@ -1,0 +1,28 @@
+[
+  [
+    1527030,
+    "Kojomkul",
+    "KG",
+    "Chuy Region",
+    42.87,
+    74.44,
+    20182,
+    "Voyenno-Antonovka|Voyenno-Antonovskoye"
+  ],
+  [710949, "Viitivka", "UA", "Vinnytsia", 48.42, 29.54, 4434, "Voytovka"],
+  [688904, "Voykovo", "UA", "Crimea", 45.38, 36.44, 4284, "Voykovo"],
+  [471323, "Voyskovitsy", "RU", "Leningradskaya Oblast'", 59.53, 29.94, 3896, "Voyskovitsy"],
+  [471308, "Voyvozh", "RU", "Komi", 62.89, 54.96, 3727, "Voyvozh"],
+  [695575, "Rodnykivka", "UA", "Cherkasy", 48.8, 30.23, 3385, "Voytovka"],
+  [725588, "Yakimovo", "BG", "Montana", 43.63, 23.35, 2665, "Voynitsi"],
+  [688878, "Voyutychi", "UA", "Lviv", 49.56, 23.09, 2099, "Voyutychi|Voyutichi|Voyutyche"],
+  [688892, "Voinivka", "UA", "Kirovohrad", 48.71, 33.06, 1972, "Voynivka|Voynovka"],
+  [688915, "Voiehoshcha", "UA", "Volyn", 51.66, 25.09, 1740, "Voyegoshcha|Voyegoshche|Voyehoshcha"],
+  [688903, "Voykovo", "UA", "Crimea", 45.51, 33.87, 1694, "Voykovo"],
+  [8347928, "Voyager Point", "AU", "New South Wales", -33.96, 150.97, 1653, "Voyager Point"],
+  [688910, "Voyevodske", "UA", "Mykolaiv", 48.07, 31.23, 1452, "Voyevodske"],
+  [692309, "Sudche", "UA", "Volyn", 51.74, 25.59, 1105, "Voynuvka"],
+  [688899, "Kopani", "UA", "Donetsk", 47.76, 38.34, 1102, "Voykovs'kyy|Voykovskiy"],
+  [8729607, "Voinykha", "UA", "Poltava", 49.96, 33.07, 1030, "Voynykha"],
+  [687234, "Viitivtsi", "UA", "Vinnytsia", 49.62, 27.89, 0, "Voytovtsy"]
+]

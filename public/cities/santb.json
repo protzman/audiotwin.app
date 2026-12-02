@@ -1,0 +1,50 @@
+[
+  [
+    3110834,
+    "Sant Boi de Llobregat",
+    "ES",
+    "Catalonia",
+    41.34,
+    2.04,
+    82428,
+    "Sant Boi de Llobregat"
+  ],
+  [2981280, "Saint-Brieuc", "FR", "Brittany", 48.52, -2.77, 52774, "Sant-Brieg"],
+  [2981296, "Saint-Brevin-les-Pins", "FR", "Pays de la Loire", 47.25, -2.17, 10396, "Sant-Brewenn"],
+  [2981285, "Saint-Brice-en-Coglès", "FR", "Brittany", 48.41, -1.37, 2617, "Sant-Brizh-Gougleiz"],
+  [
+    2981402,
+    "Saint-Benoît-de-Carmaux",
+    "FR",
+    "Occitanie",
+    44.05,
+    2.13,
+    2371,
+    "Sant Benesech de Carmauc"
+  ],
+  [2981294, "Saint-Briac-sur-Mer", "FR", "Brittany", 48.62, -2.13, 1934, "Sant-Briag"],
+  [2783357, "Zandbergen", "BE", "Flanders", 50.8, 3.97, 1750, "Santbergen"],
+  [
+    2981325,
+    "Saint-Bonnet-le-Château",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.42,
+    4.07,
+    1630,
+    "Sant Bonet dau Chastel"
+  ],
+  [
+    2981355,
+    "Saint-Bonnet-en-Champsaur",
+    "FR",
+    "Provence-Alpes-Côte d'Azur",
+    44.68,
+    6.08,
+    1608,
+    "Sant Bonet|Sant Bonet de Champsaur"
+  ],
+  [2981473, "Saint-Barnabé", "FR", "Brittany", 48.14, -2.7, 1414, "Sant-Barnev"],
+  [2981267, "Saint-Broladre", "FR", "Brittany", 48.59, -1.66, 1020, "Sant-Brewalaer"],
+  [3110833, "Sant Boi de Lluçanès", "ES", "Catalonia", 42.05, 2.15, 0, "Sant Boi de Lluçanès"]
+]

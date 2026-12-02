@@ -1,0 +1,55 @@
+[
+  [1276901, "Bārmer", "IN", "Rajasthan", 25.75, 71.39, 96225, "Bārmer"],
+  [7932342, "Barmbek-Nord", "DE", "Hamburg", 53.61, 10.04, 40261, "Barmbek-Nord"],
+  [7932343, "Barmbek-Süd", "DE", "Hamburg", 53.58, 10.04, 35880, "Barmbek-Süd|Barmbek-Sued"],
+  [3128795, "Barbastro", "ES", "Aragon", 42.04, 0.13, 16924, "Barmpastro"],
+  [
+    2952531,
+    "Barmstedt",
+    "DE",
+    "Schleswig-Holstein",
+    53.79,
+    9.77,
+    9521,
+    "Barmstedt|Barmshtedt|Barmshtet"
+  ],
+  [
+    1275209,
+    "Barmhān Kalān",
+    "IN",
+    "Madhya Pradesh",
+    23.03,
+    79.02,
+    8143,
+    "Barmhān Kalān|Barman|Barmhan"
+  ],
+  [2410312, "Barma", "SL", "Eastern Province", 8.35, -11.33, 7529, "Barma"],
+  [611548, "Tsalka", "GE", "Kvemo Kartli", 41.6, 44.09, 3900, "Barmaksiz|Barmaksus|Barmaksys"],
+  [296885, "Yeşilalan", "TR", "Mardin", 37.46, 40.79, 3791, "Barman"],
+  [679725, "Dărmăneşti", "RO", "Arges", 45.02, 24.9, 3676, "Barmonestii"],
+  [2176829, "Barmera", "AU", "South Australia", -34.26, 140.46, 2953, "Barmera"],
+  [
+    2656311,
+    "Barmouth",
+    "GB",
+    "Wales",
+    52.72,
+    -4.06,
+    2522,
+    "Barmouth|Barmouth - Abermaw|Barmut|Barmutas"
+  ],
+  [712808, "Bilozirka", "UA", "Mykolaiv", 47.09, 32.45, 1757, "Barmashove|Barmashovo"],
+  [712809, "Barmaky", "UA", "Rivne Oblast", 50.64, 26.3, 1012, "Barmaky|Barmaki"],
+  [
+    2656315,
+    "Barmby on the Marsh",
+    "GB",
+    "England",
+    53.75,
+    -0.96,
+    372,
+    "Barmby on the Marsh|Barmby"
+  ],
+  [783669, "Barmash", "AL", "Korçë County", 40.28, 20.62, 0, "Barmash|Barmashi"],
+  [2656308, "Barmston", "GB", "England", 54.01, -0.23, 0, "Barmston"]
+]

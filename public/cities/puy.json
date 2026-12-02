@@ -1,0 +1,73 @@
+[
+  [1809858, "Guangzhou", "CN", "Guangdong", 23.12, 113.25, 18676605, "Puyun"],
+  [
+    1798425,
+    "Puyang",
+    "CN",
+    "Zhejiang",
+    29.46,
+    119.89,
+    3590000,
+    "Puyang|P'u-yang-chen|Puyang Jiedao"
+  ],
+  [1810845, "Fuyang", "CN", "Anhui", 32.9, 115.82, 1768947, "Puyanghsien"],
+  [9181182, "Puyang", "CN", "Henan", 35.76, 115.04, 655674, "Puyang"],
+  [5812944, "Tacoma", "US", "WA", 47.25, -122.44, 222906, "Puyallup"],
+  [
+    1798422,
+    "Puyang Chengguanzhen",
+    "CN",
+    "Henan",
+    35.71,
+    115.03,
+    104994,
+    "Puyang Chengguanzhen|P'u-yang-hsien|Puyan'|Puyang"
+  ],
+  [1810846, "Fuyang", "CN", "Zhejiang", 30.05, 119.95, 70183, "Puyang"],
+  [1838508, "Buyeo", "KR", "Chungcheongnam-do", 36.27, 126.91, 59823, "Puyo"],
+  [2041702, "Puryŏng-ŭp", "KP", "North Hamgyong", 42.06, 129.7, 48958, "Puyong"],
+  [5807575, "Puyallup", "US", "WA", 47.19, -122.29, 39659, "Puyallup"],
+  [3652584, "Puyo", "EC", "Pastaza Province", -1.49, -78, 24881, "Puyo|Puyu llaqta"],
+  [3002465, "Le Puy-en-Velay", "FR", "Auvergne-Rhône-Alpes", 45.04, 3.89, 22718, "Puy-en-Velay"],
+  [1300700, "Hpa Yar Gyi Su", "MM", "Yangon", 16.74, 96.06, 6349, "Puyagyi"],
+  [3874535, "Puyehue", "CL", "Los Ríos Region", -40.66, -72.6, 3932, "Puyehue|Puyewe"],
+  [
+    2979812,
+    "Saint-Germain-des-Fossés",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    46.21,
+    3.43,
+    3750,
+    "Puymourgon"
+  ],
+  [2984969, "Puygouzon", "FR", "Occitanie", 43.9, 2.17, 2910, "Puygouzon|Puygouzon-et-Montsalvy"],
+  [2984952, "Puylaurens", "FR", "Occitanie", 43.57, 2.01, 2888, "Puylaurens"],
+  [2984965, "Puy-Guillaume", "FR", "Auvergne-Rhône-Alpes", 45.96, 3.47, 2754, "Puy-Guillaume"],
+  [2984929, "Puymoyen", "FR", "New Aquitaine", 45.62, 0.18, 2582, "Puymoyen"],
+  [
+    2984948,
+    "Puy-l'Évêque",
+    "FR",
+    "Occitanie",
+    44.5,
+    1.14,
+    2159,
+    "Puy-l'Évêque|Puy-Libre|Puy-lEveque|Puy-sur-Lot"
+  ],
+  [697132, "Piylo", "UA", "Ivano-Frankivsk", 49, 24.31, 2150, "Puylo"],
+  [2984944, "Puyloubier", "FR", "Provence-Alpes-Côte d'Azur", 43.53, 5.68, 1661, "Puyloubier"],
+  [
+    3002446,
+    "Le Puy-Notre-Dame",
+    "FR",
+    "Pays de la Loire",
+    47.13,
+    -0.23,
+    1326,
+    "Puy-Notre-Dame|Puy-la-Montagne"
+  ],
+  [2984926, "Puyoô", "FR", "New Aquitaine", 43.53, -0.91, 1111, "Puyoô"],
+  [2979876, "Saint-Gérand-le-Puy", "FR", "Auvergne-Rhône-Alpes", 46.26, 3.51, 1042, "Puy-Redan"],
+  [3931437, "Puyca", "PE", "Arequipa", -15.06, -72.69, 676, "Puyca"]
+]

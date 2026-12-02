@@ -1,0 +1,60 @@
+[
+  [1846326, "Changwon", "KR", "Gyeongsangnam-do", 35.23, 128.68, 1025702, "Chkhangvon|Chkhanvon"],
+  [1845604, "Cheongju-si", "KR", "North Chungcheong", 36.64, 127.49, 852147, "Chkhundzhu"],
+  [1845759, "Cheonan", "KR", "Chungcheongnam-do", 36.81, 127.15, 658831, "Chkhonan"],
+  [515003, "Orenburg", "RU", "Orenburg Oblast", 51.77, 55.1, 564773, "Chkalov"],
+  [
+    2044757,
+    "Chongjin",
+    "KP",
+    "North Hamgyong",
+    41.8,
+    129.78,
+    327000,
+    "Chkhonchzhine|Chkhondzhin|Chkhundzhin"
+  ],
+  [1845136, "Chuncheon", "KR", "Gangwon-do", 37.88, 127.73, 284855, "Chkhunchkhon"],
+  [1845033, "Chungju", "KR", "North Chungcheong", 36.98, 127.93, 209483, "Chkhundzhu"],
+  [1274353, "Chāpra", "IN", "Bihar", 25.78, 84.75, 202352, "Chkhapra"],
+  [1274304, "Chhindwāra", "IN", "Madhya Pradesh", 22.06, 78.94, 175052, "Chkhindvara"],
+  [1274337, "Chhatarpur", "IN", "Madhya Pradesh", 24.92, 79.59, 142128, "Chkatarpur|Chkhatarpur"],
+  [1538311, "Buston", "TJ", "Sughd", 40.23, 69.69, 36900, "Chkalov|Chkalovsk"],
+  [1274533, "Chhatrapur", "IN", "Odisha", 19.36, 84.98, 22027, "Chkhatrapur"],
+  [538913, "Kurchaloy", "RU", "Chechnya", 43.2, 46.09, 20903, "Chkalovo"],
+  [567902, "Chkalovsk", "RU", "Nizhny Novgorod Oblast", 56.76, 43.25, 13577, "Chkalovsk"],
+  [1441210, "Chhutmalpur", "IN", "Uttar Pradesh", 30.03, 77.75, 11127, "Chkhutmalpur"],
+  [
+    710429,
+    "Prolisne",
+    "UA",
+    "Kharkiv",
+    49.72,
+    36.93,
+    3664,
+    "Chkalovs'ke|Chkalovske|Chkalovskoe|Chkalovskoye"
+  ],
+  [2025325, "Chkalovskoye", "RU", "Primorye", 44.84, 133.04, 3606, "Chkalovskoye|Chkalovskoe"],
+  [
+    567896,
+    "Chkalovskiy",
+    "RU",
+    "Moscow Oblast",
+    55.9,
+    38.08,
+    3000,
+    "Chkalovskiy|Chkalovskaya|Chkalovskij"
+  ],
+  [
+    615140,
+    "Chkhorotsqu",
+    "GE",
+    "Samegrelo and Zemo Svaneti",
+    42.52,
+    42.13,
+    2372,
+    "Chkhorotsqu|Ch'khorotsqu|Chkhoro-Tskhu|Chkhorocku|Chkhorots'q'u|Chkhorotsku|Chkhorotsq'u"
+  ],
+  [773832, "Czchów", "PL", "Lesser Poland", 49.84, 20.68, 2256, "Chkhov|Chkhuv"],
+  [710430, "Chkalovo", "UA", "Crimea", 45.6, 34.83, 1098, "Chkalovo|Chkalove"],
+  [710433, "Havrylivka", "UA", "Zaporizhzhia", 47.07, 34.71, 1086, "Chkalove|Chkalovo"]
+]

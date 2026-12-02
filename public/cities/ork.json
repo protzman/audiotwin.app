@@ -1,0 +1,38 @@
+[
+  [2624652, "Århus", "DK", "Central Jutland", 56.16, 10.21, 285273, "Orkhus"],
+  [967476, "Orkney", "ZA", "North West", -26.98, 26.67, 110052, "Orkney|Orknejskie"],
+  [5379609, "Orcutt", "US", "CA", 34.87, -120.44, 28905, "Orkatt"],
+  [617638, "Orhei", "MD", "Orhei", 47.39, 28.83, 24918, "Orkhej|Orkhey"],
+  [733014, "Botevgrad", "BG", "Sofia", 42.91, 23.79, 20909, "Orkhanie"],
+  [256268, "Orchomenós", "GR", "Central Greece", 38.49, 22.98, 9381, "Orkhomen|Orkhomenos"],
+  [3143423, "Orkanger", "NO", "Trøndelag", 63.31, 9.85, 8204, "Orkanger"],
+  [2686596, "Örkelljunga", "SE", "Skåne", 56.28, 13.28, 5193, "Örkelljunga"],
+  [3046916, "Örkény", "HU", "Pest County", 47.13, 19.43, 5119, "Örkény"],
+  [3114997, "Orkoien", "ES", "Navarre", 42.82, -1.7, 3996, "Orkoien|Orkoen|Orkojen"],
+  [300008, "Suveren", "TR", "Iğdır", 39.8, 44.06, 3414, "Orkof"],
+  [2030915, "Orhon", "MN", "Darhan Uul", 49.83, 106.14, 3245, "Orkhon"],
+  [
+    5851821,
+    "Orchidlands Estates",
+    "US",
+    "HI",
+    19.56,
+    -155.02,
+    2815,
+    "Orkidlands Estejts|Orkidlends-Estejts|Orkidlends-Istejts"
+  ],
+  [3821955, "Horcasitas", "MX", "Guerrero", 16.89, -98.75, 1845, "Orkasitas"],
+  [322486, "Bağkonak", "TR", "Isparta", 38.22, 31.27, 1030, "Orkenez"],
+  [
+    2029588,
+    "Orhontuul",
+    "MN",
+    "Selenge Province",
+    48.95,
+    104.98,
+    0,
+    "Orkhon-Tola|Orkhontola Somon|Orkhontuul"
+  ],
+  [2029840, "Nart", "MN", "Selenge Province", 49.15, 105.39, 0, "Orkhon"],
+  [2030067, "Mandal", "MN", "Bulgan", 48.63, 103.53, 0, "Orkhon"]
+]

@@ -1,0 +1,43 @@
+[
+  [2332459, "Lagos", "NG", "Lagos", 6.45, 3.39, 15388000, "Laqos"],
+  [5364079, "La Quinta", "US", "CA", 33.66, -116.31, 40476, "La Quinta"],
+  [3175121, "L'Aquila", "IT", "Abruzzo", 42.35, 13.4, 33691, "L'Aquila"],
+  [6615442, "Almozara", "ES", "Aragon", 41.66, -0.9, 25767, "La Quimica"],
+  [8184241, "Laqiyya", "IL", "Southern District", 31.32, 34.86, 19362, "Laqiyya|Laqiya|Laqye"],
+  [3849140, "La Quiaca", "AR", "Jujuy", -22.1, -65.6, 14751, "La Quiaca"],
+  [
+    3007102,
+    "La Queue-en-Brie",
+    "FR",
+    "Île-de-France",
+    48.79,
+    2.58,
+    11826,
+    "La Queue-en-Brie|La Queue|La Queue-le-Peletier"
+  ],
+  [4000524, "Quesería", "MX", "Colima", 19.39, -103.57, 8611, "La Queseria"],
+  [4566103, "Luquillo", "PR", "Luquillo", 18.37, -65.72, 8326, "Laquilo"],
+  [
+    3007101,
+    "La Queue-les-Yvelines",
+    "FR",
+    "Île-de-France",
+    48.8,
+    1.77,
+    1939,
+    "La Queue-les-Yvelines|La Queue|La Queue-lez-Yvelines"
+  ],
+  [
+    4013481,
+    "Colonia Abraham González (La Quemada)",
+    "MX",
+    "Chihuahua",
+    28.21,
+    -105.41,
+    1404,
+    "La Quemada"
+  ],
+  [4000530, "La Quemada", "MX", "Chihuahua", 28.85, -107.02, 1272, "La Quemada"],
+  [4000539, "La Quemada", "MX", "Jalisco", 20.97, -104.05, 1238, "La Quemada"],
+  [3636565, "La Quebrada", "VE", "Trujillo", 9.16, -70.58, 0, "La Quebrada"]
+]

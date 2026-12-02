@@ -1,0 +1,24 @@
+[
+  [498817, "Saint Petersburg", "RU", "St. Petersburg", 59.94, 30.31, 5351935, "Santa Peterburg"],
+  [2511102, "Santa Pola", "ES", "Valencia", 38.19, -0.57, 31760, "Santa Pola"],
+  [5393245, "Santa Paula", "US", "CA", 34.35, -119.06, 30546, "Santa Paula|Santa Pola"],
+  [
+    3109689,
+    "Santa Perpètua de Mogoda",
+    "ES",
+    "Catalonia",
+    41.53,
+    2.18,
+    25048,
+    "Santa Perpètua de Mogoda|Santa Perpetua de Moguda"
+  ],
+  [6324533, "Santa Ponsa", "ES", "Balearic Islands", 39.51, 2.48, 10736, "Santa Ponsa|Santa Ponca"],
+  [3389625, "Santa Filomena", "BR", "Piauí", -9.11, -45.92, 6087, "Santa Philomena"],
+  [1687956, "Santa Praxedes", "PH", "Cagayan Valley", 18.57, 121, 4643, "Santa Praxedes"],
+  [1687960, "Santa Paz", "PH", "Eastern Visayas", 10.27, 124.78, 2046, "Santa Paz"],
+  [3109692, "Santa Pau", "ES", "Catalonia", 42.14, 2.57, 1541, "Santa Pau"],
+  [8949188, "Sant'Apollinare", "IT", "Veneto", 45.04, 11.83, 1397, "Sant'Apollinare"],
+  [3167381, "Sant'Apollinare", "IT", "Lazio", 41.4, 13.83, 984, "Sant'Apollinare"],
+  [3167383, "Santa Paolina", "IT", "Campania", 41.02, 14.85, 608, "Santa Paolina"],
+  [3627576, "Santa Apolonia", "VE", "Trujillo", 9.47, -71.01, 0, "Santa Polonia"]
+]

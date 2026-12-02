@@ -1,0 +1,132 @@
+[
+  [3871336, "Santiago", "CL", "Santiago Metropolitan", -33.46, -70.65, 4837295, "Stgo."],
+  [2658822, "Sankt Gallen", "CH", "Saint Gallen", 47.42, 9.37, 75833, "St. Gallen"],
+  [5546220, "Saint George", "US", "UT", 37.1, -113.58, 72897, "St George"],
+  [
+    2979985,
+    "Saint-Genis-Laval",
+    "FR",
+    "Auvergne-Rhône-Alpes",
+    45.7,
+    4.79,
+    20883,
+    "St. Genis Laval"
+  ],
+  [
+    2841619,
+    "St. Georgen im Schwarzwald",
+    "DE",
+    "Baden-Wurttemberg",
+    48.13,
+    8.34,
+    13636,
+    "St. Georgen im Schwarzwald"
+  ],
+  [2841631, "St. Georg", "DE", "Hamburg", 53.56, 10.01, 11349, "St. Georg"],
+  [
+    13590584,
+    "St. George Parish",
+    "AG",
+    "Saint George Parish",
+    17.12,
+    -61.8,
+    8055,
+    "St. George Parish"
+  ],
+  [
+    3579925,
+    "Saint George's",
+    "GD",
+    "Saint George Parish",
+    12.05,
+    -61.75,
+    7500,
+    "St Georges|St. George's"
+  ],
+  [4339690, "Saint Gabriel", "US", "LA", 30.26, -91.1, 6677, "St. Gabriel"],
+  [
+    13353867,
+    "St George's Parish",
+    "BM",
+    "Saint Georgeʼs",
+    32.37,
+    -64.7,
+    5659,
+    "St George's Parish"
+  ],
+  [4407294, "Sainte Genevieve", "US", "MO", 37.98, -90.04, 4410, "St. Genevieve"],
+  [
+    2766692,
+    "Sankt Georgen im Attergau",
+    "AT",
+    "Upper Austria",
+    47.94,
+    13.48,
+    3360,
+    "St. Georgen im Attergau"
+  ],
+  [7290516, "St. George", "CA", "Ontario", 43.24, -80.25, 3255, "St. George"],
+  [8347972, "St George", "AU", "Queensland", -27.95, 148.61, 3124, "St George"],
+  [2841611, "Sankt Goar", "DE", "Rheinland-Pfalz", 50.15, 7.71, 3083, "St. Goar"],
+  [7522197, "St. Georges Basin", "AU", "New South Wales", -35.09, 150.6, 2814, "St. Georges Basin"],
+  [4593797, "Saint George", "US", "SC", 33.19, -80.58, 2084, "St. George"],
+  [2658820, "Sankt Gallenkappel", "CH", "Saint Gallen", 47.24, 8.96, 1811, "St. Gallenkappel"],
+  [8348352, "St Georges", "AU", "South Australia", -34.95, 138.65, 1588, "St Georges"],
+  [6156608, "St. George", "CA", "New Brunswick", 45.13, -66.83, 1579, "St. George"],
+  [2841609, "Sankt Goarshausen", "DE", "Rheinland-Pfalz", 50.16, 7.71, 1511, "St. Goarshausen"],
+  [2766724, "Sankt Gallenkirch", "AT", "Vorarlberg", 47.02, 9.97, 1440, "St. Gallenkirch"],
+  [
+    2766702,
+    "Sankt Georgen am Ybbsfelde",
+    "AT",
+    "Lower Austria",
+    48.13,
+    14.95,
+    1302,
+    "St. Georgen am Ybbsfelde"
+  ],
+  [
+    8349102,
+    "St George Ranges",
+    "AU",
+    "Western Australia",
+    -18.98,
+    125.01,
+    1237,
+    "St George Ranges"
+  ],
+  [2766683, "Sankt Gilgen", "AT", "Salzburg", 47.77, 13.37, 1189, "St. Gilgen"],
+  [6156619, "St. George's", "CA", "Newfoundland and Labrador", 48.43, -58.48, 1139, "St. George's"],
+  [
+    2766700,
+    "Sankt Georgen an der Leys",
+    "AT",
+    "Lower Austria",
+    48.03,
+    15.23,
+    468,
+    "St. Georgen / Leys|St. Georgen an der Leys"
+  ],
+  [
+    2766688,
+    "Sankt Georgen ob Judenburg",
+    "AT",
+    "Styria",
+    47.21,
+    14.5,
+    381,
+    "St. Georgen ob Judenburg"
+  ],
+  [2766687, "Sankt Georgen ob Murau", "AT", "Styria", 47.11, 14.09, 323, "St. Georgen ob Murau"],
+  [
+    6692405,
+    "St. Georgen am Längsee",
+    "AT",
+    "Carinthia",
+    46.78,
+    14.43,
+    162,
+    "St. Georgen am Längsee|St. Georgen am Laengsee"
+  ],
+  [6693023, "St. Georges", "GB", "England", 51.36, -2.9, 0, "St. Georges"]
+]

@@ -1,0 +1,52 @@
+[
+  [1809858, "Guangzhou", "CN", "Guangdong", 23.12, 113.25, 18676605, "Guong-ciu"],
+  [1806466, "Guangyuan", "CN", "Sichuan", 32.44, 105.82, 516424, "Guong-nguong"],
+  [1809263, "Guozhen", "CN", "Shaanxi", 34.37, 107.36, 85415, "Guozhen|Guo Zhen|Guozhen zhen"],
+  [7931312, "Maqin County", "CN", "Qinghai", 34.47, 100.24, 59900, "Guoluo"],
+  [12358747, "Guojia", "CN", "Gansu", 34.97, 105.56, 37008, "Guojia"],
+  [8399040, "Kangle", "CN", "Chongqing", 31.11, 109.43, 35521, "Guojiagou"],
+  [1809338, "Guofu", "CN", "Chongqing", 28.85, 106.6, 32831, "Guofu|Guofuchang"],
+  [8550486, "Guōlèmùdé", "CN", "Qinghai", 36.43, 94.82, 31941, "Guōlèmùdé|Guolemude Zhen"],
+  [8400056, "Guojia", "CN", "Chongqing", 31.3, 108.48, 31394, "Guojia|Guojia Zhen"],
+  [8403877, "Guocun", "CN", "Chongqing", 30.57, 108.17, 21326, "Guocun|Guocun Zhen"],
+  [1907969, "Guochuan", "CN", "Gansu", 34.68, 105.81, 15276, "Guochuan"],
+  [649924, "Kuusamo", "FI", "North Ostrobothnia", 65.96, 29.19, 14784, "Guossan"],
+  [7372793, "Guohe", "CN", "Gansu", 33.35, 105.15, 12585, "Guohe"],
+  [1904044, "Guoliang", "CN", "Chongqing", 29.77, 105.92, 11392, "Guoliang|Guoliang Zhen"],
+  [546554, "Kola", "RU", "Murmansk", 68.88, 33.02, 10600, "Guoladat"],
+  [12382200, "Guoye", "CN", "Gansu", 33.65, 104.44, 9063, "Guoye"],
+  [1712305, "Guinsang-an", "PH", "Soccsksargen", 6.46, 124.68, 3847, "Guosanga-an"],
+  [780643, "Bjørnevatn", "NO", "Finnmark", 69.67, 29.99, 2536, "Guovzajavri"],
+  [
+    779330,
+    "Kautokeino",
+    "NO",
+    "Finnmark",
+    69.01,
+    23.04,
+    2000,
+    "Guov'dagaei'dno|Guovdagaeidno|Guovdagaeino|Guovdageaidnu|Guovdageaidnu Kautokeino|Guovdageaidnu vald|Guovdageainnu suohkan|Guovdageajdnu"
+  ],
+  [1281493, "Coka", "CN", "Tibet", 30.91, 94.67, 0, "Guochitang"],
+  [
+    1809271,
+    "Guoyang Chengguanzhen",
+    "CN",
+    "Anhui",
+    33.51,
+    116.23,
+    0,
+    "Guoyang Chengguanzhen|Guoyang"
+  ],
+  [1809289, "Lingbao", "CN", "Henan", 34.52, 110.89, 0, "Guolue|Guoluezhen"],
+  [
+    8413255,
+    "Guoyuan Xincun",
+    "CN",
+    "Tianjin",
+    39.22,
+    117.13,
+    0,
+    "Guoyuan Xincun|Guoyuan Xincun Jiedao"
+  ]
+]

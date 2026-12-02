@@ -1,0 +1,51 @@
+[
+  [
+    3451190,
+    "Rio de Janeiro",
+    "BR",
+    "Rio de Janeiro",
+    -22.91,
+    -43.18,
+    6747815,
+    "Riu de Janeiro|Riu de Janeiru"
+  ],
+  [3662574, "Rio Branco", "BR", "Acre", -9.97, -67.81, 419452, "Riu Branco|Riu-Branku|Riubranku"],
+  [2246512, "Rufisque", "SN", "Dakar", 14.72, -17.27, 295459, "Riufiska|Riufiskas"],
+  [3451055, "Rio Verde", "BR", "Goiás", -17.8, -50.93, 241494, "Riu Verdi"],
+  [3451152, "Rio do Sul", "BR", "Santa Catarina", -27.21, -49.64, 72006, "Riu-du-Sul"],
+  [2735083, "Rio Tinto", "PT", "Porto", 41.18, -8.56, 49966, "Riu-Tintu"],
+  [
+    3451241,
+    "Rio Brilhante",
+    "BR",
+    "Mato Grosso do Sul",
+    -21.8,
+    -54.55,
+    38186,
+    "Riu Brilianti|Riu-Bril'janti"
+  ],
+  [3451102, "Rio Pardo", "BR", "Rio Grande do Sul", -29.99, -52.38, 34654, "Riu-Pardu"],
+  [3451242, "Rio Branco do Sul", "BR", "Paraná", -25.19, -49.31, 32517, "Riu-Branku-du-Sul"],
+  [3451232, "Rio Claro", "BR", "Rio de Janeiro", -22.72, -44.14, 17950, "Riu-Klaru"],
+  [3111590, "Riudoms", "ES", "Catalonia", 41.13, 1.05, 5679, "Riudoms|Riudors"],
+  [668815, "Râu de Mori", "RO", "Hunedoara County", 45.48, 22.85, 3510, "Riu de Mori"],
+  [2983606, "Rieumes", "FR", "Occitanie", 43.41, 1.12, 2980, "Riumas"],
+  [2983591, "Rieux-Volvestre", "FR", "Occitanie", 43.26, 1.2, 2130, "Rius"],
+  [
+    3111592,
+    "Riudellots de la Selva",
+    "ES",
+    "Catalonia",
+    41.89,
+    2.8,
+    1770,
+    "Riudellots de la Selva"
+  ],
+  [3111596, "Riudecols", "ES", "Catalonia", 41.17, 0.98, 1093, "Riudecols"],
+  [668809, "Râu Sadului", "RO", "Sibiu County", 45.62, 24.07, 627, "Riu Sadului|Riuszad"],
+  [3111589, "Riumors", "ES", "Catalonia", 42.23, 3.04, 154, "Riumors"],
+  [1629590, "Riung", "ID", "East Nusa Tenggara", -8.42, 121.03, 0, "Riung"],
+  [3111598, "Riudecanyes", "ES", "Catalonia", 41.13, 0.97, 0, "Riudecanyes|Riudecanas"],
+  [3111602, "Riudarenes", "ES", "Catalonia", 41.82, 2.72, 0, "Riudarenes|Riudarenas"],
+  [6424298, "Riu de Cerdanya", "ES", "Catalonia", 42.35, 1.83, 0, "Riu de Cerdanya"]
+]

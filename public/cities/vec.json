@@ -1,0 +1,42 @@
+[
+  [2809889, "Wetzlar", "DE", "Hesse", 50.56, 8.5, 52656, "Veclar|Veclara|Veclaras|Veclaro"],
+  [2817812, "Vechta", "DE", "Lower Saxony", 52.73, 8.29, 29729, "Vechta|Vechte"],
+  [2745726, "Veghel", "NL", "North Brabant", 51.62, 5.55, 25352, "Vechel"],
+  [2658010, "Wetzikon", "CH", "Zurich", 47.33, 8.8, 24764, "Vecikon"],
+  [3043019, "Vecsés", "HU", "Pest County", 47.41, 19.29, 19327, "Vecsés"],
+  [2817813, "Vechelde", "DE", "Lower Saxony", 52.26, 10.36, 16219, "Vechelde|Vechel"],
+  [6544416, "Vecindario", "ES", "Canary Islands", 27.85, -15.44, 14910, "Vecindario"],
+  [2813410, "Weeze", "DE", "North Rhine-Westphalia", 51.63, 6.2, 10131, "Vece"],
+  [3164663, "Vecchiano-Nodica", "IT", "Tuscany", 43.78, 10.38, 6324, "Vecchiano-Nodica"],
+  [2658176, "Vechigen", "CH", "Bern", 46.95, 7.56, 4619, "Vechigen"],
+  [
+    2525114,
+    "Casino Vecchiarello",
+    "IT",
+    "Calabria",
+    39.52,
+    16.83,
+    4331,
+    "Vecchiarello|Vecchierello"
+  ],
+  [3053432, "Dunavecse", "HU", "Bács-Kiskun", 46.91, 18.97, 4201, "Vecica"],
+  [723292, "Vechec", "SK", "Prešov Region", 48.87, 21.63, 3046, "Vechec"],
+  [6615326, "Vecrīga", "LV", "Riga", 56.95, 24.1, 2140, "Vecrīga|Vecpilseta|Vecryga"],
+  [454273, "Vecumnieki", "LV", "Bauska Municipality", 56.61, 24.52, 2103, "Vecumnieki|Vecmuiza"],
+  [2817806, "Veckenstedt", "DE", "Saxony-Anhalt", 51.9, 10.73, 1433, "Veckenstedt"],
+  [3164457, "Vezza d'Oglio", "IT", "Lombardy", 46.24, 10.4, 1296, "Veca D'Ol'o"],
+  [587517, "Võhma", "EE", "Viljandimaa", 58.63, 25.55, 1280, "Vechma"],
+  [2970256, "Vecoux", "FR", "Grand Est", 47.98, 6.64, 1132, "Vecoux"],
+  [455427, "Smārde", "LV", "Tukums Municipality", 56.95, 23.34, 734, "Vecsmardes Pusmuizas Centrs"],
+  [
+    454408,
+    "Vecpiebalga",
+    "LV",
+    "Cēsis Municipality",
+    57.06,
+    25.82,
+    596,
+    "Vecpiebalga|Vecpiebalgas Muiza"
+  ],
+  [3106359, "Vecinos", "ES", "Castille and León", 40.78, -5.88, 302, "Vecinos"]
+]

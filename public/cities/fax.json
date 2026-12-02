@@ -1,0 +1,29 @@
+[
+  [3460723, "Itapeva", "BR", "São Paulo", -23.98, -48.88, 89728, "Faxina"],
+  [4564946, "Fajardo", "PR", "Fajardo", 18.33, -65.65, 32124, "Faxardo"],
+  [3463573, "Faxinal", "BR", "Paraná", -24, -51.32, 16389, "Faxinal|Faxinal de Sao Sebastiao"],
+  [
+    3463558,
+    "Faxinal dos Guedes",
+    "BR",
+    "Santa Catarina",
+    -26.85,
+    -52.26,
+    11192,
+    "Faxinal dos Guedes"
+  ],
+  [
+    3463555,
+    "Faxinal do Soturno",
+    "BR",
+    "Rio Grande do Sul",
+    -29.57,
+    -53.44,
+    6702,
+    "Faxinal do Soturno|Faxinal"
+  ],
+  [2622372, "Faxe", "DK", "Zealand", 55.26, 12.12, 4204, "Faxe"],
+  [6317119, "Faxinalzinho", "BR", "Rio Grande do Sul", -27.42, -52.67, 2520, "Faxinalzinho"],
+  [2622369, "Faxe Ladeplads", "DK", "Zealand", 55.22, 12.17, 2496, "Faxe Ladeplads|Faxe Havn"],
+  [5189408, "Faxon", "US", "PA", 41.25, -76.98, 1395, "Faxon"]
+]

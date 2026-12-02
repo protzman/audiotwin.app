@@ -1,0 +1,50 @@
+[
+  [1162456, "Wazirabad", "PK", "Punjab", 32.44, 74.12, 152624, "Vazirabad|Vazirabadas"],
+  [1147290, "Balkh", "AF", "Balkh", 36.76, 66.9, 114883, "Vazirabad"],
+  [13353582, "Vazhakkala", "IN", "Kerala", 10.01, 76.33, 51242, "Vazhakkala"],
+  [13353562, "Vazhayur", "IN", "Kerala", 11.22, 75.9, 36909, "Vazhayur"],
+  [3445418, "Vazante", "BR", "Minas Gerais", -17.99, -46.91, 19975, "Vazante"],
+  [11463882, "Vāzhakulam", "IN", "Kerala", 10.09, 76.42, 18358, "Vāzhakulam"],
+  [12519184, "Vazhapadi", "IN", "Tamil Nadu", 11.66, 78.4, 17559, "Vazhapadi"],
+  [2967410, "Waziers", "FR", "Hauts-de-France", 50.39, 3.11, 7498, "Vaz'e"],
+  [3448651, "São José do Ouro", "BR", "Rio Grande do Sul", -27.77, -51.59, 6834, "Vazulmiro Dutra"],
+  [3164665, "Vazzola", "IT", "Veneto", 45.84, 12.41, 5283, "Vazzola|Vazola"],
+  [2813685, "Wasungen", "DE", "Thuringia", 50.66, 10.37, 3779, "Vazungen"],
+  [7259489, "Scott Air Force Base", "US", "IL", 38.54, -89.85, 3612, "Vazdukhoplovna baza Skot"],
+  [390238, "Vazīrābād", "IR", "Fars", 29.54, 52.62, 2977, "Vazīrābād"],
+  [
+    476297,
+    "Vazhiny",
+    "RU",
+    "Leningradskaya Oblast'",
+    60.96,
+    34.02,
+    2926,
+    "Vazhiny|Vazhina|Vazhini|Vazhyny|Vazini|Vaziny|Vazjini|Vazjiny"
+  ],
+  [
+    7261152,
+    "Fairchild Air Force Base",
+    "US",
+    "WA",
+    47.62,
+    -117.65,
+    2776,
+    "Vazdukhoplovna baza Ferchajld"
+  ],
+  [
+    7259637,
+    "Whiteman Air Force Base",
+    "US",
+    "MO",
+    38.73,
+    -93.56,
+    2556,
+    "Vazdukhoplovna baza Vajtman"
+  ],
+  [2658232, "Untervaz", "CH", "Grisons", 46.93, 9.53, 2303, "Vaz Sut"],
+  [4568527, "Vázquez", "PR", "Salinas", 18.07, -66.24, 2297, "Vázquez"],
+  [7260641, "Robins Air Force Base", "US", "GA", 32.61, -83.58, 1170, "Vazdukhoplovna baza Robins"],
+  [2522792, "Vazzano", "IT", "Calabria", 38.63, 16.25, 1106, "Vazzano|Vazzanu"],
+  [304094, "Mursal", "TR", "Sivas", 39.17, 37.96, 0, "Vazildan"]
+]

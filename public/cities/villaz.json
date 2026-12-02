@@ -1,0 +1,29 @@
+[
+  [3901501, "Villazón", "BO", "Potosí Department", -22.09, -65.59, 30253, "Villazón"],
+  [3682682, "El Zulia", "CO", "Norte de Santander Department", 7.93, -72.6, 26019, "Villa Zulia"],
+  [3979714, "Villa Zaragoza", "MX", "San Luis Potosí", 22.04, -100.73, 9915, "Villa Zaragoza"],
+  [3514044, "Villa Zempoala", "MX", "Veracruz", 19.44, -96.41, 9249, "Villa Zempoala"],
+  [2968897, "Villaz", "FR", "Auvergne-Rhône-Alpes", 45.95, 6.19, 2259, "Villaz"],
+  [
+    2658124,
+    "Villaz-Saint-Pierre",
+    "CH",
+    "Fribourg",
+    46.72,
+    6.96,
+    1093,
+    "Villaz-Saint-Pierre|Villaz-St-Pierre"
+  ],
+  [3104683, "Villazala", "ES", "Castille and León", 42.36, -5.86, 928, "Villazala"],
+  [
+    3104682,
+    "Villazanzo de Valderaduey",
+    "ES",
+    "Castille and León",
+    42.54,
+    -4.96,
+    657,
+    "Villazanzo de Valderaduey"
+  ],
+  [3104680, "Villazopeque", "ES", "Castille and León", 42.2, -4.02, 77, "Villazopeque"]
+]

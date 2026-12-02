@@ -1,0 +1,93 @@
+[
+  [
+    3600949,
+    "Tegucigalpa",
+    "HN",
+    "Francisco Morazán Department",
+    14.08,
+    -87.21,
+    850848,
+    "Tequsiqalpa"
+  ],
+  [
+    3515796,
+    "Tequisquiapan",
+    "MX",
+    "Querétaro",
+    20.52,
+    -99.89,
+    29799,
+    "Tequisquiapan|Tequisquiapam|Tequixquiapan"
+  ],
+  [3981885, "Tequila", "MX", "Jalisco", 20.88, -103.84, 29203, "Tequila|Tequillan"],
+  [3515794, "Tequixquiac", "MX", "México", 19.91, -99.14, 22676, "Tequixquiac|Tequisquiac"],
+  [
+    3815299,
+    "Villa de El Carmen Tequexquitla",
+    "MX",
+    "Tlaxcala",
+    19.32,
+    -97.65,
+    14249,
+    "Tequexquitla|Tequixquitla"
+  ],
+  [
+    11371777,
+    "Ejido de Tequisistlán Primero",
+    "MX",
+    "México",
+    19.6,
+    -98.96,
+    9640,
+    "Tequisistlan Primero"
+  ],
+  [3817730, "Tequisistlán", "MX", "México", 19.6, -98.94, 6532, "Tequisistlán|Tequisistian"],
+  [4175011, "Tequesta", "US", "FL", 26.96, -80.09, 5629, "Tequesta"],
+  [3817693, "Tequexquináhuac", "MX", "México", 19.48, -98.82, 5279, "Tequexquináhuac"],
+  [3515799, "Tequila", "MX", "Veracruz", 18.73, -97.07, 3897, "Tequila"],
+  [3515801, "Tequesquitengo", "MX", "Morelos", 18.61, -99.26, 3548, "Tequesquitengo"],
+  [3981888, "Tequesquitlán", "MX", "Jalisco", 19.39, -104.52, 1979, "Tequesquitlán"],
+  [
+    3981880,
+    "Tequisquiapan",
+    "MX",
+    "Guanajuato",
+    21.08,
+    -100.82,
+    1407,
+    "Tequisquiapan|Tequixquiapan"
+  ],
+  [
+    8859470,
+    "Tequila 1ra. Sección (La Aurora)",
+    "MX",
+    "Tabasco",
+    17.88,
+    -92.72,
+    1211,
+    "Tequila 1ra. Sección (La Aurora)"
+  ],
+  [4007287, "Tequesquite", "MX", "Jalisco", 20.07, -105.3, 1172, "Tequesquite"],
+  [3981895, "Tequepexpan", "MX", "Nayarit", 21.21, -104.57, 1082, "Tequepexpan"],
+  [
+    3515803,
+    "San Martín Tequesquipan (Tequesquipan)",
+    "MX",
+    "México",
+    19.06,
+    -99.95,
+    1039,
+    "Tequesquipan|Tequexquipan|Tequisquiapan|Tequisquipan"
+  ],
+  [3821561, "Tequicuilco", "MX", "Guerrero", 18.1, -99.2, 1023, "Tequicuilco"],
+  [
+    3517935,
+    "San Pedro y San Pablo Tequixtepec",
+    "MX",
+    "Oaxaca",
+    18.06,
+    -97.72,
+    458,
+    "Tequistepec|Tequixtepec"
+  ]
+]

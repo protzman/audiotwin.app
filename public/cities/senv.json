@@ -1,0 +1,41 @@
+[
+  [2977824, "Saint-Ouen", "FR", "Île-de-France", 48.91, 2.33, 39353, "Sen Ven na Seni"],
+  [2976656, "Saint-Victoret", "FR", "Provence-Alpes-Côte d'Azur", 43.42, 5.23, 7100, "Sen-Viktore"],
+  [
+    2976600,
+    "Saint-Vincent-de-Tyrosse",
+    "FR",
+    "New Aquitaine",
+    43.66,
+    -1.3,
+    5898,
+    "Sen-Vensan-de-Tiross"
+  ],
+  [2976703, "Saint-Valery-en-Caux", "FR", "Normandy", 49.87, 0.73, 5017, "Sen-Valeri-an-Ko"],
+  [2976579, "Saint-Vit", "FR", "Bourgogne-Franche-Comté", 47.18, 5.82, 4549, "Sen-Vit"],
+  [3168712, "Saint-Vincent", "IT", "Aosta Valley", 45.75, 7.65, 3969, "Sen-Vensan"],
+  [2976690, "Saint-Venant", "FR", "Hauts-de-France", 50.62, 2.54, 3356, "Sen-Venan"],
+  [
+    2976701,
+    "Saint-Valery-sur-Somme",
+    "FR",
+    "Hauts-de-France",
+    50.18,
+    1.63,
+    2754,
+    "Sen-Valeri-sjur-Somm"
+  ],
+  [2976557, "Saint-Witz", "FR", "Île-de-France", 49.09, 2.57, 2354, "Sen-Vic|Sen-Vitz"],
+  [2976712, "Saint-Vaast-la-Hougue", "FR", "Normandy", 49.59, -1.26, 2144, "Sen-Va-la-Ug"],
+  [2976581, "Saint-Vincent-sur-Oust", "FR", "Brittany", 47.7, -2.15, 1180, "Sen-Vensan-sjur-Ust"],
+  [
+    2976585,
+    "Saint-Vincent-sur-Graon",
+    "FR",
+    "Pays de la Loire",
+    46.52,
+    -1.39,
+    1127,
+    "Sen-Vensan-sjur-Graon"
+  ]
+]
