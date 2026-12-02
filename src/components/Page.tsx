@@ -34,7 +34,7 @@ export default function Page({
     <div className="relative isolate flex min-h-dvh flex-col text-foreground">
       <div className="fixed inset-0 -z-10 bg-background">
         <DitherMap state={map.state} self={point(map.self)} twin={point(map.twin)} />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background/90" />
       </div>
 
       <header className="flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2">

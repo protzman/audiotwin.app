@@ -31,7 +31,7 @@ export default function Landing() {
   return (
     <Page>
       {/* Phones: leave room for the globe drawn at the top of the background (see DitherMap). */}
-      <section className="flex flex-col pt-[calc(min(80vw,42dvh)+1.5rem)] pb-8 sm:min-h-[62dvh] sm:justify-end sm:pt-0">
+      <section className="flex flex-col pt-[calc(min(125vw,70dvh)*0.55)] pb-8 sm:min-h-[62dvh] sm:justify-end sm:pt-0">
         <p className="font-mono text-sm font-semibold text-primary">Wrapped 2026</p>
         <h1 className="mt-3 text-5xl leading-[0.95] font-black tracking-tight text-balance sm:text-6xl">
           Somewhere out there is your Audio Twin.

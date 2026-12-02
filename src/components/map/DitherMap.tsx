@@ -63,7 +63,7 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
     function draw() {
       if (!canvas || !ctx || !low || !width || !height) return;
       // Always a globe. On phones it sits at the top (under the header) so page text
-      // can flow beneath it instead of covering it; keep in sync with MOBILE_GLOBE in Landing.
+      // can flow beneath it instead of covering it; see Landing's top padding.
       const globe = true;
       const mobile = width < 640;
       const drift = motion.matches
@@ -77,8 +77,10 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
         globe ? -center[1] : 0,
       ]);
       if (mobile) {
-        const d = Math.min(width * 0.8, height * 0.42);
-        const top = 64;
+        // Big globe (wider than the screen, like desktop) whose top half shows above the text.
+        // Keep in sync with the landing page's top padding.
+        const d = Math.min(width * 1.25, height * 0.7);
+        const top = 56;
         projection.fitExtent(
           [
             [(width - d) / 2, top],
