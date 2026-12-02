@@ -20,19 +20,60 @@ export default function Me() {
   const navigate = useNavigate();
 
   const pairKey = card.data?.pairKey;
+  const twinUid = pair.data
+    ? pair.data.memberA === uid
+      ? pair.data.memberB
+      : pair.data.memberA
+    : null;
   const connected = !!pair.data?.memberB;
+  const twin = useUserCard(connected ? twinUid : null);
+  const seenKey = `audiotwin-match-seen:${pairKey}`;
+  // First visit after a match shows the reveal screen; after that, go straight to the chat.
+  const alreadySeen = connected && !!pairKey && localStorage.getItem(seenKey) === "1";
   useEffect(() => {
-    if (connected && pairKey) {
-      if (pair.data?.memberA === uid) track("matched");
-      void navigate(`/twin/${pairKey}`, { replace: true });
-    }
-  }, [connected, pairKey, navigate, pair.data?.memberA, uid]);
+    if (alreadySeen) void navigate(`/twin/${pairKey}`, { replace: true });
+  }, [alreadySeen, pairKey, navigate]);
+  useEffect(() => {
+    if (connected && !alreadySeen) track("matched");
+  }, [connected, alreadySeen]);
 
   if (card.loading) return <Page center>Loading…</Page>;
   if (!card.data) return <Navigate to="/submit" replace />;
 
   const c = card.data;
   if (c.role === "conflict") return <Conflict uid={uid} pairKey={c.pairKey} />;
+  if (alreadySeen) return <Page center>Opening your chat…</Page>;
+
+  if (connected) {
+    const revealed = twin.data?.revealName ? twin.data.displayName : undefined;
+    return (
+      <Page map={{ state: "connected", self: c.selfGeo, twin: c.twinGeo }}>
+        <section className="flex min-h-[55dvh] flex-col justify-end pb-6">
+          <p className="font-mono text-sm font-semibold text-primary">
+            It's a match · {c.selfGeo.name} ⟷ {c.twinGeo.name}
+          </p>
+          <h1 className="mt-3 text-4xl leading-tight font-black text-balance">
+            {revealed ? `${revealed} is here.` : `Your Audio Twin from ${c.twinGeo.name} is here.`}
+          </h1>
+          <p className="mt-3 text-muted-foreground">
+            Your twin locked in a matching card. Say hi — you can stay anonymous as long as you
+            like.
+          </p>
+          <Button
+            size="lg"
+            className="mt-6 h-12 rounded-full font-bold"
+            onClick={() => {
+              localStorage.setItem(seenKey, "1");
+              void navigate(`/twin/${c.pairKey}`);
+            }}
+          >
+            View chat
+          </Button>
+        </section>
+        <NameSettings uid={uid} card={c} />
+      </Page>
+    );
+  }
 
   return (
     <Page map={{ state: "waiting", self: c.selfGeo, twin: c.twinGeo }}>

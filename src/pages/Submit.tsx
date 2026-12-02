@@ -157,10 +157,7 @@ export default function Submit() {
         ? await previewSubmit(parsed.data as CardInput)
         : await submitCard(db, user.uid, parsed.data as CardInput);
       track("card_submitted", { role: res.role });
-      if (res.role === "B") {
-        track("matched");
-        void navigate(`/twin/${res.pairKey}`, { replace: true });
-      } else void navigate("/me", { replace: true });
+      void navigate("/me", { replace: true });
     } catch (e) {
       console.error(e);
       toast.error("Couldn't save your card. Check your connection and try again.");
