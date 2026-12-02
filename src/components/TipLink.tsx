@@ -29,21 +29,24 @@ export default function TipLink({
 
   if (variant === "pill")
     return (
-      <Button
-        asChild
-        variant="ghost"
-        size="sm"
-        className={cn("h-8 rounded-full px-3 text-xs", className)}
-      >
-        <a
-          href={TIP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => track("tip_click", { placement: variant })}
+      // A thin green light travels clockwise around the border (see .glow-ring in index.css).
+      <span className={cn("glow-ring rounded-full", className)}>
+        <Button
+          asChild
+          variant="ghost"
+          size="sm"
+          className="relative h-8 rounded-full bg-background px-3 text-xs hover:bg-background hover:text-primary"
         >
-          <Coffee className="size-3.5" /> Tip
-        </a>
-      </Button>
+          <a
+            href={TIP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("tip_click", { placement: variant })}
+          >
+            <Coffee className="size-3.5" /> Tip
+          </a>
+        </Button>
+      </span>
     );
 
   if (variant === "text") return link(<>Buy me a coffee ☕</>, "hover:text-foreground");

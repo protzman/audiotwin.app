@@ -145,3 +145,51 @@
     overscroll-behavior-y: none;
   }
 }
+
+/* Rotating border light (header Tip button). The conic gradient spins behind the button and the
+   1.5px padding leaves only a ring visible. Static faint ring for reduced-motion users. */
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.glow-ring {
+  position: relative;
+  display: inline-flex;
+  padding: 1.5px;
+  isolation: isolate;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    transparent 250deg,
+    color-mix(in oklch, var(--primary) 35%, transparent) 300deg,
+    var(--primary) 350deg,
+    transparent 360deg
+  );
+  animation: glow-spin 3.2s linear infinite;
+}
+.glow-ring::after {
+  /* soft halo that follows the light */
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(6px);
+  opacity: 0.55;
+}
+@keyframes glow-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-ring {
+    animation: none;
+    background: color-mix(in oklch, var(--primary) 45%, transparent);
+  }
+  .glow-ring::after {
+    display: none;
+  }
+}
