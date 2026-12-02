@@ -1,0 +1,16 @@
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@1.3.0
+  vite-plus: 1.3.0
+overrides:
+  vite@*: "catalog:"
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"
+allowBuilds:
+  "@firebase/util": false
+  protobufjs: false
+  re2: false
+  tesseract.js: false
+  esbuild: true
