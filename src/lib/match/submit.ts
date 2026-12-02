@@ -4,6 +4,7 @@ import {
   serverTimestamp,
   writeBatch,
   FirestoreError,
+  type DocumentReference,
   type Firestore,
 } from "firebase/firestore";
 import { computePairKey, joinKeys, slotIds } from "./pairKey";
@@ -31,10 +32,18 @@ function isRuleRejection(e: unknown) {
  *  4. otherwise every slot is taken                                               → role "conflict"
  * Every path writes users/{uid} exactly once, so a card can never be resubmitted.
  */
+/** The part of a write batch submitCard needs: the SDK's writeBatch, or restBatch in the app. */
+type Batch = {
+  set(ref: DocumentReference, data: Record<string, unknown>): unknown;
+  update(ref: DocumentReference, data: Record<string, unknown>): unknown;
+  commit(): Promise<void>;
+};
+
 export async function submitCard(
   db: Firestore,
   uid: string,
   raw: CardInput,
+  newBatch: () => Batch = () => writeBatch(db),
 ): Promise<SubmitOutcome> {
   const input = cardInputSchema.parse(raw);
   const userRef = doc(db, "users", uid);
@@ -61,12 +70,13 @@ export async function submitCard(
     createdAt: serverTimestamp(),
   });
 
-  /** Run a write; true if it committed, false if the rules rejected it. */
-  const attempt = async (write: () => Promise<void>) => {
+  /** Run a write: true if it committed, false if the rules rejected it, "retry" on contention. */
+  const attempt = async (write: () => Promise<void>): Promise<boolean | "retry"> => {
     try {
       await write();
       return true;
     } catch (e) {
+      if ((e as { code?: unknown }).code === "aborted") return "retry";
       if (isRuleRejection(e)) return false;
       throw e;
     }
@@ -74,7 +84,7 @@ export async function submitCard(
 
   const join = (id: string) =>
     attempt(async () => {
-      const b = writeBatch(db);
+      const b = newBatch();
       b.set(userRef, card(id, "B"));
       b.update(doc(db, "pairs", id), {
         memberB: uid,
@@ -86,7 +96,7 @@ export async function submitCard(
 
   const create = (id: string) =>
     attempt(async () => {
-      const b = writeBatch(db);
+      const b = newBatch();
       b.set(userRef, card(id, "A"));
       b.set(doc(db, "pairs", id), {
         memberA: uid,
@@ -104,24 +114,24 @@ export async function submitCard(
       await b.commit();
     });
 
-  // Send every join attempt plus the create of slot 0 at once instead of one round trip each
-  // (20-35 attempts took ~4 s). Each commit is queued as it's called, Firestore applies them in
-  // that order, and the rules let at most one succeed (each needs me to have no card yet). So the
-  // outcome matches trying them one by one: the first matching waiting slot wins, else slot 0.
-  const joins = joinable.map(join);
-  const creating = create(slots[0]);
-  const [joined, created] = await Promise.all([Promise.all(joins), creating]);
-  const hit = joinable.find((_, i) => joined[i]);
+  // Try every join at once (in the app these are parallel HTTPS requests, see restBatch.ts).
+  // The rules let at most one succeed: each needs me to have no card yet. Any that lost to
+  // contention on my own card are retried one by one before falling back to creating a slot.
+  const joined = await Promise.all(joinable.map(join));
+  let hit = joinable.find((_, i) => joined[i] === true);
+  for (const [i, id] of joinable.entries()) {
+    if (hit) break;
+    if (joined[i] === "retry" && (await join(id)) === true) hit = id;
+  }
   if (hit) return { role: "B", pairKey: hit, alreadySubmitted: false };
-  if (created) return { role: "A", pairKey: slots[0], alreadySubmitted: false };
 
   for (const slot of slots) {
-    if (await create(slot)) return { role: "A", pairKey: slot, alreadySubmitted: false };
+    if ((await create(slot)) === true) return { role: "A", pairKey: slot, alreadySubmitted: false };
     // The slot was just taken — possibly by my twin submitting at the same moment. Try it again.
-    if (await join(slot)) return { role: "B", pairKey: slot, alreadySubmitted: false };
+    if ((await join(slot)) === true) return { role: "B", pairKey: slot, alreadySubmitted: false };
   }
 
-  const b = writeBatch(db);
+  const b = newBatch();
   b.set(userRef, card(slots[0], "conflict"));
   await b.commit();
   return { role: "conflict", pairKey: slots[0], alreadySubmitted: false };

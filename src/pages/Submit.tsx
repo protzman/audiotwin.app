@@ -20,7 +20,9 @@ import {
 } from "@/components/ui/dialog";
 import { useAuth } from "@/lib/auth";
 import { track } from "@/lib/analytics";
+import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/db";
+import { restBatch } from "@/lib/match/restBatch";
 import { useUserCard } from "@/lib/live";
 import { LISTENING_DECADES, ZODIAC_SYMBOL, minimumAge } from "@/lib/match/fields";
 import { loadChunkFor, searchCities } from "@/lib/cities";
@@ -162,7 +164,10 @@ export default function Submit() {
     try {
       const res = PREVIEW
         ? await previewSubmit(parsed.data as CardInput)
-        : await submitCard(db, user.uid, parsed.data as CardInput);
+        : await submitCard(db, user.uid, parsed.data as CardInput, restBatch);
+      // The card was written over REST, so wait until this device's Firestore sees it;
+      // otherwise /me could briefly think there's no card and bounce back here.
+      if (!PREVIEW) await waitForCard(user.uid);
       // The name stays on this device until the user chooses to show it to their twin.
       if (draft.displayName.trim()) localStorage.setItem(NAME_KEY, draft.displayName.trim());
       track("card_submitted", { role: res.role });
@@ -481,4 +486,23 @@ function SectionTitle({ children, className }: { children: React.ReactNode; clas
   return (
     <h2 className={cn("font-mono text-sm font-semibold text-primary", className)}>{children}</h2>
   );
+}
+
+/** Resolves once the local Firestore cache has my card (or after 8 s, to never hang). */
+function waitForCard(uid: string) {
+  return new Promise<void>((resolve) => {
+    const timer = setTimeout(done, 8000);
+    const stop = onSnapshot(
+      doc(db, "users", uid),
+      (snap) => {
+        if (snap.exists()) done();
+      },
+      done,
+    );
+    function done() {
+      clearTimeout(timer);
+      stop();
+      resolve();
+    }
+  });
 }

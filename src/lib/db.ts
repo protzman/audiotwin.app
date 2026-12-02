@@ -2,7 +2,7 @@
  * Firestore (plus App Check, which must be set up before Firestore is used). Only the signed-in
  * pages import this, so it is split out of the landing page's bundle.
  */
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaV3Provider, type AppCheck } from "firebase/app-check";
 import {
   connectFirestoreEmulator,
   initializeFirestore,
@@ -11,12 +11,14 @@ import {
 import { firebaseApp, useEmulators } from "@/lib/firebase";
 
 const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
-if (!useEmulators && siteKey) {
-  initializeAppCheck(firebaseApp, {
-    provider: new ReCaptchaV3Provider(siteKey),
-    isTokenAutoRefreshEnabled: true,
-  });
-}
+/** Set when App Check is on; restBatch.ts attaches its token to REST requests. */
+export const appCheck: AppCheck | undefined =
+  !useEmulators && siteKey
+    ? initializeAppCheck(firebaseApp, {
+        provider: new ReCaptchaV3Provider(siteKey),
+        isTokenAutoRefreshEnabled: true,
+      })
+    : undefined;
 
 export const db = initializeFirestore(firebaseApp, { localCache: persistentLocalCache() });
 
