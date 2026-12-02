@@ -65,7 +65,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
   }
 
   return (
-    <Card className="mx-auto w-full max-w-lg border border-lime-300/30 bg-zinc-950/90 text-white shadow-xl shadow-lime-300/5 backdrop-blur">
+    <Card className="mx-auto w-full max-w-lg border border-lime-300/30 bg-zinc-950/40 text-white shadow-xl shadow-lime-300/5 backdrop-blur-xl">
       <CardContent className="space-y-5">
         <div>
           <h2 className="text-xl font-bold">Add your Audio Twin screenshots</h2>
@@ -101,7 +101,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
           type="button"
           variant="outline"
           disabled={running}
-          className="flex h-auto min-h-40 w-full flex-col gap-3 border-2 border-dashed border-lime-300/60 bg-zinc-900 p-6 whitespace-normal text-lime-200 hover:bg-lime-300/10 hover:text-lime-100"
+          className="flex h-auto min-h-40 w-full flex-col gap-3 border-2 border-dashed border-lime-300/60 bg-lime-300/5 p-6 whitespace-normal text-lime-200 hover:bg-lime-300/10 hover:text-lime-100"
           onClick={() => input.current?.click()}
           onDragOver={(event) => event.preventDefault()}
           onDrop={(event) => {

@@ -233,7 +233,7 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
                   <p className="text-right text-xs text-zinc-400">{reason.length}/500</p>
                 </div>
               )}
-              <DialogFooter className="border-zinc-800 bg-zinc-900">
+              <DialogFooter>
                 <Button
                   variant="ghost"
                   className="min-h-11"

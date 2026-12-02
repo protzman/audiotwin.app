@@ -267,11 +267,12 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
             const gap = 6;
             const h = 22;
             const w = padX + dotSize + gap + ctx.measureText(text).width + padX;
-            const right = x > width * 0.7;
-            const bx = Math.max(8, Math.min(width - w - 8, right ? x - 10 - w : x + 10));
-            const by = Math.max(8, Math.min(height - h - 8, y - h - 8));
+            // Directly right of the dot, centred on it; flip to the left only if it would run off.
+            const fits = x + 10 + w <= width - 8;
+            const bx = Math.max(8, fits ? x + 10 : x - 10 - w);
+            const by = Math.max(8, Math.min(height - h - 8, y - h / 2));
             ctx.beginPath();
-            ctx.roundRect(bx + 0.5, by + 0.5, w - 1, h - 1, 6);
+            ctx.roundRect(bx + 0.5, by + 0.5, w - 1, h - 1, (h - 1) / 2);
             ctx.fillStyle = "rgba(5, 7, 10, 0.75)";
             ctx.fill();
             ctx.lineWidth = 1;

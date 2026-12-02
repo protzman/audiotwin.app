@@ -46,8 +46,8 @@ export default function Page({
           </span>
         </Link>
         <div className="flex items-center gap-1">
-          <TipLink />
           <AccountButton />
+          <TipLink />
         </div>
       </header>
 

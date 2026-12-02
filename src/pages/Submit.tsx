@@ -182,10 +182,7 @@ export default function Submit() {
   if (step === "upload") {
     return (
       <Page>
-        <h1 className="mt-6 text-3xl font-black">Your Audio Twin slide</h1>
-        <p className="mt-2 mb-6 text-muted-foreground">
-          Screenshot the Audio Twin slide from your Wrapped and drop it here.
-        </p>
+        <h1 className="mt-6 mb-6 text-3xl font-black">Your Audio Twin slide</h1>
         <ScreenshotUpload onResult={onOcr} onManual={() => setStep("review")} />
       </Page>
     );
