@@ -94,3 +94,21 @@ export async function candidateKeys(card: KeyInput): Promise<string[]> {
   }
   return [...new Set(keys)];
 }
+
+/**
+ * Wrapped slides were made around 3 Dec 2026 and never change, so the age on my slide for my
+ * twin is fixed — but the age someone types for themselves may be one higher if they've had a
+ * birthday since. To still meet, the joiner also tries: their own age − 1, and their twin's
+ * age + 1 (the waiting twin may have typed theirs one high), and both. Legacy keys are only
+ * tried with the exact ages, to keep the number of join attempts down.
+ */
+export async function joinKeys(card: KeyInput): Promise<string[]> {
+  const keys = await candidateKeys(card);
+  const variants = [
+    { selfAge: card.selfAge - 1, twinAge: card.twinAge },
+    { selfAge: card.selfAge, twinAge: card.twinAge + 1 },
+    { selfAge: card.selfAge - 1, twinAge: card.twinAge + 1 },
+  ].filter((v) => v.selfAge >= 1 && v.twinAge <= 120);
+  for (const v of variants) keys.push(await computePairKey({ ...card, ...v }));
+  return [...new Set(keys)];
+}

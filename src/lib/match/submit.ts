@@ -6,7 +6,7 @@ import {
   FirestoreError,
   type Firestore,
 } from "firebase/firestore";
-import { candidateKeys, slotIds } from "./pairKey";
+import { computePairKey, joinKeys, slotIds } from "./pairKey";
 import { cardInputSchema, citySchema, type CardInput } from "./schema";
 import type { UserDoc } from "./types";
 
@@ -45,9 +45,10 @@ export async function submitCard(
     return { role: d.role, pairKey: d.pairKey, alreadySubmitted: true };
   }
 
-  const [key, ...legacyKeys] = await candidateKeys(input);
+  // New pairs use the exact v5 key; joining also tries legacy keys and ±1-year age variants.
+  const key = await computePairKey(input);
   const slots = slotIds(key);
-  const joinable = [key, ...legacyKeys].flatMap(slotIds);
+  const joinable = (await joinKeys(input)).flatMap(slotIds);
   const selfGeo = citySchema.parse(input.selfCity);
   const twinGeo = citySchema.parse(input.twinCity);
 

@@ -69,6 +69,9 @@ export default function Page({
             <Share2 aria-hidden="true" /> Share AudioTwin
           </Button>
           <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+            <Link to="/faq" className="hover:text-foreground">
+              FAQ
+            </Link>
             <Link to="/privacy" className="hover:text-foreground">
               Privacy
             </Link>

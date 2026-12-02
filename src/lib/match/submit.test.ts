@@ -171,6 +171,36 @@ describe("submitCard", () => {
     expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
   });
 
+  it("matches when I've had a birthday since Wrapped (I type one higher than their slide)", async () => {
+    const a = await submitCard(db, "me", me);
+    const b = await submitCard(db, "twin", { ...twin, selfAge: twin.selfAge + 1 });
+    expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
+  });
+
+  it("matches when the waiting twin typed their own age one higher", async () => {
+    const a = await submitCard(db, "me", { ...me, selfAge: me.selfAge + 1 });
+    const b = await submitCard(db, "twin", twin);
+    expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
+  });
+
+  it("matches when both had a birthday since Wrapped", async () => {
+    const a = await submitCard(db, "me", { ...me, selfAge: me.selfAge + 1 });
+    const b = await submitCard(db, "twin", { ...twin, selfAge: twin.selfAge + 1 });
+    expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
+  });
+
+  it("does not match ages two years off, or one year off in the other direction", async () => {
+    await submitCard(db, "me", me);
+    expect((await submitCard(db, "t2", { ...twin, selfAge: twin.selfAge + 2 })).role).toBe("A");
+    expect((await submitCard(db, "t3", { ...twin, selfAge: twin.selfAge - 1 })).role).toBe("A");
+  });
+
+  it("creates new pairs under the exact key, never an age variant", async () => {
+    const { computePairKey } = await import("./pairKey");
+    const r = await submitCard(db, "me", me);
+    expect(r.pairKey).toBe(`${await computePairKey(me)}-0`);
+  });
+
   it("works in either order", async () => {
     const b = await submitCard(db, "twin", twin);
     const a = await submitCard(db, "me", me);

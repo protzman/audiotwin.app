@@ -14,7 +14,7 @@ const steps = [
   {
     icon: Lock,
     title: "We find your mirror",
-    body: "Same artists, same age, same genre, swapped cities. One twin. No reshuffles.",
+    body: "Same artists, same listening age, mirrored ages, signs and cities. One twin. No reshuffles.",
   },
   {
     icon: MessageCircle,

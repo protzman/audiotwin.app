@@ -331,13 +331,13 @@ export default function Submit() {
           <legend className="px-1 text-sm font-semibold">About you</legend>
           <p className="-mt-1 text-xs text-muted-foreground">
             Your twin's slide shows these about you, so enter them as Spotify has them — your age on
-            Dec 3, when Wrapped came out.
+            Dec 3, when Wrapped came out. Had a birthday since? That's fine, we allow for it.
           </p>
           <p className="text-xs text-muted-foreground/80">
-            🔒 Along with your artists, listening age and cities, we use your age and star sign to
-            verify the match once your twin enters theirs — they have to line up with what their
-            slide says about you. Your age and sign are scrambled into a match code on your phone
-            and never stored.
+            🔒 Your age and sign are scrambled into a match code on your phone and never stored.{" "}
+            <a href="/faq" target="_blank" className="underline">
+              How matching works
+            </a>
           </p>
           <div className="grid grid-cols-2 gap-2">
             <Input
