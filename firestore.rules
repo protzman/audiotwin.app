@@ -1,0 +1,171 @@
+rules_version = '2';
+
+// AudioTwin security rules. There is no backend: these rules ARE the matching engine.
+// Invariants:
+//  - Each account creates exactly one users/{uid} card, in the same batch as creating or
+//    joining its pair (or as a "conflict" card). Cards are never edited (except name/reveal) or deleted.
+//  - A pair has at most two members. The joiner's cities must mirror the creator's.
+//  - Only the two members can read a pair, its messages, or each other's card.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function userPath(u) { return /databases/$(db)/documents/users/$(u); }
+    function pairPath(k) { return /databases/$(db)/documents/pairs/$(k); }
+    function isMember(p) { return signedIn() && (p.memberA == me() || p.memberB == me()); }
+
+    function validGeo(g) {
+      return g is map
+        && g.keys().hasAll(['id', 'name', 'cc', 'lat', 'lng'])
+        && g.keys().hasOnly(['id', 'name', 'cc', 'lat', 'lng'])
+        && g.id is int && g.id > 0
+        && g.name is string && g.name.size() > 0 && g.name.size() <= 120
+        && g.cc is string && g.cc.size() == 2
+        && g.lat is number && g.lat >= -90 && g.lat <= 90
+        && g.lng is number && g.lng >= -180 && g.lng <= 180;
+    }
+    function validText(s, max) { return s is string && s.size() > 0 && s.size() <= max; }
+    function validName(d) {
+      return !('displayName' in d) || (d.displayName is string && d.displayName.size() <= 40);
+    }
+
+    // ---------- users/{uid}: the locked card ----------
+    match /users/{userId} {
+      function card() { return request.resource.data; }
+
+      function validCardShape() {
+        let d = card();
+        return d.keys().hasAll(['pairKey', 'role', 'selfGeo', 'twinGeo', 'revealName', 'createdAt'])
+          && d.keys().hasOnly(['pairKey', 'role', 'selfGeo', 'twinGeo', 'revealName', 'createdAt', 'displayName'])
+          && d.pairKey is string && d.pairKey.matches('^[0-9a-f]{64}$')
+          && validGeo(d.selfGeo) && validGeo(d.twinGeo)
+          && d.revealName is bool && validName(d)
+          && d.createdAt == request.time;
+      }
+
+      // The role must be backed by the pair write in the same batch.
+      function roleIsBacked() {
+        let d = card();
+        let k = d.pairKey;
+        return (d.role == 'A'
+                  && !exists(pairPath(k))
+                  && getAfter(pairPath(k)).data.memberA == me())
+            || (d.role == 'B'
+                  && exists(pairPath(k))
+                  && get(pairPath(k)).data.memberB == null
+                  && getAfter(pairPath(k)).data.memberB == me())
+            || (d.role == 'conflict' && exists(pairPath(k)));
+      }
+
+      // My twin = the other user holding the same pair key with role A/B.
+      function isMyTwin() {
+        let mine = get(userPath(me())).data;
+        return resource.data.role in ['A', 'B']
+          && mine.role in ['A', 'B']
+          && mine.pairKey == resource.data.pairKey;
+      }
+
+      allow get: if signedIn() && (userId == me() || isMyTwin());
+      allow list: if false;
+
+      allow create: if signedIn() && userId == me() && validCardShape() && roleIsBacked();
+
+      // Only the name/reveal toggle, or the chat rate-limit tick.
+      allow update: if signedIn() && userId == me() && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'revealName'])
+          && request.resource.data.revealName is bool
+          && validName(request.resource.data))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMsgAt'])
+          && request.resource.data.lastMsgAt == request.time)
+      );
+
+      allow delete: if false;
+    }
+
+    // ---------- pairs/{pairKey}: the twin pair + chat room ----------
+    match /pairs/{pairKey} {
+      function sharedFieldsValid(d) {
+        return validText(d.artistA, 120) && validText(d.artistB, 120)
+          && d.listeningDecade is int && d.listeningDecade in [10, 20, 30, 40, 50, 60, 70, 80, 90]
+          && validText(d.topGenre, 80);
+      }
+
+      function validCreate() {
+        let d = request.resource.data;
+        let u = getAfter(userPath(me())).data;
+        return d.keys().hasAll(['memberA', 'memberB', 'aSelfGeo', 'aTwinGeo', 'artistA', 'artistB',
+                                'listeningDecade', 'topGenre', 'status', 'createdAt', 'joinedAt'])
+          && d.keys().hasOnly(['memberA', 'memberB', 'aSelfGeo', 'aTwinGeo', 'artistA', 'artistB',
+                               'listeningDecade', 'topGenre', 'status', 'createdAt', 'joinedAt'])
+          && d.memberA == me() && d.memberB == null
+          && d.status == 'waiting' && d.createdAt == request.time && d.joinedAt == null
+          && sharedFieldsValid(d)
+          // card is created in this same batch, as role A, for this key, with the same cities
+          && !exists(userPath(me()))
+          && u.pairKey == pairKey && u.role == 'A'
+          && d.aSelfGeo == u.selfGeo && d.aTwinGeo == u.twinGeo;
+      }
+
+      function isJoin() {
+        let d = request.resource.data;
+        let r = resource.data;
+        let u = getAfter(userPath(me())).data;
+        return r.memberB == null && r.memberA != me() && r.status == 'waiting'
+          && d.diff(r).affectedKeys().hasOnly(['memberB', 'status', 'joinedAt'])
+          && d.memberB == me() && d.status == 'active' && d.joinedAt == request.time
+          && !exists(userPath(me()))
+          && u.pairKey == pairKey && u.role == 'B'
+          // mirrored cities: my city is the creator's twin city and vice versa
+          && u.selfGeo.id == r.aTwinGeo.id && u.twinGeo.id == r.aSelfGeo.id;
+      }
+
+      function isBlock() {
+        let d = request.resource.data;
+        return isMember(resource.data) && resource.data.status != 'blocked'
+          && d.diff(resource.data).affectedKeys().hasOnly(['status', 'blockedBy'])
+          && d.status == 'blocked' && d.blockedBy == me();
+      }
+
+      allow get: if isMember(resource.data);
+      allow list: if false;
+      allow create: if signedIn() && validCreate();
+      allow update: if signedIn() && (isJoin() || isBlock());
+      allow delete: if false;
+
+      // ---------- messages ----------
+      match /messages/{messageId} {
+        function pair() { return get(pairPath(pairKey)).data; }
+
+        function validMessage() {
+          let d = request.resource.data;
+          let before = get(userPath(me())).data;
+          let after = getAfter(userPath(me())).data;
+          return d.keys().hasAll(['senderId', 'body', 'createdAt'])
+            && d.keys().hasOnly(['senderId', 'body', 'createdAt'])
+            && d.senderId == me()
+            && validText(d.body, 1000)
+            && d.createdAt == request.time
+            // rate limit: the batch must tick lastMsgAt, at most one message per second
+            && after.lastMsgAt == request.time
+            && (!('lastMsgAt' in before) || request.time > before.lastMsgAt + duration.value(1, 's'));
+        }
+
+        allow read: if isMember(pair());
+        allow create: if isMember(pair()) && pair().status == 'active' && validMessage();
+        allow update, delete: if false;
+      }
+    }
+
+    // ---------- reports ----------
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['pairKey', 'reporterId', 'reason', 'createdAt'])
+        && request.resource.data.reporterId == me()
+        && request.resource.data.pairKey is string && request.resource.data.pairKey.size() == 64
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 500
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+  }
+}
