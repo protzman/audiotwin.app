@@ -8,8 +8,10 @@ let denyNext: Array<"join" | "create"> = [];
 
 vi.mock("firebase/firestore", () => {
   class FirestoreError extends Error {
-    constructor(public code: string) {
+    code: string;
+    constructor(code: string) {
       super(code);
+      this.code = code;
     }
   }
   return {

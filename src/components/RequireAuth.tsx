@@ -6,6 +6,7 @@ export default function RequireAuth() {
   const { user, loading } = useAuth();
   const location = useLocation();
   if (loading) return <Page center>Loading…</Page>;
-  if (!user) return <Navigate to={`/login?next=${encodeURIComponent(location.pathname)}`} replace />;
+  if (!user)
+    return <Navigate to={`/login?next=${encodeURIComponent(location.pathname)}`} replace />;
   return <Outlet />;
 }

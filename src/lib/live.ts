@@ -19,7 +19,12 @@ function useLiveDoc<T>(path: string | null): Live<T> {
     return onSnapshot(
       doc(db, path),
       (snap) =>
-        setState({ data: snap.exists() ? (snap.data() as T) : null, loading: false, error: null, path }),
+        setState({
+          data: snap.exists() ? (snap.data() as T) : null,
+          loading: false,
+          error: null,
+          path,
+        }),
       (error) => setState({ data: null, loading: false, error, path }),
     );
   }, [path]);

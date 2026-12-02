@@ -11,7 +11,10 @@ export const router = createBrowserRouter([
   {
     Component: RequireAuth,
     children: [
-      { path: "/submit", lazy: async () => ({ Component: (await import("@/pages/Submit")).default }) },
+      {
+        path: "/submit",
+        lazy: async () => ({ Component: (await import("@/pages/Submit")).default }),
+      },
       { path: "/me", lazy: async () => ({ Component: (await import("@/pages/Me")).default }) },
       {
         path: "/twin/:pairKey",
@@ -19,10 +22,18 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  { path: "/privacy", lazy: async () => ({ Component: (await import("@/pages/Privacy")).default }) },
+  {
+    path: "/privacy",
+    lazy: async () => ({ Component: (await import("@/pages/Privacy")).default }),
+  },
   { path: "/terms", lazy: async () => ({ Component: (await import("@/pages/Terms")).default }) },
   ...(import.meta.env.DEV
-    ? [{ path: "/map-demo", lazy: async () => ({ Component: (await import("@/pages/MapDemo")).default }) }]
+    ? [
+        {
+          path: "/map-demo",
+          lazy: async () => ({ Component: (await import("@/pages/MapDemo")).default }),
+        },
+      ]
     : []),
   { path: "*", Component: NotFound },
 ]);

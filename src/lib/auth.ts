@@ -30,7 +30,10 @@ async function signIn(provider: FbProvider) {
     await signInWithPopup(auth, provider);
   } catch (e) {
     const code = (e as { code?: string }).code;
-    if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+    if (
+      code === "auth/popup-blocked" ||
+      code === "auth/operation-not-supported-in-this-environment"
+    ) {
       return signInWithRedirect(auth, provider);
     }
     if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return;
