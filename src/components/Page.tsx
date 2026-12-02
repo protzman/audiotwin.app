@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import DitherMap from "@/components/map/DitherMap";
 import TipLink from "@/components/TipLink";
+import AccountMenu from "@/components/AccountMenu";
 import { cn } from "@/lib/utils";
+import { openConsentSettings } from "@/lib/consent";
 import type { City } from "@/lib/match/schema";
 
 type MapProps = {
@@ -39,7 +41,10 @@ export default function Page({
         <Link to="/" className="font-mono text-lg font-bold tracking-tight">
           audio<span className="text-primary">twin</span>
         </Link>
-        <TipLink />
+        <div className="flex items-center gap-1">
+          <TipLink />
+          <AccountMenu />
+        </div>
       </header>
 
       <main
@@ -55,13 +60,17 @@ export default function Page({
 
       {!bare && (
         <footer className="px-5 pt-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-xs text-muted-foreground">
-          <nav className="flex justify-center gap-4">
+          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2">
             <Link to="/privacy" className="hover:text-foreground">
               Privacy
             </Link>
             <Link to="/terms" className="hover:text-foreground">
               Terms
             </Link>
+            <button type="button" onClick={openConsentSettings} className="hover:text-foreground">
+              Cookie settings
+            </button>
+            <TipLink variant="text" />
           </nav>
           <p className="mt-2">Not affiliated with Spotify.</p>
         </footer>

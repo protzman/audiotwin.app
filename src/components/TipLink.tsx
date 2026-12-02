@@ -1,4 +1,5 @@
 import { Coffee } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { track } from "@/lib/firebase";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +11,7 @@ export default function TipLink({
   variant = "pill",
   className,
 }: {
-  variant?: "pill" | "card";
+  variant?: "pill" | "card" | "text";
   className?: string;
 }) {
   if (!TIP_URL) return null;
@@ -27,12 +28,25 @@ export default function TipLink({
   );
 
   if (variant === "pill")
-    return link(
-      <>
-        <Coffee className="size-3.5" /> Tip
-      </>,
-      "inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 text-xs font-medium backdrop-blur transition-colors hover:border-primary/60 hover:text-primary",
+    return (
+      <Button
+        asChild
+        variant="ghost"
+        size="sm"
+        className={cn("h-8 rounded-full px-3 text-xs", className)}
+      >
+        <a
+          href={TIP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track("tip_click", { placement: variant })}
+        >
+          <Coffee className="size-3.5" /> Tip
+        </a>
+      </Button>
     );
+
+  if (variant === "text") return link(<>Buy me a coffee ☕</>, "hover:text-foreground");
 
   return link(
     <>

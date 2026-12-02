@@ -68,7 +68,10 @@ function subscribe(fn: () => void) {
 }
 
 // ---------- auth ----------
-export const previewUser = () => (state.signedIn ? ({ uid: ME } as { uid: string }) : null);
+export const previewUser = () =>
+  state.signedIn
+    ? ({ uid: ME, email: "preview@gmail.com", displayName: "Preview" } as { uid: string })
+    : null;
 export const previewSignIn = () => commit({ signedIn: true });
 export const previewSignOut = () => commit({ signedIn: false });
 export function onPreviewAuth(cb: (u: { uid: string } | null) => void) {
