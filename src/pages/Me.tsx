@@ -20,6 +20,8 @@ import { useAuth } from "@/lib/auth";
 import { reportPair } from "@/lib/chat";
 import { track } from "@/lib/analytics";
 import { usePair, useUserCard } from "@/lib/live";
+import ShareDrawer from "@/components/ShareDrawer";
+import { Share2 } from "lucide-react";
 
 export default function Me() {
   const { user } = useAuth();
@@ -37,6 +39,23 @@ export default function Me() {
     : null;
   const connected = !!pair.data?.memberB;
   const twin = useUserCard(connected ? twinUid : null);
+  const [sharing, setSharing] = useState(false);
+  // Offer sharing once, right after a card is locked in (per card, on this device).
+  const sharePromptKey = `audiotwin-share-prompted:${pairKey}`;
+  const canPrompt =
+    !!pair.data &&
+    !connected &&
+    !!pairKey &&
+    !needsReentry(card.data?.createdAt) &&
+    !localStorage.getItem(sharePromptKey);
+  useEffect(() => {
+    if (!canPrompt) return;
+    const t = setTimeout(() => {
+      localStorage.setItem(sharePromptKey, "1");
+      setSharing(true);
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [canPrompt, sharePromptKey]);
   const seenKey = `audiotwin-match-seen:${pairKey}`;
   // First visit after a match shows the reveal screen; after that, go straight to the chat.
   const alreadySeen = connected && !!pairKey && localStorage.getItem(seenKey) === "1";
@@ -101,7 +120,29 @@ export default function Me() {
         <p className="mt-3 text-muted-foreground">
           You can leave this page. Your chat opens as soon as they lock in a matching card.
         </p>
+        {pair.data && (
+          <Button
+            size="lg"
+            className="mt-6 h-12 rounded-full font-bold"
+            onClick={() => setSharing(true)}
+          >
+            <Share2 /> Tell your friends
+          </Button>
+        )}
       </section>
+      {pair.data && (
+        <ShareDrawer
+          open={sharing}
+          onOpenChange={setSharing}
+          poster={{
+            twinCity: c.twinGeo.name,
+            twinCountry: c.twinGeo.cc,
+            artistA: pair.data.artistA,
+            artistB: pair.data.artistB,
+            listeningDecade: pair.data.listeningDecade,
+          }}
+        />
+      )}
 
       <div className="grid gap-4">
         <NameSettings uid={uid} card={c} />
