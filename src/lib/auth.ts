@@ -17,13 +17,10 @@ export const useAuth = () => useContext(AuthContext);
 const google = new GoogleAuthProvider();
 google.setCustomParameters({ prompt: "select_account" });
 
-const isMobile = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
 async function signIn(provider: FbProvider) {
   if (PREVIEW) return previewSignIn();
-  // Redirect on phones (popups are flaky in in-app browsers); popup elsewhere,
-  // falling back to redirect if the popup is blocked.
-  if (isMobile()) return signInWithRedirect(auth, provider);
+  // Popup everywhere (incl. phones, where it opens a tab). Redirect sign-in breaks on modern mobile
+  // browsers while authDomain is a different site (storage partitioning), so it's only a fallback.
   try {
     await signInWithPopup(auth, provider);
   } catch (e) {
