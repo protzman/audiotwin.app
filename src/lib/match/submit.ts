@@ -104,13 +104,16 @@ export async function submitCard(
       await b.commit();
     });
 
-  const joinAny = async () => {
-    for (const id of joinable) if (await join(id)) return id;
-    return null;
-  };
-
-  const id = await joinAny();
-  if (id) return { role: "B", pairKey: id, alreadySubmitted: false };
+  // Send every join attempt plus the create of slot 0 at once instead of one round trip each
+  // (20-35 attempts took ~4 s). Each commit is queued as it's called, Firestore applies them in
+  // that order, and the rules let at most one succeed (each needs me to have no card yet). So the
+  // outcome matches trying them one by one: the first matching waiting slot wins, else slot 0.
+  const joins = joinable.map(join);
+  const creating = create(slots[0]);
+  const [joined, created] = await Promise.all([Promise.all(joins), creating]);
+  const hit = joinable.find((_, i) => joined[i]);
+  if (hit) return { role: "B", pairKey: hit, alreadySubmitted: false };
+  if (created) return { role: "A", pairKey: slots[0], alreadySubmitted: false };
 
   for (const slot of slots) {
     if (await create(slot)) return { role: "A", pairKey: slot, alreadySubmitted: false };
