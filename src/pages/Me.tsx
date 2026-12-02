@@ -18,7 +18,7 @@ import {
 import { AlreadyMatchedError, startOver } from "@/lib/deleteData";
 import { useAuth } from "@/lib/auth";
 import { reportPair } from "@/lib/chat";
-import { track } from "@/lib/firebase";
+import { track } from "@/lib/analytics";
 import { usePair, useUserCard } from "@/lib/live";
 
 export default function Me() {

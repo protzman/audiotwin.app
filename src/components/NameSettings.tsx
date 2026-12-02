@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { db } from "@/lib/firebase";
+import { db } from "@/lib/db";
 import { PREVIEW, previewUpdate } from "@/lib/preview";
 import type { UserDoc } from "@/lib/match/types";
 

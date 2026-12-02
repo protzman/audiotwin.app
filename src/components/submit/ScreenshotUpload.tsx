@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ImagePlus, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { track } from "@/lib/firebase";
+import { track } from "@/lib/analytics";
 import type { OcrResult } from "@/lib/match/schema";
 import { runOcr } from "@/lib/ocr/ocr";
 
@@ -68,15 +68,14 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
       <CardContent className="space-y-5">
         <div>
           <h2 className="text-xl font-bold">Add your Audio Twin screenshots</h2>
-          <ol className="mt-3 space-y-1.5 text-sm text-zinc-300">
+          <ol className="mt-3 space-y-3 text-sm text-zinc-300">
             <li>
-              <span className="font-mono text-lime-300">1</span> "Your audio twin is close to…"
+              <span className="font-mono text-lime-300">1.</span> "Your audio twin is close to…"
             </li>
             <li>
-              <span className="font-mono text-lime-300">2</span> "How you're connected"
+              <span className="font-mono text-lime-300">2.</span> "How you're connected"
             </li>
           </ol>
-          <p className="mt-2 text-sm text-zinc-400">Select both at once (up to {MAX_FILES}).</p>
           <p className="mt-2 text-sm text-zinc-400">
             Screenshots work best in English right now, but we're working on other languages too.
             You can also tap "Type it in instead" below.

@@ -4,7 +4,7 @@ import { Share2 } from "lucide-react";
 import { useStageMap, type StageMap } from "@/components/map/MapStage";
 import TipLink from "@/components/TipLink";
 import { Button } from "@/components/ui/button";
-import AccountMenu from "@/components/AccountMenu";
+import AccountButton from "@/components/AccountButton";
 import { cn } from "@/lib/utils";
 import { openConsentSettings } from "@/lib/consent";
 import { shareSite } from "@/lib/share";
@@ -43,7 +43,7 @@ export default function Page({
         </Link>
         <div className="flex items-center gap-1">
           <TipLink />
-          <AccountMenu />
+          <AccountButton />
         </div>
       </header>
 

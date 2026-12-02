@@ -8,13 +8,7 @@ import { computePairKey } from "./match/pairKey";
 import { citySchema, type CardInput } from "./match/schema";
 import type { MessageDoc, PairDoc, UserDoc } from "./match/types";
 
-export const PREVIEW: boolean =
-  import.meta.env.DEV &&
-  (() => {
-    const q = new URLSearchParams(location.search);
-    if (q.has("preview")) sessionStorage.setItem("preview", q.get("preview") === "off" ? "" : "1");
-    return sessionStorage.getItem("preview") === "1";
-  })();
+export { PREVIEW } from "./previewFlag";
 
 export const ME = "preview-me";
 export const TWIN = "preview-twin";

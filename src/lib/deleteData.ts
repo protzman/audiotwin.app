@@ -9,8 +9,14 @@ import {
   where,
   writeBatch,
 } from "firebase/firestore";
-import { GoogleAuthProvider, deleteUser, reauthenticateWithPopup } from "firebase/auth";
-import { auth, db } from "@/lib/firebase";
+import {
+  GoogleAuthProvider,
+  browserPopupRedirectResolver,
+  deleteUser,
+  reauthenticateWithPopup,
+} from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { db } from "@/lib/db";
 import { PREVIEW, previewReset, previewSignOut, previewStartOver } from "@/lib/preview";
 import type { PairDoc, UserDoc } from "@/lib/match/types";
 import { NAME_KEY } from "@/components/NameSettings";
@@ -103,7 +109,7 @@ export async function deleteMyData() {
     await deleteUser(user);
   } catch (e) {
     if ((e as { code?: string }).code !== "auth/requires-recent-login") throw e;
-    await reauthenticateWithPopup(user, new GoogleAuthProvider());
+    await reauthenticateWithPopup(user, new GoogleAuthProvider(), browserPopupRedirectResolver);
     await deleteUser(user);
   }
 }

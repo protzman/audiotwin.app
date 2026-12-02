@@ -1,18 +1,21 @@
 import { Coffee } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { track } from "@/lib/firebase";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-/** Buy Me a Coffee (or any tip page) from VITE_TIP_URL. Hidden in production when unset. */
-const TIP_URL =
-  import.meta.env.VITE_TIP_URL || (import.meta.env.DEV ? "https://buymeacoffee.com/" : "");
+import { TIP_URL } from "@/lib/tip";
 
 export default function TipLink({
   variant = "pill",
   className,
+  placement,
+  onClick,
 }: {
   variant?: "pill" | "card" | "text";
   className?: string;
+  /** Analytics label for where the link was shown; defaults to the variant. */
+  placement?: string;
+  onClick?: () => void;
 }) {
   if (!TIP_URL) return null;
   const link = (children: React.ReactNode, cls: string) => (
@@ -20,7 +23,10 @@ export default function TipLink({
       href={TIP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => track("tip_click", { placement: variant })}
+      onClick={() => {
+        track("tip_click", { placement: placement ?? variant });
+        onClick?.();
+      }}
       className={cn(cls, className)}
     >
       {children}
@@ -59,7 +65,7 @@ export default function TipLink({
       <div className="min-w-0">
         <p className="font-semibold">Enjoying AudioTwin?</p>
         <p className="text-sm text-muted-foreground">
-          It's free and made by one person. A coffee keeps the servers on. ☕
+          It's free and made by one person. A coffee keeps the servers on.
         </p>
       </div>
     </>,

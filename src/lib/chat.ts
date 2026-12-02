@@ -12,7 +12,8 @@ import {
   writeBatch,
   type FirestoreError,
 } from "firebase/firestore";
-import { db, track } from "@/lib/firebase";
+import { track } from "@/lib/analytics";
+import { db } from "@/lib/db";
 import type { MessageDoc } from "@/lib/match/types";
 import { PREVIEW, onPreviewMessages, previewSend, previewUpdate } from "@/lib/preview";
 import { messageBodySchema, reportReasonSchema } from "./chat-validation";

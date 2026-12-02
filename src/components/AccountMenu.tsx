@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { ArrowLeftRight, LogOut, Trash2, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -20,28 +20,15 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { signInWithGoogle, signOut, useAuth } from "@/lib/auth";
-import { deleteMyData } from "@/lib/deleteData";
 
 /** Header account bubble (same size as the ghost Tip button) with switch / sign out. */
 export default function AccountMenu() {
-  const { user, loading } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [imgFailed, setImgFailed] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  if (loading) return null;
-
-  if (!user)
-    return (
-      <Button
-        asChild
-        variant="ghost"
-        size="sm"
-        className="h-8 rounded-full px-3 text-xs opacity-60 transition-opacity hover:opacity-100"
-      >
-        <Link to="/login">Sign in</Link>
-      </Button>
-    );
+  if (!user) return null;
 
   const label = user.email ?? user.displayName ?? "Signed in";
   const initial = (user.displayName ?? user.email ?? "?").trim()[0]?.toUpperCase() ?? "?";
@@ -60,6 +47,8 @@ export default function AccountMenu() {
   const removeEverything = async () => {
     setDeleting(true);
     try {
+      // Loaded on demand: it pulls in Firestore, which the landing page doesn't need.
+      const { deleteMyData } = await import("@/lib/deleteData");
       await deleteMyData();
       setConfirmDelete(false);
       toast.success("Your data and account were deleted.");

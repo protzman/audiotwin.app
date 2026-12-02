@@ -1,6 +1,5 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import { Outlet } from "react-router";
-import DitherMap from "@/components/map/DitherMap";
 import type { City } from "@/lib/match/schema";
 
 /**
@@ -36,13 +35,43 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 
+// The globe (d3-geo, topojson, the world map data and the dithering) is decorative, so it loads
+// after the page has painted instead of holding up the headline.
+const loadMap = () => import("@/components/map/DitherMap");
+const DitherMap = lazy(loadMap);
+
+function useAfterFirstPaint() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const go = () => void loadMap().then(() => setReady(true));
+    if ("requestIdleCallback" in window) {
+      const id = requestIdleCallback(go, { timeout: 1500 });
+      return () => cancelIdleCallback(id);
+    }
+    const id = setTimeout(go, 300);
+    return () => clearTimeout(id);
+  }, []);
+  return ready;
+}
+
 const point = (c?: City) => (c ? { lat: c.lat, lng: c.lng, label: c.name } : undefined);
 
 function BackgroundMap() {
-  const map = useSyncExternalStore(subscribe, () => current);
+  const map = useSyncExternalStore(
+    subscribe,
+    () => current,
+    () => current,
+  );
+  const ready = useAfterFirstPaint();
   return (
     <div className="fixed inset-0 -z-10 bg-background">
-      <DitherMap state={map.state} self={point(map.self)} twin={point(map.twin)} />
+      {ready && (
+        <Suspense>
+          <div className="absolute inset-0 animate-in duration-700 fade-in">
+            <DitherMap state={map.state} self={point(map.self)} twin={point(map.twin)} />
+          </div>
+        </Suspense>
+      )}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background/90" />
     </div>
   );

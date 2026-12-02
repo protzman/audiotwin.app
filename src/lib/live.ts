@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { doc, onSnapshot } from "firebase/firestore";
-import { db } from "./firebase";
+import { db } from "./db";
 import { PREVIEW, onPreviewDoc } from "./preview";
 import type { PairDoc, UserDoc } from "./match/types";
 

@@ -18,6 +18,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import TipLink from "@/components/TipLink";
+import { TIP_URL } from "@/lib/tip";
 import { Composer } from "./Composer";
 import { MessageList } from "./MessageList";
 
@@ -165,7 +167,10 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
           </div>
         </div>
       )}
-      <Composer value={draft} onChange={setDraft} onSend={send} disabled={disabled} />
+      <div className="relative shrink-0">
+        <TipNudge pairKey={pairKey} messages={messages} blocked={blocked} />
+        <Composer value={draft} onChange={setDraft} onSend={send} disabled={disabled} />
+      </div>
       <Dialog
         open={dialog !== null}
         onOpenChange={(open) => {
@@ -273,6 +278,49 @@ function SafetyNote({ pairKey }: { pairKey: string }) {
           localStorage.setItem(key, "1");
           setHidden(true);
         }}
+      >
+        <X className="size-4" />
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Once a real conversation has started (3+ messages, both twins have sent one), float the same
+ * "Enjoying AudioTwin?" tip card over the bottom of the chat, once per chat. Never in a blocked
+ * chat or when no tip page is configured.
+ */
+function TipNudge({
+  pairKey,
+  messages,
+  blocked,
+}: {
+  pairKey: string;
+  messages: { senderId: string; pending: boolean }[];
+  blocked: boolean;
+}) {
+  const key = `audiotwin-tip-nudge:${pairKey}`;
+  const [seen, setSeen] = useState(() => localStorage.getItem(key) === "1");
+  const sent = messages.filter((m) => !m.pending);
+  const talking = sent.length >= 3 && new Set(sent.map((m) => m.senderId)).size >= 2;
+  if (!TIP_URL || seen || blocked || !talking) return null;
+  const close = () => {
+    localStorage.setItem(key, "1");
+    setSeen(true);
+  };
+  return (
+    <div className="absolute inset-x-3 bottom-full mb-2 shadow-xl shadow-black/40">
+      <TipLink
+        variant="card"
+        placement="chat_nudge"
+        onClick={close}
+        className="bg-zinc-900/80 pr-12 backdrop-blur-md"
+      />
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={close}
+        className="absolute top-2 right-2 rounded-full p-1.5 text-muted-foreground hover:text-foreground"
       >
         <X className="size-4" />
       </button>

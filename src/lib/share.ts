@@ -1,5 +1,5 @@
 import { toast } from "sonner";
-import { track } from "@/lib/firebase";
+import { track } from "@/lib/analytics";
 
 export const SITE_URL = "https://audiotwin.app";
 
