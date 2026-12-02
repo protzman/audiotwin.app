@@ -169,11 +169,11 @@ describe("submitCard", () => {
     expect(b.role).toBe("B");
   });
 
-  it("strips extra city fields and omits an empty display name", async () => {
+  it("strips extra city fields and never stores the display name at submit", async () => {
     await submitCard(db, "me", {
       ...me,
       selfCity: { ...fallsChurch, region: "VA" } as City,
-      displayName: "  ",
+      displayName: "Wyatt",
     });
     const card = store.get("users/me")!;
     expect(card.selfGeo).toEqual(fallsChurch);

@@ -30,6 +30,7 @@ import {
 } from "@/lib/match/schema";
 import { submitCard } from "@/lib/match/submit";
 import { PREVIEW, previewSubmit } from "@/lib/preview";
+import { NAME_KEY } from "@/components/NameSettings";
 import { cn } from "@/lib/utils";
 
 type Draft = {
@@ -156,6 +157,8 @@ export default function Submit() {
       const res = PREVIEW
         ? await previewSubmit(parsed.data as CardInput)
         : await submitCard(db, user.uid, parsed.data as CardInput);
+      // The name stays on this device until the user chooses to show it to their twin.
+      if (draft.displayName.trim()) localStorage.setItem(NAME_KEY, draft.displayName.trim());
       track("card_submitted", { role: res.role });
       void navigate("/me", { replace: true });
     } catch (e) {

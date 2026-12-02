@@ -114,7 +114,6 @@ export async function previewSubmit(input: CardInput) {
         twinGeo,
         revealName: false,
         createdAt: now,
-        ...(input.displayName ? { displayName: input.displayName } : {}),
       } satisfies UserDoc,
       [`pairs/${pairKey}`]: {
         memberA: ME,

@@ -3,7 +3,7 @@ rules_version = '2';
 // AudioTwin security rules. There is no backend: these rules ARE the matching engine.
 // Invariants:
 //  - Each account creates exactly one users/{uid} card, in the same batch as creating or
-//    joining its pair (or as a "conflict" card). Cards are never edited (except name/reveal) or deleted.
+//    joining its pair (or as a "conflict" card). Cards are never edited (except name/reveal); they can only be deleted outright ("Delete my data").
 //  - A pair has at most two members. The joiner's cities must mirror the creator's.
 //  - Only the two members can read a pair, its messages, or each other's card.
 service cloud.firestore {
@@ -36,8 +36,11 @@ service cloud.firestore {
     }
     function validPairId(k) { return k is string && k.matches('^[0-9a-f]{64}-[0-4]$'); }
 
+    // A display name may only be stored while it's revealed, so a twin can never read a hidden name.
     function validName(d) {
-      return !('displayName' in d) || (d.displayName is string && d.displayName.size() <= 40);
+      return !('displayName' in d)
+        || (d.displayName is string && d.displayName.size() <= 40
+            && (d.revealName == true || d.displayName == ''));
     }
 
     // ---------- users/{uid}: the locked card ----------
@@ -90,7 +93,8 @@ service cloud.firestore {
           && request.resource.data.lastMsgAt == request.time)
       );
 
-      allow delete: if false;
+      // "Delete my data" (the sign-in account is deleted right after, client-side).
+      allow delete: if signedIn() && userId == me();
     }
 
     // ---------- pairs/{pairKey}: the twin pair + chat room ----------
@@ -141,7 +145,8 @@ service cloud.firestore {
       allow list: if false;
       allow create: if signedIn() && validCreate();
       allow update: if signedIn() && (isJoin() || isBlock());
-      allow delete: if false;
+      // A waiting pair (nobody joined yet) is removed when its creator deletes their data.
+      allow delete: if signedIn() && resource.data.memberA == me() && resource.data.memberB == null;
 
       // ---------- messages ----------
       match /messages/{messageId} {
@@ -163,7 +168,9 @@ service cloud.firestore {
 
         allow read: if isMember(pair());
         allow create: if isMember(pair()) && pair().status == 'active' && validMessage();
-        allow update, delete: if false;
+        allow update: if false;
+        // Members can erase their own messages ("Delete my data").
+        allow delete: if isMember(pair()) && resource.data.senderId == me();
       }
     }
 

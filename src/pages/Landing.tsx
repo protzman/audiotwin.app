@@ -1,10 +1,9 @@
 import { Link } from "react-router";
 import { ArrowRight, Camera, Lock, MessageCircle } from "lucide-react";
 import Page from "@/components/Page";
-import AdSlot from "@/components/ads/AdSlot";
+import TipLink from "@/components/TipLink";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
-import { AD_SLOTS } from "@/lib/ads";
 
 const steps = [
   {
@@ -50,7 +49,7 @@ export default function Landing() {
         {steps.map(({ icon: Icon, title, body }, i) => (
           <div
             key={title}
-            className="flex gap-4 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur"
+            className="flex items-center gap-4 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur"
           >
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
               <Icon className="size-5" />
@@ -66,7 +65,7 @@ export default function Landing() {
         ))}
       </section>
 
-      <AdSlot slot={AD_SLOTS.landing} />
+      <TipLink variant="card" />
     </Page>
   );
 }

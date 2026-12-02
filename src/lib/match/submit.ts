@@ -48,7 +48,6 @@ export async function submitCard(
   const slots = slotIds(await computePairKey(input));
   const selfGeo = citySchema.parse(input.selfCity);
   const twinGeo = citySchema.parse(input.twinCity);
-  const name = input.displayName?.trim();
 
   const card = (pairKey: string, role: UserDoc["role"]) => ({
     pairKey,
@@ -57,7 +56,6 @@ export async function submitCard(
     twinGeo,
     revealName: false,
     createdAt: serverTimestamp(),
-    ...(name ? { displayName: name } : {}),
   });
 
   /** Run a write; true if it committed, false if the rules rejected it. */

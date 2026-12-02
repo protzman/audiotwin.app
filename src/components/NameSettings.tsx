@@ -9,48 +9,54 @@ import { db } from "@/lib/firebase";
 import { PREVIEW, previewUpdate } from "@/lib/preview";
 import type { UserDoc } from "@/lib/match/types";
 
-type Patch = Partial<Pick<UserDoc, "displayName" | "revealName">>;
-
+/** The name lives on this device until it's revealed; only then is it written to the card. */
+export const NAME_KEY = "audiotwin-name";
 const SAVE_DELAY = 700;
+
+type Patch = Partial<Pick<UserDoc, "displayName" | "revealName">>;
 
 async function save(uid: string, patch: Patch) {
   if (PREVIEW) previewUpdate(`users/${uid}`, patch);
   else await updateDoc(doc(db, "users", uid), patch);
 }
 
+const clean = (v: string) => v.trim().slice(0, 40);
+
 /** Display name (autosaves) + "show it to my twin" toggle. The only part of a card that can change. */
 export default function NameSettings({ uid, card }: { uid: string; card: UserDoc }) {
-  const [name, setName] = useState(card.displayName ?? "");
+  const [name, setName] = useState(card.displayName || localStorage.getItem(NAME_KEY) || "");
   const [saved, setSaved] = useState(false);
-  const lastSaved = useRef((card.displayName ?? "").trim());
+  const lastSaved = useRef(clean(name));
 
-  // Debounced autosave: one write after the user stops typing.
+  // Debounced autosave: one write after the user stops typing (only while revealed).
   useEffect(() => {
-    const next = name.trim().slice(0, 40);
+    const next = clean(name);
     if (next === lastSaved.current) return;
     setSaved(false);
     const t = setTimeout(() => {
+      localStorage.setItem(NAME_KEY, next);
+      const done = () => {
+        lastSaved.current = next;
+        setSaved(true);
+      };
+      if (!card.revealName) return done();
       save(uid, { displayName: next })
-        .then(() => {
-          lastSaved.current = next;
-          setSaved(true);
-        })
+        .then(done)
         .catch(() => toast.error("Couldn't save your name. Check your connection."));
     }, SAVE_DELAY);
     return () => clearTimeout(t);
-  }, [name, uid]);
+  }, [name, uid, card.revealName]);
+
+  const toggle = (revealName: boolean) =>
+    save(uid, { revealName, displayName: revealName ? clean(name) : "" }).catch(() =>
+      toast.error("Couldn't save. Try again."),
+    );
 
   return (
     <div className="grid gap-3 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur">
       <div className="flex items-center justify-between gap-4">
         <Label htmlFor="reveal">Show my name to my twin</Label>
-        <Switch
-          id="reveal"
-          checked={card.revealName}
-          onCheckedChange={(revealName) =>
-            save(uid, { revealName }).catch(() => toast.error("Couldn't save. Try again."))
-          }
-        />
+        <Switch id="reveal" checked={card.revealName} onCheckedChange={toggle} />
       </div>
       <div className="relative">
         <Input
