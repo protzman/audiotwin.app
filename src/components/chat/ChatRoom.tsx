@@ -103,16 +103,16 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
   return (
     <section
       aria-label={`Chat with ${twinName}`}
-      className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-1 flex-col overflow-hidden rounded-t-2xl border border-b-0 border-white/10 bg-zinc-950/80 text-zinc-100 backdrop-blur-md md:rounded-2xl md:border-b"
+      className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-1 flex-col overflow-hidden border-t border-white/10 bg-zinc-950/80 text-zinc-100 backdrop-blur-md md:rounded-2xl md:border"
     >
-      <header className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4">
+      <header className="flex shrink-0 items-center gap-2 border-b border-white/10 py-1.5 pr-1.5 pl-4">
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-xl font-bold">{twinName}</h1>
+          <h1 className="truncate text-base font-semibold">{twinName}</h1>
           {subtitle && <p className="truncate text-sm text-lime-300">{subtitle}</p>}
         </div>
         <Button
           variant="ghost"
-          className="size-12"
+          className="size-10"
           aria-label="Chat options"
           onClick={() => setDialog("menu")}
         >

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ChatMessage } from "@/lib/chat";
 import { cn } from "@/lib/utils";
 import { formatMessageTime, startsTimeGroup } from "./message-helpers";
@@ -18,6 +18,16 @@ export function MessageList({ messages, uid }: MessageListProps) {
     if (atBottom.current) element.scrollTop = element.scrollHeight;
     else if (hasNew) setUnread(true);
   }, [messages]);
+  // Keyboard open/close (or rotation) resizes the list: stay pinned to the newest message.
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const observer = new ResizeObserver(() => {
+      if (atBottom.current) element.scrollTop = element.scrollHeight;
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div className="relative min-h-0 flex-1">
       <div

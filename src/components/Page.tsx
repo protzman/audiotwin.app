@@ -7,6 +7,7 @@ import AccountMenu from "@/components/AccountMenu";
 import { cn } from "@/lib/utils";
 import { openConsentSettings } from "@/lib/consent";
 import { shareSite } from "@/lib/share";
+import { useAppHeight } from "@/lib/useAppHeight";
 import type { City } from "@/lib/match/schema";
 
 type MapProps = {
@@ -29,11 +30,19 @@ export default function Page({
   map?: MapProps;
   center?: boolean;
   wide?: boolean;
-  /** Full-height layout without footer (chat). */
+  /** Full-screen layout without footer (chat): pinned to the visible viewport, edge-to-edge on phones. */
   bare?: boolean;
 }) {
+  useAppHeight(!!bare);
   return (
-    <div className="relative isolate flex min-h-dvh flex-col text-foreground">
+    <div
+      className={cn(
+        "relative isolate flex flex-col text-foreground",
+        bare
+          ? "fixed inset-x-0 top-(--app-top,0px) h-(--app-h,100dvh) overflow-hidden"
+          : "min-h-dvh",
+      )}
+    >
       <div className="fixed inset-0 -z-10 bg-background">
         <DitherMap state={map.state} self={point(map.self)} twin={point(map.twin)} />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background/90" />
@@ -51,7 +60,8 @@ export default function Page({
 
       <main
         className={cn(
-          "mx-auto flex w-full flex-1 flex-col px-5",
+          "mx-auto flex w-full flex-1 flex-col",
+          bare ? "px-0 md:px-5" : "px-5",
           wide ? "max-w-5xl" : "max-w-lg",
           center && "items-center justify-center text-center",
           bare && "min-h-0",
