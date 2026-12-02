@@ -1,24 +1,15 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { Share2 } from "lucide-react";
-import DitherMap from "@/components/map/DitherMap";
+import { useStageMap, type StageMap } from "@/components/map/MapStage";
 import TipLink from "@/components/TipLink";
 import AccountMenu from "@/components/AccountMenu";
 import { cn } from "@/lib/utils";
 import { openConsentSettings } from "@/lib/consent";
 import { shareSite } from "@/lib/share";
 import { useAppHeight } from "@/lib/useAppHeight";
-import type { City } from "@/lib/match/schema";
 
-type MapProps = {
-  state: "idle" | "waiting" | "connected";
-  self?: City;
-  twin?: City;
-};
-
-const point = (c?: City) => (c ? { lat: c.lat, lng: c.lng, label: c.name } : undefined);
-
-/** Shared page shell: dithered map background, header, footer. */
+/** Shared page shell: header, footer; describes what the persistent background globe shows. */
 export default function Page({
   children,
   map = { state: "idle" },
@@ -27,13 +18,15 @@ export default function Page({
   bare,
 }: {
   children: ReactNode;
-  map?: MapProps;
+  /** What the background globe shows. "keep" (loading states) leaves it untouched. */
+  map?: StageMap | "keep";
   center?: boolean;
   wide?: boolean;
   /** Full-screen layout without footer (chat): pinned to the visible viewport, edge-to-edge on phones. */
   bare?: boolean;
 }) {
   useAppHeight(!!bare);
+  useStageMap(map === "keep" ? null : map);
   return (
     <div
       className={cn(
@@ -43,11 +36,6 @@ export default function Page({
           : "min-h-dvh",
       )}
     >
-      <div className="fixed inset-0 -z-10 bg-background">
-        <DitherMap state={map.state} self={point(map.self)} twin={point(map.twin)} />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background/90" />
-      </div>
-
       <header className="flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
         <Link to="/" className="font-mono text-lg font-bold tracking-tight">
           audio<span className="text-primary">twin</span>

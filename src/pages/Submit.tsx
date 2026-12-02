@@ -91,7 +91,12 @@ export default function Submit() {
 
   useEffect(() => () => previews.forEach((u) => URL.revokeObjectURL(u)), [previews]);
 
-  if (card.loading) return <Page center>Loading…</Page>;
+  if (card.loading)
+    return (
+      <Page center map="keep">
+        Loading…
+      </Page>
+    );
   if (card.data) return <Navigate to="/me" replace />;
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }));

@@ -37,12 +37,22 @@ export default function Me() {
     if (connected && !alreadySeen) track("matched");
   }, [connected, alreadySeen]);
 
-  if (card.loading) return <Page center>Loading…</Page>;
+  if (card.loading)
+    return (
+      <Page center map="keep">
+        Loading…
+      </Page>
+    );
   if (!card.data) return <Navigate to="/submit" replace />;
 
   const c = card.data;
   if (c.role === "conflict") return <Conflict uid={uid} pairKey={c.pairKey} />;
-  if (alreadySeen) return <Page center>Opening your chat…</Page>;
+  if (alreadySeen)
+    return (
+      <Page center map="keep">
+        Opening your chat…
+      </Page>
+    );
 
   if (connected) {
     const revealed = twin.data?.revealName ? twin.data.displayName : undefined;

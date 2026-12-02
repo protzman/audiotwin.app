@@ -26,7 +26,12 @@ export default function Twin() {
 
   if (!validKey || pair.error || (!pair.loading && !pair.data))
     return <NotFound message="This chat doesn't exist, or it isn't yours." />;
-  if (pair.loading || me.loading || !pair.data || !me.data) return <Page center>Loading…</Page>;
+  if (pair.loading || me.loading || !pair.data || !me.data)
+    return (
+      <Page center map="keep">
+        Loading…
+      </Page>
+    );
 
   const p = pair.data;
   const twinName =

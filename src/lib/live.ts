@@ -23,13 +23,18 @@ function useLiveDoc<T>(path: string | null): Live<T> {
       );
     return onSnapshot(
       doc(db, path),
-      (snap) =>
+      { includeMetadataChanges: true },
+      (snap) => {
+        // The offline cache may not have a doc we just wrote elsewhere (e.g. right after submit).
+        // Treat "missing, from cache" as still loading so pages don't redirect on a stale answer.
+        if (!snap.exists() && snap.metadata.fromCache) return;
         setState({
           data: snap.exists() ? (snap.data() as T) : null,
           loading: false,
           error: null,
           path,
-        }),
+        });
+      },
       (error) => setState({ data: null, loading: false, error, path }),
     );
   }, [path]);
