@@ -79,7 +79,7 @@ export default function CityPicker({
         : status === "loading" && !results.length
           ? "Searching…"
           : status === "ready" && !results.length
-            ? "No match — try the nearest bigger town"
+            ? "No match. Try the nearest bigger town."
             : null;
 
   return (

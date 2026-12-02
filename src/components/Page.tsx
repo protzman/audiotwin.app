@@ -5,6 +5,7 @@ import { useStageMap, type StageMap } from "@/components/map/MapStage";
 import TipLink from "@/components/TipLink";
 import { Button } from "@/components/ui/button";
 import AccountButton from "@/components/AccountButton";
+import Logo from "@/components/Logo";
 import { cn } from "@/lib/utils";
 import { openConsentSettings } from "@/lib/consent";
 import { shareSite } from "@/lib/share";
@@ -38,8 +39,11 @@ export default function Page({
       )}
     >
       <header className="sticky top-0 z-40 flex items-center justify-between border-b border-border/40 bg-background/55 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2 backdrop-blur-md">
-        <Link to="/" className="font-mono text-lg font-bold tracking-tight">
-          audio<span className="text-primary">twin</span>
+        <Link to="/" className="flex items-center gap-2 font-mono text-lg font-bold tracking-tight">
+          <Logo />
+          <span>
+            audio<span className="text-primary">twin</span>
+          </span>
         </Link>
         <div className="flex items-center gap-1">
           <TipLink />

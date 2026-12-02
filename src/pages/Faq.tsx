@@ -26,7 +26,7 @@ const FAQ: QA[] = [
           <li>Your countries, and your cities within about 100 km of each other</li>
         </ul>
         <p className="mt-2">
-          Your slide describes your twin, and theirs describes you — so each of you enters your own
+          Your slide describes your twin, and theirs describes you, so each of you enters your own
           details plus what your slide says about the other person. Only your real twin's card fits.
         </p>
       </>
@@ -70,8 +70,8 @@ const FAQ: QA[] = [
     a: (
       <>
         Spotify shows different versions of the "How you're connected" slide. For the listening age,
-        use the decade from your Listening Age slide in Wrapped. Genre is optional — leave it blank
-        if your slide doesn't show one.
+        use the decade from your Listening Age slide in Wrapped. Genre is optional, so leave it
+        blank if your slide doesn't show one.
       </>
     ),
   },
@@ -79,7 +79,7 @@ const FAQ: QA[] = [
     q: "My Wrapped isn't in English",
     a: (
       <>
-        Screenshot reading works best in English for now — we're working on more languages. Tap
+        Screenshot reading works best in English for now, and we're working on more languages. Tap
         "Type it in instead" on the upload screen and enter your details by hand. Your match works
         exactly the same.
       </>
@@ -98,7 +98,7 @@ const FAQ: QA[] = [
     q: "My twin hasn't shown up yet",
     a: (
       <>
-        They have to find AudioTwin too — there's no way to search for them. Your card waits for
+        They have to find AudioTwin too. There's no way to search for them. Your card waits for
         them, and the moment they lock in a matching card, your chat opens. Sharing AudioTwin is the
         best way to help them find it. We don't send notifications yet, so check back now and then.
       </>

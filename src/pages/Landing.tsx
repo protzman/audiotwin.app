@@ -8,18 +8,18 @@ import { useAuth } from "@/lib/auth";
 const steps = [
   {
     icon: Camera,
-    title: "Drop your Audio Twin slide",
-    body: "Upload the screenshot or type it in. It's read on your phone — never uploaded.",
+    title: "Add your Audio Twin slide",
+    body: "Upload a screenshot or type it in. The screenshot is read on your phone and never leaves it.",
   },
   {
     icon: Lock,
-    title: "We find your mirror",
-    body: "Same artists, same listening age, mirrored ages, signs and cities. One twin. No reshuffles.",
+    title: "We find your twin",
+    body: "When your twin adds their slide, the details line up and you're matched. Just the two of you.",
   },
   {
     icon: MessageCircle,
     title: "Say hi",
-    body: "A private chat just for the two of you. Stay anonymous until you want to share.",
+    body: "Your own private chat. Stay anonymous as long as you like.",
   },
 ];
 

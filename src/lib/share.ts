@@ -7,7 +7,7 @@ export const SITE_URL = "https://audiotwin.app";
 export async function shareSite() {
   try {
     if (navigator.share)
-      await navigator.share({ title: "AudioTwin — find your Spotify Audio Twin", url: SITE_URL });
+      await navigator.share({ title: "AudioTwin: Find your Spotify Audio Twin", url: SITE_URL });
     else {
       await navigator.clipboard.writeText(SITE_URL);
       toast.success("Link copied");

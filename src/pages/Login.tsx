@@ -34,8 +34,8 @@ export default function Login() {
       <div className="w-full max-w-sm rounded-3xl border border-border bg-card/80 p-6 backdrop-blur">
         <h1 className="text-2xl font-black">One account, one twin.</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Signing in keeps matches one-to-one. Your twin never sees your email or photo — only a
-          name if you choose to share one.
+          Signing in keeps matches one-to-one. Your twin never sees your email or photo, only a name
+          if you choose to share one.
         </p>
         <div className="mt-6 grid gap-3">
           <Button
