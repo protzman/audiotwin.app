@@ -62,8 +62,10 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
 
     function draw() {
       if (!canvas || !ctx || !low || !width || !height) return;
-      const globe = width >= 640;
-      // Keep paired locations on the facing hemisphere; idle globes rotate freely.
+      // Always a globe. On phones it sits at the top (under the header) so page text
+      // can flow beneath it instead of covering it; keep in sync with MOBILE_GLOBE in Landing.
+      const globe = true;
+      const mobile = width < 640;
       const drift = motion.matches
         ? 0
         : a || b
@@ -74,13 +76,24 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
         -center[0] + step,
         globe ? -center[1] : 0,
       ]);
-      projection.fitExtent(
-        [
-          [width * 0.07, height * 0.12],
-          [width * 0.93, height * 0.88],
-        ],
-        { type: "Sphere" },
-      );
+      if (mobile) {
+        const d = Math.min(width * 0.8, height * 0.42);
+        const top = 64;
+        projection.fitExtent(
+          [
+            [(width - d) / 2, top],
+            [(width + d) / 2, top + d],
+          ],
+          { type: "Sphere" },
+        );
+      } else
+        projection.fitExtent(
+          [
+            [width * 0.07, height * 0.12],
+            [width * 0.93, height * 0.88],
+          ],
+          { type: "Sphere" },
+        );
       const path = geoPath(projection, ctx);
       if (step !== cachedStep) {
         const ratio = buffer.width / width;

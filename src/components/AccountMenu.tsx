@@ -22,7 +22,12 @@ export default function AccountMenu() {
 
   if (!user)
     return (
-      <Button asChild variant="ghost" size="sm" className="h-8 rounded-full px-3 text-xs">
+      <Button
+        asChild
+        variant="ghost"
+        size="sm"
+        className="h-8 rounded-full px-3 text-xs opacity-60 transition-opacity hover:opacity-100"
+      >
         <Link to="/login">Sign in</Link>
       </Button>
     );
@@ -48,14 +53,14 @@ export default function AccountMenu() {
           variant="ghost"
           size="icon"
           aria-label={`Account: ${label}`}
-          className="group size-8 overflow-hidden rounded-full p-0"
+          className="group size-8 overflow-hidden rounded-full p-0 opacity-50 transition-opacity hover:opacity-100 data-[state=open]:opacity-100"
         >
           {user.photoURL && !imgFailed ? (
             <img
               src={user.photoURL}
               alt=""
               referrerPolicy="no-referrer"
-              className="size-7 rounded-full opacity-80 grayscale transition group-hover:opacity-100 group-hover:grayscale-0 group-data-[state=open]:opacity-100 group-data-[state=open]:grayscale-0"
+              className="size-7 rounded-full grayscale transition group-hover:opacity-100 group-hover:grayscale-0 group-data-[state=open]:opacity-100 group-data-[state=open]:grayscale-0"
               onError={() => setImgFailed(true)}
             />
           ) : (
