@@ -402,7 +402,7 @@ export default function Submit() {
             onChange={(e) => set("ageOk", e.target.checked)}
           />
           <span>
-            I'm 13 or older, or 16 or older in the EU, EEA, UK or Switzerland, and agree to the{" "}
+            I'm 16 or older and agree to the{" "}
             <a href="/terms" target="_blank" className="underline">
               Terms
             </a>{" "}
