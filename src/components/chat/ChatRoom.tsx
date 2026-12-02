@@ -101,7 +101,7 @@ function Room({ pairKey, uid, twinName, status }: ChatRoomProps) {
   return (
     <section
       aria-label={`Chat with ${twinName}`}
-      className="mx-auto flex h-dvh max-h-dvh w-full max-w-3xl flex-col overflow-hidden border-x border-white/10 bg-zinc-950 text-zinc-100"
+      className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-1 flex-col overflow-hidden rounded-t-2xl border border-b-0 border-white/10 bg-zinc-950/80 text-zinc-100 backdrop-blur-md md:rounded-2xl md:border-b"
     >
       <header className="flex shrink-0 items-center gap-3 border-b border-white/10 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4">
         <div className="flex size-12 items-center justify-center rounded-2xl bg-lime-300/10 text-lime-300">

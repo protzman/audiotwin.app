@@ -14,6 +14,7 @@ import {
 } from "firebase/firestore";
 import { db, track } from "@/lib/firebase";
 import type { MessageDoc } from "@/lib/match/types";
+import { PREVIEW, onPreviewMessages, previewSend, previewUpdate } from "@/lib/preview";
 import { messageBodySchema, reportReasonSchema } from "./chat-validation";
 
 export type ChatMessage = MessageDoc & { id: string; pending: boolean };
@@ -23,6 +24,7 @@ export function subscribeMessages(
   onChange: (msgs: ChatMessage[]) => void,
   onError?: (error: FirestoreError) => void,
 ) {
+  if (PREVIEW) return onPreviewMessages(pairKey, onChange);
   return onSnapshot(
     query(collection(db, "pairs", pairKey, "messages"), orderBy("createdAt", "desc"), limit(100)),
     { includeMetadataChanges: true },
@@ -49,6 +51,7 @@ export function subscribeMessages(
 
 export async function sendMessage(pairKey: string, uid: string, body: string) {
   const validated = messageBodySchema.parse(body);
+  if (PREVIEW) return previewSend(pairKey, validated);
   const batch = writeBatch(db);
   batch.set(doc(collection(db, "pairs", pairKey, "messages")), {
     senderId: uid,
@@ -61,10 +64,15 @@ export async function sendMessage(pairKey: string, uid: string, body: string) {
 }
 
 export function blockPair(pairKey: string, uid: string) {
+  if (PREVIEW)
+    return Promise.resolve(
+      previewUpdate(`pairs/${pairKey}`, { status: "blocked", blockedBy: uid }),
+    );
   return updateDoc(doc(db, "pairs", pairKey), { status: "blocked", blockedBy: uid });
 }
 
 export function reportPair(pairKey: string, uid: string, reason: string) {
+  if (PREVIEW) return Promise.resolve();
   return addDoc(collection(db, "reports"), {
     pairKey,
     reporterId: uid,

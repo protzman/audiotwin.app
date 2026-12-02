@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "./firebase";
+import { PREVIEW, onPreviewDoc } from "./preview";
 import type { PairDoc, UserDoc } from "./match/types";
 
 type Live<T> = { data: T | null; loading: boolean; error: Error | null };
@@ -16,6 +17,10 @@ function useLiveDoc<T>(path: string | null): Live<T> {
 
   useEffect(() => {
     if (!path) return;
+    if (PREVIEW)
+      return onPreviewDoc(path, (data, error) =>
+        setState({ data: (data as T) ?? null, loading: false, error: error ?? null, path }),
+      );
     return onSnapshot(
       doc(db, path),
       (snap) =>

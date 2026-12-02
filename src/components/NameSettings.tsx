@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { db } from "@/lib/firebase";
+import { PREVIEW, previewUpdate } from "@/lib/preview";
 import type { UserDoc } from "@/lib/match/types";
 
 /** Display name + "show it to my twin" toggle. The only part of a card that can change. */
@@ -16,7 +17,8 @@ export default function NameSettings({ uid, card }: { uid: string; card: UserDoc
   const save = async (patch: Partial<Pick<UserDoc, "displayName" | "revealName">>) => {
     setSaving(true);
     try {
-      await updateDoc(doc(db, "users", uid), patch);
+      if (PREVIEW) previewUpdate(`users/${uid}`, patch);
+      else await updateDoc(doc(db, "users", uid), patch);
     } catch {
       toast.error("Couldn't save. Try again.");
     } finally {

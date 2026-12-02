@@ -1,0 +1,230 @@
+/**
+ * DEV-ONLY preview mode: an in-browser fake of Auth + Firestore so every screen can be
+ * clicked through without a Firebase project. Enable with `?preview`, disable with `?preview=off`.
+ * `import.meta.env.DEV` is false in production builds, so all of this is dead code there.
+ */
+import { Timestamp } from "firebase/firestore";
+import { computePairKey } from "./match/pairKey";
+import { citySchema, type CardInput } from "./match/schema";
+import type { MessageDoc, PairDoc, UserDoc } from "./match/types";
+
+export const PREVIEW: boolean =
+  import.meta.env.DEV &&
+  (() => {
+    const q = new URLSearchParams(location.search);
+    if (q.has("preview")) sessionStorage.setItem("preview", q.get("preview") === "off" ? "" : "1");
+    return sessionStorage.getItem("preview") === "1";
+  })();
+
+export const ME = "preview-me";
+export const TWIN = "preview-twin";
+const KEY = "preview-state";
+
+type Msg = MessageDoc & { id: string; pending: boolean };
+type State = {
+  signedIn: boolean;
+  docs: Record<string, unknown>;
+  messages: Record<string, Msg[]>;
+};
+
+// Timestamps are stored as millis in sessionStorage and revived on read.
+const revive = (v: unknown): unknown => {
+  if (Array.isArray(v)) return v.map(revive);
+  if (v && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    if ("__ts" in o) return Timestamp.fromMillis(o.__ts as number);
+    return Object.fromEntries(Object.entries(o).map(([k, x]) => [k, revive(x)]));
+  }
+  return v;
+};
+const replacer = (_k: string, v: unknown) =>
+  v && typeof v === "object" && "seconds" in v && "nanoseconds" in v
+    ? {
+        __ts:
+          (v as { seconds: number; nanoseconds: number }).seconds * 1000 +
+          Math.floor((v as { nanoseconds: number }).nanoseconds / 1e6),
+      }
+    : v;
+
+let state: State = (() => {
+  try {
+    const s = sessionStorage.getItem(KEY);
+    if (s) return revive(JSON.parse(s)) as State;
+  } catch {
+    /* fall through */
+  }
+  return { signedIn: false, docs: {}, messages: {} };
+})();
+
+const listeners = new Set<() => void>();
+function commit(next: Partial<State>) {
+  state = { ...state, ...next };
+  sessionStorage.setItem(KEY, JSON.stringify(state, replacer));
+  listeners.forEach((l) => l());
+}
+function subscribe(fn: () => void) {
+  listeners.add(fn);
+  return () => void listeners.delete(fn);
+}
+
+// ---------- auth ----------
+export const previewUser = () => (state.signedIn ? ({ uid: ME } as { uid: string }) : null);
+export const previewSignIn = () => commit({ signedIn: true });
+export const previewSignOut = () => commit({ signedIn: false });
+export function onPreviewAuth(cb: (u: { uid: string } | null) => void) {
+  cb(previewUser());
+  return subscribe(() => cb(previewUser()));
+}
+
+// ---------- documents ----------
+export function onPreviewDoc(path: string, cb: (data: unknown, error?: Error) => void) {
+  const emit = () => {
+    // mimic the security rules: only members can read a pair or its people
+    const pairKey = path.startsWith("pairs/") ? path.slice(6) : null;
+    const pair = pairKey ? (state.docs[path] as PairDoc | undefined) : undefined;
+    if (pair && pair.memberA !== ME && pair.memberB !== ME)
+      return cb(null, new Error("permission-denied"));
+    cb(state.docs[path] ?? null);
+  };
+  setTimeout(emit, 150);
+  return subscribe(emit);
+}
+
+export function previewUpdate(path: string, patch: Record<string, unknown>) {
+  commit({ docs: { ...state.docs, [path]: { ...(state.docs[path] as object), ...patch } } });
+}
+
+let joinTimer: ReturnType<typeof setTimeout> | undefined;
+
+export async function previewSubmit(input: CardInput) {
+  const pairKey = await computePairKey(input);
+  const now = Timestamp.now();
+  const selfGeo = citySchema.parse(input.selfCity);
+  const twinGeo = citySchema.parse(input.twinCity);
+  commit({
+    docs: {
+      ...state.docs,
+      [`users/${ME}`]: {
+        pairKey,
+        role: "A",
+        selfGeo,
+        twinGeo,
+        revealName: false,
+        createdAt: now,
+        ...(input.displayName ? { displayName: input.displayName } : {}),
+      } satisfies UserDoc,
+      [`pairs/${pairKey}`]: {
+        memberA: ME,
+        memberB: null,
+        aSelfGeo: selfGeo,
+        aTwinGeo: twinGeo,
+        artistA: input.artistA,
+        artistB: input.artistB,
+        listeningDecade: input.listeningDecade,
+        topGenre: input.topGenre,
+        status: "waiting",
+        createdAt: now,
+        joinedAt: null,
+      } satisfies PairDoc,
+    },
+  });
+  clearTimeout(joinTimer);
+  joinTimer = setTimeout(previewTwinJoins, 8000);
+  return { role: "A" as const, pairKey, alreadySubmitted: false };
+}
+
+/** Simulate the twin locking in a mirrored card. */
+export function previewTwinJoins() {
+  const me = state.docs[`users/${ME}`] as UserDoc | undefined;
+  if (!me || me.role !== "A") return;
+  const pairPath = `pairs/${me.pairKey}`;
+  const pair = state.docs[pairPath] as PairDoc;
+  if (pair.memberB) return;
+  commit({
+    docs: {
+      ...state.docs,
+      [pairPath]: { ...pair, memberB: TWIN, status: "active", joinedAt: Timestamp.now() },
+      [`users/${TWIN}`]: {
+        pairKey: me.pairKey,
+        role: "B",
+        selfGeo: me.twinGeo,
+        twinGeo: me.selfGeo,
+        displayName: `Twin from ${me.twinGeo.name}`,
+        revealName: true,
+        createdAt: Timestamp.now(),
+      } satisfies UserDoc,
+    },
+  });
+}
+
+export function previewConflict() {
+  const me = state.docs[`users/${ME}`] as UserDoc | undefined;
+  if (me) previewUpdate(`users/${ME}`, { role: "conflict" });
+}
+
+export function previewReset() {
+  clearTimeout(joinTimer);
+  commit({ signedIn: state.signedIn, docs: {}, messages: {} });
+}
+
+// ---------- chat ----------
+const replies = [
+  "NO WAY. hi!! 👋",
+  "ok the fact that we both went from those two artists is wild",
+  "what was your #1 song this year?",
+  "lol same. I had it on repeat for like a month",
+  "this app is so cursed and I love it",
+];
+
+export function onPreviewMessages(pairKey: string, cb: (msgs: Msg[]) => void) {
+  const emit = () => cb(state.messages[pairKey] ?? []);
+  setTimeout(emit, 150);
+  return subscribe(emit);
+}
+
+let lastSent = 0;
+export async function previewSend(pairKey: string, body: string) {
+  if (Date.now() - lastSent < 1000)
+    throw Object.assign(new Error("rate"), { code: "permission-denied" });
+  lastSent = Date.now();
+  const pair = state.docs[`pairs/${pairKey}`] as PairDoc;
+  if (pair?.status !== "active")
+    throw Object.assign(new Error("blocked"), { code: "permission-denied" });
+  const id = crypto.randomUUID();
+  const list = state.messages[pairKey] ?? [];
+  commit({
+    messages: {
+      ...state.messages,
+      [pairKey]: [...list, { id, senderId: ME, body, createdAt: Timestamp.now(), pending: true }],
+    },
+  });
+  await new Promise((r) => setTimeout(r, 300));
+  commit({
+    messages: {
+      ...state.messages,
+      [pairKey]: (state.messages[pairKey] ?? []).map((m) =>
+        m.id === id ? { ...m, pending: false } : m,
+      ),
+    },
+  });
+  const theirs = (state.messages[pairKey] ?? []).filter((m) => m.senderId === TWIN).length;
+  setTimeout(() => {
+    const p = state.docs[`pairs/${pairKey}`] as PairDoc;
+    if (p?.status !== "active") return;
+    commit({
+      messages: {
+        ...state.messages,
+        [pairKey]: [
+          ...(state.messages[pairKey] ?? []),
+          {
+            id: crypto.randomUUID(),
+            senderId: TWIN,
+            body: replies[theirs % replies.length],
+            createdAt: Timestamp.now(),
+            pending: false,
+          },
+        ],
+      },
+    });
+  }, 1500);
+}

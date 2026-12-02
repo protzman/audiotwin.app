@@ -5,6 +5,7 @@ import "./index.css";
 import AuthProvider from "@/components/AuthProvider";
 import { Toaster } from "@/components/ui/sonner";
 import { router } from "./router";
+import PreviewBar from "@/components/PreviewBar";
 
 document.documentElement.classList.add("dark");
 
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")!).render(
     <AuthProvider>
       <RouterProvider router={router} />
       <Toaster position="top-center" theme="dark" />
+      <PreviewBar />
     </AuthProvider>
   </StrictMode>,
 );

@@ -22,6 +22,7 @@ import { useUserCard } from "@/lib/live";
 import { LISTENING_DECADES, ZODIAC } from "@/lib/match/fields";
 import { cardInputSchema, type CardInput, type City, type OcrResult } from "@/lib/match/schema";
 import { submitCard } from "@/lib/match/submit";
+import { PREVIEW, previewSubmit } from "@/lib/preview";
 import { cn } from "@/lib/utils";
 
 type Draft = {
@@ -102,7 +103,9 @@ export default function Submit() {
     if (!parsed.success || !user) return;
     setSubmitting(true);
     try {
-      const res = await submitCard(db, user.uid, parsed.data as CardInput);
+      const res = PREVIEW
+        ? await previewSubmit(parsed.data as CardInput)
+        : await submitCard(db, user.uid, parsed.data as CardInput);
       track("card_submitted", { role: res.role });
       if (res.role === "B") {
         track("matched");

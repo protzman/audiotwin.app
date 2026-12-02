@@ -34,8 +34,8 @@ export default function Twin() {
 
   return (
     <Page bare wide map={{ state: "connected", self: me.data.selfGeo, twin: me.data.twinGeo }}>
-      <div className="grid min-h-0 flex-1 gap-4 md:grid-cols-[1fr_20rem]">
-        <div className="flex min-h-[calc(100dvh-4rem)] flex-col md:min-h-0">
+      <div className="grid h-[calc(100dvh-3.5rem)] min-h-0 gap-4 md:grid-cols-[1fr_20rem] md:pb-4">
+        <div className="flex min-h-0 flex-col">
           <div className="py-3">
             <p className="font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
               {me.data.selfGeo.name} ⟷ {me.data.twinGeo.name}

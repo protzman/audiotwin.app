@@ -9,6 +9,7 @@ import {
   type User,
 } from "firebase/auth";
 import { auth } from "./firebase";
+import { PREVIEW, previewSignIn, previewSignOut } from "./preview";
 
 export type AuthState = { user: User | null; loading: boolean };
 export const AuthContext = createContext<AuthState>({ user: null, loading: true });
@@ -23,6 +24,7 @@ const apple = new OAuthProvider("apple.com");
 const isMobile = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
 async function signIn(provider: FbProvider) {
+  if (PREVIEW) return previewSignIn();
   // Redirect on phones (popups are flaky in in-app browsers); popup elsewhere,
   // falling back to redirect if the popup is blocked.
   if (isMobile()) return signInWithRedirect(auth, provider);
@@ -43,4 +45,4 @@ async function signIn(provider: FbProvider) {
 
 export const signInWithGoogle = () => signIn(google);
 export const signInWithApple = () => signIn(apple);
-export const signOut = () => fbSignOut(auth);
+export const signOut = () => (PREVIEW ? Promise.resolve(previewSignOut()) : fbSignOut(auth));
