@@ -31,3 +31,4 @@ dist-ssr
 # Local GeoNames source (keep the small sample tracked)
 /scripts/data/*
 !/scripts/data/sample-cities.txt
+.firebase/
