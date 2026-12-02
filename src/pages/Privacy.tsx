@@ -8,9 +8,9 @@ export default function Privacy() {
       </p>
       <h2>Sign-in and your card</h2>
       <p>
-        You sign in through Google or Apple. For sign-in, we store only an internal user id in our
-        database; we do not store your email address or profile photo there. Your sign-in provider
-        and Firebase Authentication process account information to authenticate you.
+        You sign in with Google. For sign-in, we store only an internal user id in our database; we
+        do not store your email address or profile photo there. Your sign-in provider and Firebase
+        Authentication process account information to authenticate you.
       </p>
       <p>
         Your card contains two artists, a listening decade, a top genre, your city and your twin's

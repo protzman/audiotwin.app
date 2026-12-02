@@ -1,7 +1,6 @@
 import { createContext, useContext } from "react";
 import {
   GoogleAuthProvider,
-  OAuthProvider,
   signInWithPopup,
   signInWithRedirect,
   signOut as fbSignOut,
@@ -17,9 +16,6 @@ export const useAuth = () => useContext(AuthContext);
 
 const google = new GoogleAuthProvider();
 google.setCustomParameters({ prompt: "select_account" });
-
-// Only an opaque uid is used; no email/name scopes requested from Apple.
-const apple = new OAuthProvider("apple.com");
 
 const isMobile = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
@@ -44,5 +40,4 @@ async function signIn(provider: FbProvider) {
 }
 
 export const signInWithGoogle = () => signIn(google);
-export const signInWithApple = () => signIn(apple);
 export const signOut = () => (PREVIEW ? Promise.resolve(previewSignOut()) : fbSignOut(auth));

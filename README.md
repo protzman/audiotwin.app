@@ -25,13 +25,12 @@ City data: put GeoNames `cities1000.txt` + `admin1CodesASCII.txt` in `scripts/da
 
 ## Launch checklist
 
-1. Create a Firebase project. Enable Auth providers **Google** and **Apple**, **Firestore**, **Analytics**, and **App Check** (reCAPTCHA v3).
+1. Create a Firebase project. Enable the **Google** Auth provider, **Firestore**, **Analytics**, and **App Check** (reCAPTCHA v3).
 2. Add the web app config to `.env.local`. Set `VITE_FIREBASE_AUTH_DOMAIN=audiotwin.app`.
 3. `npx firebase login && npx firebase use --add <project-id>`
 4. Hosting: connect the custom domain `audiotwin.app`. Add it to Auth → Authorized domains.
-5. Apple: Services ID + key in the Apple Developer account, with redirect `https://audiotwin.app/__/auth/handler`.
-6. AdSense: apply with audiotwin.app, set `VITE_ADSENSE_CLIENT` + `VITE_AD_SLOT_*`, put the real line in `public/ads.txt`,
+5. AdSense: apply with audiotwin.app, set `VITE_ADSENSE_CLIENT` + `VITE_AD_SLOT_*`, put the real line in `public/ads.txt`,
    and enable the Privacy & Messaging consent message for EEA/UK.
-7. Tips: create a Buy Me a Coffee page and set `VITE_TIP_URL=https://buymeacoffee.com/<you>` (hidden in production when unset).
-8. `vpr deploy` (build + hosting + firestore rules).
-9. Before it goes viral: upgrade to Blaze with a budget alert.
+6. Tips: create a Buy Me a Coffee page and set `VITE_TIP_URL=https://buymeacoffee.com/<you>` (hidden in production when unset).
+7. `vpr deploy` (build + hosting + firestore rules).
+8. Before it goes viral: upgrade to Blaze with a budget alert.
