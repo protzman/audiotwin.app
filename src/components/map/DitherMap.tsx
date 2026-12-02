@@ -72,9 +72,12 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
           ? Math.sin(elapsed / 18000) * 5
           : (elapsed / 1000) * 2.5;
       const step = Math.round(drift / 0.75) * 0.75;
+      // On phones the page text covers the lower half of the globe, so look a little south of the
+      // route: that raises both cities and the arc into the visible top part.
+      const tilt = mobile && a && b ? 20 : 0;
       const projection = (globe ? geoOrthographic() : geoEqualEarth()).rotate([
         -center[0] + step,
-        globe ? -center[1] : 0,
+        globe ? -(center[1] - tilt) : 0,
       ]);
       if (mobile) {
         // Big globe (wider than the screen, like desktop) whose top half shows above the text.
@@ -96,7 +99,6 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
           ],
           { type: "Sphere" },
         );
-      const path = geoPath(projection, ctx);
       if (step !== cachedStep) {
         const ratio = buffer.width / width;
         low.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -129,41 +131,110 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
         !globe ||
         geoDistance(point, [-projection.rotate()[0], -projection.rotate()[1]]) <
           Math.PI / 2 - 0.005;
-      const pulse = motion.matches ? 0.5 : (Math.sin(elapsed / 450) + 1) / 2;
+      // Globe outline: a faint green light travelling slowly around the rim.
+      if (globe) {
+        const [gx, gy] = projection.translate();
+        const radius = projection.scale();
+        ctx.save();
+        const outline = () => {
+          ctx.beginPath();
+          ctx.arc(gx, gy, radius, 0, Math.PI * 2);
+          ctx.stroke();
+        };
+        if (motion.matches || !("createConicGradient" in ctx)) {
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = "rgba(181, 255, 63, 0.25)";
+          outline();
+        } else {
+          // One slow lap every 14s: a wide, soft glow pass, then a 1px core on top.
+          const turn = ((elapsed % 14000) / 14000) * Math.PI * 2;
+          const ring = (peak: number) => {
+            const g = ctx.createConicGradient(turn - Math.PI / 2, gx, gy);
+            g.addColorStop(0, "rgba(181, 255, 63, 0)");
+            g.addColorStop(200 / 360, "rgba(181, 255, 63, 0)");
+            g.addColorStop(290 / 360, `rgba(181, 255, 63, ${peak * 0.35})`);
+            g.addColorStop(350 / 360, `rgba(181, 255, 63, ${peak})`);
+            g.addColorStop(1, "rgba(181, 255, 63, 0)");
+            return g;
+          };
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = ring(0.12);
+          ctx.shadowColor = "rgba(181, 255, 63, 0.5)";
+          ctx.shadowBlur = 14;
+          outline();
+          ctx.shadowBlur = 0;
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = ring(0.55);
+          outline();
+        }
+        ctx.restore();
+      }
       ctx.save();
       ctx.strokeStyle = accent;
       ctx.fillStyle = accent;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1;
       ctx.shadowColor = accent;
       ctx.shadowBlur = 10;
       if (state !== "idle" && route.length) {
-        const progress = motion.matches ? 1 : Math.min(elapsed / 1800, 1);
-        const end =
-          state === "waiting" ? 0.84 * (motion.matches ? 1 : (elapsed % 3200) / 3200) : progress;
-        // Let d3 clip the spherical route at the horizon and antimeridian.
-        const drawRoute = (points: [number, number][]) => {
-          if (points.length < 2) return;
+        // Bow the route upward on screen so it reads as an arc even when the two cities sit near
+        // the middle of the globe (where a real 3D lift would barely show). Height scales with the
+        // on-screen distance between the cities.
+        const ends = [route[0], route[route.length - 1]].map((pt) => projection(pt) ?? [0, 0]);
+        const dx = ends[1][0] - ends[0][0];
+        const dy = ends[1][1] - ends[0][1];
+        const chord = Math.hypot(dx, dy) || 1;
+        let nx = -dy / chord;
+        let ny = dx / chord;
+        if (ny > 0) [nx, ny] = [-nx, -ny]; // always bow upward
+        const bow = Math.min(Math.max(chord * 0.2, 18), Math.min(width, height) * 0.16);
+        const view: [number, number] = [-projection.rotate()[0], -projection.rotate()[1]];
+        const lifted = route.map((pt, i) => {
+          const lift = bow * Math.sin((Math.PI * i) / (route.length - 1));
+          const [px, py] = projection(pt) ?? [0, 0];
+          return {
+            x: px + nx * lift,
+            y: py + ny * lift,
+            show: geoDistance(pt, view) < Math.PI / 2 - 0.005,
+          };
+        });
+        /** Stroke the arc from 0 to `until` (0..1) as one path, breaking where it's hidden. */
+        const strokeArc = (until: number) => {
+          const last = Math.max(1, Math.round(until * (lifted.length - 1)));
           ctx.beginPath();
-          path({ type: "LineString", coordinates: points });
+          let pen = false;
+          for (let i = 0; i <= last; i++) {
+            const q = lifted[i];
+            if (!q.show) {
+              pen = false;
+              continue;
+            }
+            if (pen) ctx.lineTo(q.x, q.y);
+            else ctx.moveTo(q.x, q.y);
+            pen = true;
+          }
           ctx.stroke();
         };
+        const dot = (q: { x: number; y: number; show: boolean }) => {
+          if (!q.show) return;
+          ctx.beginPath();
+          ctx.arc(q.x, q.y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        };
         if (state === "waiting") {
-          ctx.setLineDash([5, 7]);
-          ctx.lineDashOffset = motion.matches ? 0 : -elapsed / 70;
-          for (let i = 1; i < Math.floor(end * 128); i++) {
-            ctx.globalAlpha = 0.65 * (1 - i / (end * 128));
-            drawRoute(route.slice(i - 1, i + 1));
-          }
+          // The whole arc, dashes flowing toward the twin. Nothing resets, so nothing jumps.
+          ctx.setLineDash([6, 8]);
+          ctx.lineDashOffset = motion.matches ? 0 : -elapsed / 90;
+          ctx.globalAlpha = 0.9;
+          strokeArc(1);
         } else {
-          drawRoute(route.slice(0, Math.max(2, Math.ceil(progress * 129))));
-          const traveling = route[Math.floor(((elapsed % 2600) / 2600) * 128)];
-          if (progress === 1 && !motion.matches && visible(traveling)) {
-            const p = projection(traveling);
-            if (p) {
-              ctx.beginPath();
-              ctx.arc(p[0], p[1], 3, 0, Math.PI * 2);
-              ctx.fill();
-            }
+          const progress = motion.matches ? 1 : Math.min(elapsed / 1600, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          strokeArc(eased);
+          if (progress < 1) dot(lifted[Math.round(eased * (lifted.length - 1))]);
+          else if (!motion.matches) {
+            const loop = (elapsed % 2600) / 2600;
+            const along = loop < 0.5 ? 2 * loop * loop : 1 - Math.pow(-2 * loop + 2, 2) / 2;
+            dot(lifted[Math.round(along * (lifted.length - 1))]);
           }
         }
       }
@@ -175,34 +246,46 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
           const p = projection(coordinate(point));
           if (!p) return;
           const [x, y] = p;
-          ctx.beginPath();
-          ctx.arc(x, y, index === 0 && state === "waiting" ? 7 + pulse * 7 : 9, 0, Math.PI * 2);
-          ctx.globalAlpha = 0.25 + pulse * 0.25;
-          ctx.stroke();
-          ctx.globalAlpha = 1;
+          // The city itself: a small, still dot in the arc's colour.
+          ctx.fillStyle = accent;
+          ctx.shadowColor = accent;
+          ctx.shadowBlur = 6;
           ctx.beginPath();
           ctx.arc(x, y, 3, 0, Math.PI * 2);
           ctx.fill();
           ctx.shadowBlur = 0;
-          ctx.font = "600 12px system-ui, sans-serif";
-          ctx.textAlign = x > width * 0.7 ? "right" : "left";
-          ctx.textBaseline = "bottom";
-          const label = index === 1 && state === "waiting" ? "?" : point.label;
-          if (label) {
-            const text = label.slice(0, 40);
-            const tx = Math.max(
-              12,
-              Math.min(width - 12, x + (ctx.textAlign === "right" ? -12 : 12)),
-            );
-            const ty = Math.max(24, Math.min(height - 12, y - 10));
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = "#05070a";
-            ctx.strokeText(text, tx, ty, width - 40);
-            ctx.fillText(text, tx, ty, width - 40);
+          if (point.label) {
+            // A badge beside the city with a status dot: green when that person is here (me,
+            // always; my twin once matched), red when they're not yet.
+            const online = index === 0 || state === "connected";
+            const text = point.label.slice(0, 40);
+            ctx.font = "500 11px system-ui, sans-serif";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            const padX = 8;
+            const dotSize = 6;
+            const gap = 6;
+            const h = 22;
+            const w = padX + dotSize + gap + ctx.measureText(text).width + padX;
+            const right = x > width * 0.7;
+            const bx = Math.max(8, Math.min(width - w - 8, right ? x - 10 - w : x + 10));
+            const by = Math.max(8, Math.min(height - h - 8, y - h - 8));
+            ctx.beginPath();
+            ctx.roundRect(bx + 0.5, by + 0.5, w - 1, h - 1, 6);
+            ctx.fillStyle = "rgba(5, 7, 10, 0.75)";
+            ctx.fill();
+            ctx.lineWidth = 1;
             ctx.strokeStyle = accent;
-            ctx.lineWidth = 1.6;
+            ctx.globalAlpha = 0.3;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = online ? "#4ade80" : "#f87171";
+            ctx.beginPath();
+            ctx.arc(bx + padX + dotSize / 2, by + h / 2, dotSize / 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = accent;
+            ctx.fillText(text, bx + padX + dotSize + gap, by + h / 2 + 0.5);
           }
-          ctx.shadowBlur = 10;
         });
       }
       ctx.restore();

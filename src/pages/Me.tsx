@@ -104,9 +104,9 @@ export default function Me() {
       </section>
 
       <div className="grid gap-4">
-        <TipLink variant="card" />
         <NameSettings uid={uid} card={c} />
         <StartOver />
+        <TipLink variant="card" />
       </div>
     </Page>
   );

@@ -10,7 +10,7 @@
     "preview": "vp preview",
     "test": "vp test run",
     "cities": "node scripts/build-cities.ts",
-    "deploy": "vp build && firebase deploy --only hosting,firestore:rules,firestore:indexes"
+    "deploy": "vp check && vp run test && vp run build && (git diff --quiet HEAD || (echo 'deploy: commit your changes first' && exit 1)) && git push && firebase deploy --only hosting,firestore:rules,firestore:indexes"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",
