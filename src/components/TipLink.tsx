@@ -50,7 +50,7 @@ export default function TipLink({
 
   return link(
     <>
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-300/15 text-amber-300">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
         <Coffee className="size-5" />
       </div>
       <div className="min-w-0">
@@ -60,6 +60,6 @@ export default function TipLink({
         </p>
       </div>
     </>,
-    "flex items-center gap-4 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur transition-colors hover:border-amber-300/50",
+    "flex items-center gap-4 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur transition-colors hover:border-primary/50",
   );
 }
