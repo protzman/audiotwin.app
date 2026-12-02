@@ -27,3 +27,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Local GeoNames source (keep the small sample tracked)
+/scripts/data/*
+!/scripts/data/sample-cities.txt
