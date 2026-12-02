@@ -8,6 +8,8 @@ import {
 import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { getAnalytics, isSupported, logEvent, type Analytics } from "firebase/analytics";
 
+import { getConsent, onConsentChange } from "./consent";
+
 const env = import.meta.env;
 
 export const firebaseApp = initializeApp({
@@ -38,11 +40,30 @@ if (useEmulators) {
 }
 
 let analytics: Analytics | null = null;
-if (!useEmulators && env.VITE_FIREBASE_MEASUREMENT_ID) {
-  void isSupported().then((ok) => {
-    if (ok) analytics = getAnalytics(firebaseApp);
-  });
+let initializing = false;
+function enableAnalytics() {
+  if (
+    useEmulators ||
+    !env.VITE_FIREBASE_MEASUREMENT_ID ||
+    !getConsent()?.analytics ||
+    analytics ||
+    initializing
+  )
+    return;
+  initializing = true;
+  void isSupported()
+    .then((ok) => {
+      if (ok && getConsent()?.analytics) analytics = getAnalytics(firebaseApp);
+    })
+    .catch(() => {
+      // Analytics is optional; unsupported browsers must still be able to use the app.
+    })
+    .finally(() => {
+      initializing = false;
+    });
 }
+enableAnalytics();
+onConsentChange(enableAnalytics);
 
 export type TrackEvent =
   | "upload_screenshot"
@@ -55,5 +76,5 @@ export type TrackEvent =
 
 /** GA4 event helper. No-op when analytics is unavailable or consent was denied. */
 export function track(event: TrackEvent, params?: Record<string, string | number | boolean>) {
-  if (analytics) logEvent(analytics, event as string, params);
+  if (analytics && getConsent()?.analytics) logEvent(analytics, event as string, params);
 }

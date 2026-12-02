@@ -1,55 +1,190 @@
+import { openConsentSettings } from "@/lib/consent";
+
+const sections = [
+  ["controller", "Who we are"],
+  ["collection", "What we collect"],
+  ["excluded", "What we don't collect"],
+  ["purposes", "Purposes and legal bases"],
+  ["processors", "Who processes it"],
+  ["transfers", "International transfers"],
+  ["retention", "Retention"],
+  ["rights", "Your rights"],
+  ["children", "Children"],
+  ["automation", "Automated decisions"],
+  ["security", "Security"],
+  ["changes", "Changes"],
+];
+
 export default function Privacy() {
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-5 py-12 text-base leading-7 text-foreground [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_a]:text-lime-400 [&_a]:underline">
-      <h1 className="text-3xl font-bold tracking-tight">Privacy policy</h1>
-      <p className="text-sm text-muted-foreground">December 2, 2026</p>
+    <main className="mx-auto max-w-2xl space-y-5 px-5 py-12 text-base leading-7 text-foreground [&_h2]:mt-10 [&_h2]:scroll-mt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_a]:text-lime-400 [&_a]:underline [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
+      <h1 className="text-3xl font-bold tracking-tight">Privacy notice</h1>
+      <p className="text-sm text-muted-foreground">Dated 2 December 2026</p>
       <p>
-        AudioTwin helps you find the person whose Spotify Wrapped Audio Twin slide mirrors yours.
+        AudioTwin pairs people whose Spotify Wrapped 2026 Audio Twin slides mirror each other and
+        lets them chat. This notice explains how we handle personal data under the GDPR, UK GDPR,
+        and applicable California privacy law.
       </p>
-      <h2>Sign-in and your card</h2>
+      <nav
+        aria-label="Privacy notice contents"
+        className="rounded-xl border border-border bg-muted/30 p-4 text-sm"
+      >
+        <p className="mb-2 font-semibold">On this page</p>
+        <ol className="grid gap-2 sm:grid-cols-2">
+          {sections.map(([id, title]) => (
+            <li key={id}>
+              <a href={`#${id}`}>{title}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <h2 id="controller">Who we are</h2>
       <p>
-        You sign in with Google. For sign-in, we store only an internal user id in our database; we
-        do not store your email address or profile photo there. Your sign-in provider and Firebase
-        Authentication process account information to authenticate you.
+        The data controller is AudioTwin (audiotwin.app), operated by [OPERATOR NAME]. Contact us at{" "}
+        <a href="mailto:privacy@audiotwin.app">privacy@audiotwin.app</a> about your personal data or
+        this notice.
+      </p>
+      <h2 id="collection">What we collect</h2>
+      <ul>
+        <li>
+          Your account's user record contains an opaque pair id derived from a SHA-256 hash, your
+          own city and your twin's city (name, country code, rounded latitude and longitude), an
+          optional display name and whether you choose to reveal it, and timestamps.
+        </li>
+        <li>
+          A pair record contains the two user ids, both cities, shared Wrapped facts (two artist
+          names, a listening-age decade such as “20s”, and top genre), match status, and timestamps.
+        </li>
+        <li>
+          Chat records contain the sender's user id, message text, and time. Messages are visible
+          only to the two twins, subject to the reported-chat review described below.
+        </li>
+        <li>
+          Reports contain your user id, pair id, and the free-text reason you submit. Please avoid
+          including unnecessary sensitive information.
+        </li>
+        <li>
+          Firebase Authentication holds your Google sign-in identity, including your Google account
+          email, name, and photo. Our Firestore database does not store that Google identity
+          information.
+        </li>
+        <li>
+          With your permission, Google Analytics 4 and Google AdSense use analytics or advertising
+          cookies and related identifiers, device information, and usage information. Your cookie
+          choice and its timestamp are saved locally on your device.
+        </li>
+        <li>
+          Google processes server and security logs, which may include IP addresses, browser
+          information, request details, and timestamps, when providing hosting and other
+          infrastructure.
+        </li>
+      </ul>
+      <h2 id="excluded">What we don't collect</h2>
+      <p>
+        Screenshots never leave your device: OCR runs on your device and the image files are never
+        uploaded. Ages and star signs only feed the matching hash and are not stored as values; a
+        listening-age decade is stored as a shared Wrapped fact. We do not access your Spotify
+        account or ask for Spotify credentials.
+      </p>
+      <h2 id="purposes">Purposes and legal bases</h2>
+      <ul>
+        <li>
+          Providing sign-in, matching, and chat is necessary to perform our contract with you:
+          Article 6(1)(b) GDPR.
+        </li>
+        <li>
+          Safety and abuse prevention, including enforcing one card per account, handling reports,
+          and reviewing reported chats, rely on our legitimate interests in protecting users and the
+          service: Article 6(1)(f). We consider your rights and limit access to what is needed.
+        </li>
+        <li>
+          Analytics and advertising rely on your consent: Article 6(1)(a). You can refuse either
+          purpose and still use the app, or withdraw consent at any time through{" "}
+          <button
+            type="button"
+            onClick={openConsentSettings}
+            className="min-h-11 cursor-pointer text-lime-400 underline"
+          >
+            Cookie settings
+          </button>
+          . Withdrawal does not affect the lawfulness of earlier processing.
+        </li>
+      </ul>
+      <h2 id="processors">Who processes it</h2>
+      <p>
+        Google Ireland Ltd and Google LLC provide Firebase Authentication, Firestore, Firebase
+        Hosting, Google Analytics, and Google AdSense. Google processes data to provide these
+        services and, where applicable, for purposes explained in its own privacy information.
       </p>
       <p>
-        Your card contains two artists, a listening decade, a top genre, your city and your twin's
-        city, and optionally your star sign, Spotify join year, and display name. Cities include
-        their GeoNames id, name, country code, latitude, and longitude. We store the submitted card
-        information needed for matching and your profile, along with match status and timestamps.
-        Submitted card fields are permanent and cannot be edited after submission. You can request
-        data deletion using the contact below.
+        jsDelivr serves the OCR software and supporting files from its CDN. Downloading these files
+        exposes your IP address and request information to the CDN; it does not receive your
+        screenshots. Buy Me a Coffee receives information only if you click through to its service,
+        where its own privacy terms apply.
       </p>
-      <h2>Screenshots stay on your device</h2>
       <p>
-        Screenshots are read on-device and never uploaded. The card fields you review and submit are
-        sent to our database.
+        Your twin can see shared matching facts, cities, chat messages, and your optional display
+        name when you reveal it. We do not publish private chats. We may review chats that are
+        reported to investigate abuse. We may also disclose information when legally required or
+        necessary to protect users and legal rights.
       </p>
-      <h2>Chat</h2>
+      <h2 id="transfers">International transfers</h2>
       <p>
-        Chat messages are stored in Google Firebase and are visible only to the two twins in that
-        chat. We also store the sender's internal user id and message timestamps. Please avoid
-        sharing sensitive personal information in chat.
+        Firestore data is stored in Google Cloud region nam5 in the United States. Other service
+        providers may also process data internationally. For transfers from the EEA or UK, Google
+        relies on the EU–US Data Privacy Framework where applicable, including the UK extension, and
+        Standard Contractual Clauses with applicable UK safeguards. You can email us for information
+        about the safeguards applying to your data.
       </p>
-      <h2>Analytics, advertising, and consent</h2>
+      <h2 id="retention">Retention</h2>
       <p>
-        Google Analytics and Google AdSense use cookies subject to consent. Where consent is
-        required, advertising storage, advertising user data, ad personalization, and analytics
-        storage default to denied. Google's consent management platform collects and updates your
-        choices. Google processes analytics and advertising data under its own privacy policies.
+        Cards, pairs, and messages are deleted when you use “Delete my data”. All remaining seasonal
+        account and matching data is deleted by 31 March 2027, when the Wrapped season ends. Reports
+        are an exception: we keep them for up to 12 months to investigate abuse and protect users,
+        then delete them. Google's infrastructure logs and consented analytics or advertising
+        records follow the applicable service retention settings and provider policies; contact us
+        about deletion requests for those records.
       </p>
-      <h2>Deletion and contact</h2>
+      <h2 id="rights">Your rights</h2>
       <p>
-        Send data deletion requests or privacy questions to{" "}
-        <a href="mailto:hello@audiotwin.app">hello@audiotwin.app</a>. We may need to verify account
-        ownership before acting on a request. Card permanence describes the app's editing rules; it
-        does not prevent you from requesting deletion.
+        You can request access, rectification, erasure, restriction, and portability of your
+        personal data, and object to processing based on legitimate interests. Use the in-app
+        “Delete my data” button for erasure or email{" "}
+        <a href="mailto:privacy@audiotwin.app">privacy@audiotwin.app</a> for any request. A locked
+        card does not remove your privacy rights. We may verify account ownership before responding.
+        You can withdraw cookie consent through Cookie settings above and complain to your local
+        supervisory authority, including the UK Information Commissioner's Office.
       </p>
-      <h2>City data</h2>
       <p>
-        City data © GeoNames (<a href="https://www.geonames.org/">geonames.org</a>),{" "}
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Coordinates are
-        rounded for the city picker.
+        California residents may also request to know, access, correct, or delete personal
+        information, subject to applicable exceptions, and exercise applicable rights to opt out of
+        sale or sharing for cross-context behavioral advertising. We do not sell personal
+        information for money. Consented advertising may count as “sharing” under California law;
+        reject Ads in Cookie settings to opt out. We do not discriminate against you for exercising
+        privacy rights. You or an authorized agent can email us to make a request.
+      </p>
+      <h2 id="children">Children</h2>
+      <p>
+        AudioTwin is not for anyone under 13, or under 16 in the EEA or UK. We delete such accounts
+        and their personal data when we learn of them. Contact us if you believe a child below these
+        ages has used the service.
+      </p>
+      <h2 id="automation">Automated decisions</h2>
+      <p>
+        Matching is automatic and compares the facts you submit using a hash and city matching. It
+        has no legal or similarly significant effect. A match is not guaranteed.
+      </p>
+      <h2 id="security">Security</h2>
+      <p>
+        We use Google authentication, access controls, and encrypted connections to protect personal
+        data. Chat access is limited to the twins, with reported-chat review for safety. No service
+        can guarantee absolute security. Contact us if you suspect unauthorized access.
+      </p>
+      <h2 id="changes">Changes</h2>
+      <p>
+        We may update this notice as the service changes. We will publish the updated date here and
+        bring material changes to your attention in the app where appropriate. New consent will be
+        requested where required.
       </p>
     </main>
   );
