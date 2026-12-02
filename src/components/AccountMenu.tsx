@@ -48,18 +48,18 @@ export default function AccountMenu() {
           variant="ghost"
           size="icon"
           aria-label={`Account: ${label}`}
-          className="size-8 overflow-hidden rounded-full p-0"
+          className="group size-8 overflow-hidden rounded-full p-0"
         >
           {user.photoURL && !imgFailed ? (
             <img
               src={user.photoURL}
               alt=""
               referrerPolicy="no-referrer"
-              className="size-7 rounded-full"
+              className="size-7 rounded-full opacity-80 grayscale transition group-hover:opacity-100 group-hover:grayscale-0 group-data-[state=open]:opacity-100 group-data-[state=open]:grayscale-0"
               onError={() => setImgFailed(true)}
             />
           ) : (
-            <span className="flex size-7 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">
+            <span className="flex size-7 items-center justify-center rounded-full bg-zinc-800 text-xs font-bold text-zinc-300 transition group-hover:bg-zinc-700 group-hover:text-white">
               {user.email || user.displayName ? initial : <UserRound className="size-4" />}
             </span>
           )}
