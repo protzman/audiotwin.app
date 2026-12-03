@@ -161,7 +161,8 @@ const en = {
     hopFrom: "You two hop from…",
     artistA: "Artist A",
     artistB: "Artist B",
-    artistsHint: "Type them exactly as they appear on your slide.",
+    artistsHint: "Spell them exactly as on your slide. A typo means your twin can't find you.",
+    didYouMean: (name: string) => `Did you mean ${name}?`,
     listeningAge: "Listening age",
     listeningAgeHint: `It's on your "How you're connected" slide or your Listening Age slide.`,
     decade: (d: number) => `${d}s`,
@@ -200,7 +201,8 @@ const en = {
     lockTitle: "Lock in your card?",
     lockBody:
       "Make sure it matches your slide. You can start over until your twin joins, but once you're matched your card is final.",
-    artists: "Artists",
+    spellingTitle: "Matching depends on spelling.",
+    spellingBody: "Your twin can only find you if these artists are spelled exactly like theirs.",
     genre: "Genre",
     you: "You",
     twin: "Twin",
@@ -259,6 +261,10 @@ const en = {
     reenterBody:
       "We made matching simpler and more exact, so your twin can find you right away. Re-enter your card once to keep waiting for them. Use your age on Dec 2, even if you've had a birthday since.",
     reenter: "Re-enter my card",
+    spellingCheckBody:
+      "We don't keep your personal details, like your age or star sign, so we can't fix your card for you. Your twin can only find you if your artists are spelled exactly like theirs. If anything looks off, re-enter your card.",
+    youEntered: "You entered",
+    spellingLooksRight: "Looks right",
     mistakeTitle: "Made a mistake on your card?",
     mistakeBody: "Start over to enter it again. Your account stays, only your card is removed.",
     startOver: "Start over",

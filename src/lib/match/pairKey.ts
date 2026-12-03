@@ -1,4 +1,10 @@
-import { NEAR, PAIR_KEY_VERSION, PAIR_KEY_VERSION_V6, SHARED_FIELDS } from "./fields";
+import {
+  NEAR,
+  PAIR_KEY_VERSION,
+  PAIR_KEY_VERSION_V6,
+  PAIR_KEY_VERSION_V61,
+  SHARED_FIELDS,
+} from "./fields";
 import { normalizeText } from "./normalize";
 import type { CardInput, City } from "./schema";
 
@@ -38,14 +44,20 @@ export function canonicalPairString(card: KeyInput): string {
   return [PAIR_KEY_VERSION, ...shared, ...people].join("|");
 }
 
-/** V6 hashes only exact shared fields and the unordered pair of exact star signs. */
-export function canonicalV6String(card: KeyInput): string {
-  const shared = SHARED_FIELDS.map((f) => normalizeText(String(card[f])));
-  const artists = [shared[0], shared[1]].sort();
+/** An artist name as the v6.1 key sees it: normalized, with every space removed. */
+export const artistKey = (name: string) => normalizeText(name).replace(/ /g, "");
+
+/**
+ * v6.1 (default) hashes only exact shared fields and the unordered pair of exact star signs, with
+ * spaces removed from artist names. "v6" is the pre-6.1 form (spaces kept), still used to join
+ * cards created before v6.1.
+ */
+export function canonicalV6String(card: KeyInput, version: "v6" | "v6.1" = "v6.1"): string {
+  const norm = version === "v6" ? normalizeText : artistKey;
+  const artists = [norm(card.artistA), norm(card.artistB)].sort();
   const signs = [card.selfStarSign.toLowerCase(), card.twinStarSign.toLowerCase()].sort();
-  return [PAIR_KEY_VERSION_V6, artists[0], artists[1], String(card.listeningDecade), ...signs].join(
-    "|",
-  );
+  const prefix = version === "v6" ? PAIR_KEY_VERSION_V6 : PAIR_KEY_VERSION_V61;
+  return [prefix, artists[0], artists[1], String(card.listeningDecade), ...signs].join("|");
 }
 
 /** SHA-256 lowercase hex, computed on the device. */
@@ -54,8 +66,9 @@ async function sha256(value: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** SHA-256 hex of the v6 canonical string, equal for mirrored twins. */
-export const computeV6Key = (card: KeyInput) => sha256(canonicalV6String(card));
+/** SHA-256 hex of the v6.1 canonical string (or the pre-6.1 "v6" one), equal for mirrored twins. */
+export const computeV6Key = (card: KeyInput, version: "v6" | "v6.1" = "v6.1") =>
+  sha256(canonicalV6String(card, version));
 
 /** Age numbers stay on device; documents contain only hashes for exact/±1 rule checks. */
 export async function ageHashes(key: string, selfAge: number, twinAge: number) {

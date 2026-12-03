@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
 import Connecting from "@/components/Connecting";
 import { ArrowRight, Lock } from "lucide-react";
@@ -24,6 +24,7 @@ import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/db";
 import { restBatch } from "@/lib/match/restBatch";
 import { useUserCard } from "@/lib/live";
+import { suggestArtist } from "@/lib/match/suggest";
 import { LISTENING_DECADES, ZODIAC_SYMBOL, minimumAge } from "@/lib/match/fields";
 import { loadChunkFor, searchCities } from "@/lib/cities";
 import {
@@ -244,6 +245,7 @@ export default function Submit() {
               onChange={(e) => set("artistB", e.target.value)}
             />
           </div>
+          <ArtistSuggestions draft={draft} onPick={set} />
           <p className="text-sm text-muted-foreground">{t.submit.artistsHint}</p>
         </div>
 
@@ -423,11 +425,16 @@ export default function Submit() {
             <DialogDescription>{t.submit.lockBody}</DialogDescription>
           </DialogHeader>
           {parsed.success && (
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-              <dt className="text-muted-foreground">{t.submit.artists}</dt>
-              <dd>
+            <div className="rounded-xl border border-primary/40 bg-primary/5 p-3 text-sm">
+              <p className="font-semibold">{t.submit.spellingTitle}</p>
+              <p className="mt-1 text-base font-bold">
                 {parsed.data.artistA} → {parsed.data.artistB}
-              </dd>
+              </p>
+              <p className="mt-1 text-muted-foreground">{t.submit.spellingBody}</p>
+            </div>
+          )}
+          {parsed.success && (
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
               <dt className="text-muted-foreground">{t.submit.listeningAge}</dt>
               <dd>{t.submit.decade(parsed.data.listeningDecade)}</dd>
               {parsed.data.topGenre && (
@@ -463,6 +470,46 @@ export default function Submit() {
         </DialogContent>
       </Dialog>
     </Page>
+  );
+}
+
+/** "Did you mean …?" buttons for artist names one typo away from a popular spelling. */
+function ArtistSuggestions({
+  draft,
+  onPick,
+}: {
+  draft: { artistA: string; artistB: string };
+  onPick: (field: "artistA" | "artistB", value: string) => void;
+}) {
+  const a = useMemo(() => suggestArtist(draft.artistA), [draft.artistA]);
+  const b = useMemo(() => suggestArtist(draft.artistB), [draft.artistB]);
+  if (!a && !b) return null;
+  return (
+    <div className="flex flex-wrap gap-2">
+      {(
+        [
+          ["artistA", a],
+          ["artistB", b],
+        ] as const
+      ).map(
+        ([field, name]) =>
+          name && (
+            <Button
+              key={field}
+              type="button"
+              variant="outline"
+              size="sm"
+              className="rounded-full border-primary text-primary"
+              onClick={() => {
+                onPick(field, name);
+                track("artist_suggestion");
+              }}
+            >
+              {t.submit.didYouMean(name)}
+            </Button>
+          ),
+      )}
+    </div>
   );
 }
 

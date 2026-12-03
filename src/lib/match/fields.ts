@@ -30,7 +30,10 @@ export const SHARED_FIELDS = (Object.keys(FIELD_ROLES) as FieldName[]).filter(
 
 /** Bump if normalization or the hashed fields change, so old and new keys never collide. */
 export const PAIR_KEY_VERSION = "audiotwin-v5";
+/** v6 cards created before v6.1; still joined (slot 0) so nobody has to re-enter. */
 export const PAIR_KEY_VERSION_V6 = "audiotwin-v6";
+/** v6.1: same as v6, but artist names are compared without spaces ("Tate Mc Rae" = "Tate McRae"). */
+export const PAIR_KEY_VERSION_V61 = "audiotwin-v6.1";
 /**
  * Cities are matched by proximity, not exact id, because Spotify may label you by a nearby
  * bigger city (Falls Church → Washington). Keep these numbers identical to `near()` in firestore.rules.

@@ -153,7 +153,31 @@ describe("v6 pair key", () => {
         selfCity: austin,
         twinCity: lisbon,
       }),
-    ).toBe("audiotwin-v6|beyonce|weeknd|20|leo|scorpio");
+    ).toBe("audiotwin-v6.1|beyonce|weeknd|20|leo|scorpio");
+  });
+
+  it("ignores spaces inside artist names (v6.1)", async () => {
+    const base = { ...shared, selfCity: austin, twinCity: lisbon };
+    const a = await computeV6Key({ ...base, artistA: "Tate McRae", artistB: "NewJeans" });
+    const b = await computeV6Key({ ...base, artistA: "tate mc rae", artistB: "New Jeans" });
+    expect(a).toBe(b);
+    // Typos still don't match: the key stays exact.
+    expect(await computeV6Key({ ...base, artistA: "Tate McRay", artistB: "NewJeans" })).not.toBe(a);
+  });
+
+  it("keeps the pre-6.1 v6 string (spaces kept) for joining older cards", () => {
+    expect(
+      canonicalV6String(
+        {
+          ...shared,
+          artistA: "Tate McRae",
+          artistB: "New Jeans",
+          selfCity: austin,
+          twinCity: lisbon,
+        },
+        "v6",
+      ),
+    ).toBe("audiotwin-v6|new jeans|tate mcrae|20|leo|leo");
   });
 
   it("changes when either star sign changes", async () => {

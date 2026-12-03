@@ -290,6 +290,31 @@ describe("submitCard", () => {
     expect("v" in store.get("users/me")!).toBe(false);
   });
 
+  it("joins a pre-6.1 v6 waiting pair on its old key (artist spaces kept)", async () => {
+    const { ageHashes, computeV6Key, pairDocId } = await import("./pairKey");
+    const v60Key = await computeV6Key(twin, "v6");
+    const ageH = await ageHashes(v60Key, twin.selfAge, twin.twinAge);
+    const id = pairDocId(v60Key);
+    store.set(`pairs/${id}`, {
+      v: 6,
+      aSelfAgeH: ageH.selfAgeH,
+      aTwinAgeHs: ageH.twinAgeHs,
+      memberA: "older",
+      memberB: null,
+      aSelfGeo: twin.selfCity,
+      aTwinGeo: twin.twinCity,
+      status: "waiting",
+    });
+    expect(await submitCard(db, "me", me)).toMatchObject({ role: "B", pairKey: id });
+    expect(id).not.toBe(`${await computeV6Key(me)}-0`);
+  });
+
+  it("matches twins who spaced an artist name differently", async () => {
+    await submitCard(db, "me", { ...me, artistA: "Tate McRae" });
+    const r = await submitCard(db, "twin", { ...twin, artistA: "Tate Mc Rae" });
+    expect(r.role).toBe("B");
+  });
+
   it("uses two commit rounds for a fresh create and one for a join", async () => {
     await submitCard(db, "me", me);
     expect(rounds.size).toBe(2);

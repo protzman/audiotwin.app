@@ -28,11 +28,21 @@ The ~2,000 v5 cards stay live: every v6 lock-in also tries a blind **join** on t
 from `submit.ts`, and remove the v5 branches from `firestore.rules`. Ideally send a "re-enter your card"
 email first, once match emails exist.
 
+## v6.1: artist spelling (Dec 3, 2026, live 2026-12-03T05:09:00Z)
+
+v6.1 is v6 with spaces removed from artist names in the key ("Tate Mc Rae" = "Tate McRae"), under a
+new prefix `audiotwin-v6.1`. Pairs and cards look exactly like v6 (`v: 6`), so the rules are unchanged.
+Cards created before v6.1 are still found: lock-in also tries a join on the pre-6.1 key, slot 0,
+with age hashes salted by that key. Typos still don't match (the key stays exact), so the form
+suggests popular spellings ("Did you mean Chappell Roan?") from `src/lib/match/topArtists.json`,
+which `scripts/top-artists.mjs` regenerates from the artist names on pair docs. The lock-in dialog
+and a dismissible card on older waiting cards explain that matching depends on spelling.
+
 ## Key and hashes (`sha256` lowercase hex via `crypto.subtle`)
 
 ```
-V6 = "audiotwin-v6"
-artists = sort([normalizeText(artistA), normalizeText(artistB)])
+V6 = "audiotwin-v6.1"          // pre-6.1 cards: "audiotwin-v6" with normalizeText (spaces kept)
+artists = sort([artistKey(artistA), artistKey(artistB)])   // artistKey = normalizeText without spaces
 signs   = sort([selfStarSign, twinStarSign])          // lowercase canonical; mirrored, so sorting makes both twins equal
 key k   = sha256(`${V6}|${artists[0]}|${artists[1]}|${listeningDecade}|${signs[0]}|${signs[1]}`)
 ageH(n) = sha256(`${k}|age|${n}`)
@@ -63,7 +73,7 @@ choice of longitude tolerance). It must stay identical to `nearDist()` in `fires
 
 1. Compute `k`, the age hashes, and the legacy v5 pair id. This happens locally and is free.
 2. **Round trip 1, all in parallel:** one legacy v5 join batch on the v5 id (exactly today's `join`),
-   plus one v6 join batch per slot `k-0 … k-4`:
+   one join on the pre-6.1 v6 id (slot 0), plus one v6.1 join batch per slot `k-0 … k-4`:
    set `users/{uid}` (role B, `pairKey` = that slot, v6 fields), and update the pair (`memberB`,
    `status: "active"`, `joinedAt`). The rules let at most one through, because each needs
    `users/{uid}` not to exist. If one commits, return role B.

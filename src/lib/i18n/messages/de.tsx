@@ -161,7 +161,9 @@ const de: Messages = {
     hopFrom: "Ihr springt von…",
     artistA: "Artist A",
     artistB: "Artist B",
-    artistsHint: "Schreib sie genau so, wie sie auf deiner Seite stehen.",
+    artistsHint:
+      "Schreib sie genau so wie auf deiner Seite. Bei einem Tippfehler findet dich dein Twin nicht.",
+    didYouMean: (name: string) => `Meintest du ${name}?`,
     listeningAge: "Höralter",
     listeningAgeHint:
       "Steht auf der Seite, wie ihr verbunden seid, oder auf deiner Höralter-Seite.",
@@ -203,7 +205,9 @@ const de: Messages = {
     lockTitle: "Karte festlegen?",
     lockBody:
       "Achte darauf, dass sie mit deiner Seite übereinstimmt. Bis dein Twin da ist, kannst du neu anfangen, aber sobald ihr gematcht seid, ist deine Karte endgültig.",
-    artists: "Artists",
+    spellingTitle: "Das Matching hängt von der Schreibweise ab.",
+    spellingBody:
+      "Dein Twin findet dich nur, wenn diese Artists bei euch beiden genau gleich geschrieben sind.",
     genre: "Genre",
     you: "Du",
     twin: "Twin",
@@ -262,6 +266,10 @@ const de: Messages = {
     reenterBody:
       "Wir haben das Matching einfacher und genauer gemacht, damit dein Twin dich sofort findet. Gib deine Karte einmal neu ein, um weiter auf ihn zu warten. Nimm dein Alter am 2. Dezember, auch wenn du seitdem Geburtstag hattest.",
     reenter: "Karte neu eingeben",
+    spellingCheckBody:
+      "Wir speichern keine persönlichen Daten wie dein Alter oder Sternzeichen, deshalb können wir deine Karte nicht für dich korrigieren. Dein Twin findet dich nur, wenn eure Artists genau gleich geschrieben sind. Wenn etwas nicht stimmt, gib deine Karte neu ein.",
+    youEntered: "Du hast eingegeben",
+    spellingLooksRight: "Passt so",
     mistakeTitle: "Fehler auf deiner Karte?",
     mistakeBody:
       "Fang neu an, um sie nochmal einzugeben. Dein Konto bleibt, nur deine Karte wird entfernt.",

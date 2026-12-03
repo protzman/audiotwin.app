@@ -5,7 +5,7 @@ Vite+ · React · TypeScript · Zod · shadcn/ui · Firebase (Auth, Firestore, H
 
 ## How matching works
 
-No backend: both twins hash the same key on their phones (the two artists, the listening decade and the
+No backend: both twins hash the same key on their phones (the two artists, spaces ignored, the listening decade and the
 pair of star signs), and pairs live in private slots `pairs/{key}-0..4`. `firestore.rules` is the matching
 engine: it checks ages within ±1 (both stored only as hashes) and cities within ~100 km both ways, lets
 at most two people claim a pair, locks each account to one card, and limits reads to the two members.
@@ -26,6 +26,9 @@ vp dev                        # http://localhost:5173  (/map-demo in dev)
 vp test                       # unit tests
 vp check                      # format + lint + types
 ```
+
+Artist suggestions ("Did you mean …?"): refresh `src/lib/match/topArtists.json` now and then with
+`TOKEN=$(gcloud auth print-access-token) node scripts/top-artists.mjs` (reads only artist names).
 
 City data: put GeoNames `cities1000.txt` + `admin1CodesASCII.txt` in `scripts/data/` and run `vpr cities` (already generated into `public/cities/`).
 

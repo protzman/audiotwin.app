@@ -139,6 +139,13 @@ export default function Me() {
       </section>
 
       <div className="grid gap-4">
+        {pair.data && predatesSpellingFix(c.createdAt) && (
+          <SpellingCheck
+            pairKey={c.pairKey}
+            artistA={pair.data.artistA}
+            artistB={pair.data.artistB}
+          />
+        )}
         <NameSettings uid={uid} card={c} />
         <StartOver />
         <TipLink variant="card" />
@@ -208,6 +215,56 @@ function Reenter() {
       </Button>
       <StartOverDialog open={open} onOpenChange={setOpen} />
     </Page>
+  );
+}
+
+/** v6.1 (artist names compared without spaces) went live at this time. Older waiting cards get a
+ *  spelling check: re-entering is optional, since the old key is still joined. */
+const SPELLING_FIX_MS = Date.parse("2026-12-03T05:09:00Z");
+const predatesSpellingFix = (createdAt?: { toMillis(): number } | null) =>
+  !!createdAt && createdAt.toMillis() < SPELLING_FIX_MS;
+
+/** Shows the artists as entered, so a typo is easy to spot, with a way to re-enter. */
+function SpellingCheck({
+  pairKey,
+  artistA,
+  artistB,
+}: {
+  pairKey: string;
+  artistA: string;
+  artistB: string;
+}) {
+  const dismissKey = `audiotwin-spelling-ok:${pairKey}`;
+  const [dismissed, setDismissed] = useState(() => localStorage.getItem(dismissKey) === "1");
+  const [open, setOpen] = useState(false);
+  if (dismissed) return null;
+  return (
+    <div className="rounded-2xl border border-primary/50 bg-card/70 p-4 text-sm backdrop-blur">
+      <p className="font-mono text-xs font-semibold text-primary">{t.me.updateLabel}</p>
+      <p className="mt-1 font-semibold">{t.submit.spellingTitle}</p>
+      <p className="mt-2 text-muted-foreground">{t.me.youEntered}</p>
+      <p className="text-base font-bold">
+        {artistA} → {artistB}
+      </p>
+      <p className="mt-2 text-muted-foreground">{t.me.spellingCheckBody}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button size="sm" onClick={() => setOpen(true)}>
+          {t.me.reenter}
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            localStorage.setItem(dismissKey, "1");
+            setDismissed(true);
+            track("spelling_ok");
+          }}
+        >
+          {t.me.spellingLooksRight}
+        </Button>
+      </div>
+      <StartOverDialog open={open} onOpenChange={setOpen} />
+    </div>
   );
 }
 

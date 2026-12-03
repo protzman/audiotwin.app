@@ -13,7 +13,9 @@ export type TrackEvent =
   | "matched"
   | "message_sent"
   | "share"
-  | "tip_click";
+  | "tip_click"
+  | "spelling_ok"
+  | "artist_suggestion";
 
 type Params = Record<string, string | number | boolean>;
 

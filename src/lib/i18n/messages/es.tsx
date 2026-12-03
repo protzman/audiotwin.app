@@ -161,7 +161,9 @@ const es: Messages = {
     hopFrom: "Ustedes dos saltan de…",
     artistA: "Artista A",
     artistB: "Artista B",
-    artistsHint: "Escríbelos exactamente como aparecen en tu pantalla.",
+    artistsHint:
+      "Escríbelos exactamente como en tu pantalla. Con un error, tu twin no podrá encontrarte.",
+    didYouMean: (name: string) => `¿Quisiste decir ${name}?`,
     listeningAge: "Edad musical",
     listeningAgeHint: "Aparece en la pantalla de cómo están conectados o en la de tu edad musical.",
     decade: (d: number) => `${d}s`,
@@ -203,7 +205,9 @@ const es: Messages = {
     lockTitle: "¿Confirmar tu tarjeta?",
     lockBody:
       "Asegúrate de que coincide con tu pantalla. Puedes empezar de nuevo hasta que llegue tu twin, pero una vez emparejados tu tarjeta es definitiva.",
-    artists: "Artistas",
+    spellingTitle: "El emparejamiento depende de la ortografía.",
+    spellingBody:
+      "Tu twin solo puede encontrarte si estos artistas están escritos exactamente igual que en su tarjeta.",
     genre: "Género",
     you: "Tú",
     twin: "Twin",
@@ -262,6 +266,10 @@ const es: Messages = {
     reenterBody:
       "Hicimos el emparejamiento más simple y exacto para que tu twin te encuentre enseguida. Vuelve a introducir tu tarjeta una vez para seguir esperando. Usa la edad que tenías el 2 de diciembre, aunque hayas cumplido años después.",
     reenter: "Volver a introducir mi tarjeta",
+    spellingCheckBody:
+      "No guardamos tus datos personales, como tu edad o tu signo, así que no podemos corregir tu tarjeta por ti. Tu twin solo puede encontrarte si tus artistas están escritos exactamente igual que en su tarjeta. Si algo no está bien, vuelve a introducir tu tarjeta.",
+    youEntered: "Escribiste",
+    spellingLooksRight: "Está bien",
     mistakeTitle: "¿Te equivocaste en tu tarjeta?",
     mistakeBody:
       "Empieza de nuevo para volver a introducirla. Tu cuenta se queda; solo se borra tu tarjeta.",
