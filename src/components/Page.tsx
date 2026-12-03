@@ -38,16 +38,27 @@ export default function Page({
           : "min-h-dvh",
       )}
     >
-      <header className="sticky top-0 z-40 flex items-center justify-between bg-transparent px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2 backdrop-blur-md">
-        <Link to="/" className="flex items-center gap-2 font-mono text-lg font-bold tracking-tight">
-          <Logo />
-          <span>
-            audio<span className="text-primary">twin</span>
-          </span>
-        </Link>
-        <div className="flex items-center gap-1">
-          <AccountButton />
-          <TipLink />
+      {/* The glass bar spans the screen; its contents line up with the page content below. */}
+      <header className="sticky top-0 z-40 bg-transparent pt-[max(1rem,env(safe-area-inset-top))] pb-2 backdrop-blur-md">
+        <div
+          className={cn(
+            "mx-auto flex w-full items-center justify-between px-5",
+            wide ? "max-w-5xl" : "max-w-lg",
+          )}
+        >
+          <Link
+            to="/"
+            className="flex items-center gap-2 font-mono text-lg font-bold tracking-tight"
+          >
+            <Logo />
+            <span>
+              audio<span className="text-primary">twin</span>
+            </span>
+          </Link>
+          <div className="flex items-center gap-1">
+            <AccountButton />
+            <TipLink />
+          </div>
         </div>
       </header>
 
