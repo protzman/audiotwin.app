@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "vp config --no-agent",
     "dev": "vp dev",
     "build": "tsc -b && vp build && vp build -c vite.prerender.config.ts && node scripts/prerender.mjs",
     "lint": "vp lint",
