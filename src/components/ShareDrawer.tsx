@@ -10,14 +10,16 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { track } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 import { INVITE_TEXT, SITE_URL, drawPoster, shareText, type PosterInput } from "@/lib/sharePoster";
 
 const FILE_NAME = "my-audio-twin.png";
 
 /**
  * "Tell your friends": a bottom drawer whose main button opens the phone's own share sheet
- * (Android and iPhone) with an invite link, so friends find their own twins. Below it, a smaller
- * "missing poster" to post to a story. Browsers without a share sheet get Copy link / Save poster.
+ * (Android and iPhone) with an invite link, so friends find their own twins. With a `poster`
+ * (a waiting card), a smaller "missing poster" to post to a story sits below it. Browsers
+ * without a share sheet get Copy link / Save poster.
  */
 export default function ShareDrawer({
   open,
@@ -26,15 +28,15 @@ export default function ShareDrawer({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  poster: PosterInput;
+  poster?: PosterInput;
 }) {
   const [file, setFile] = useState<File>();
   const [preview, setPreview] = useState<string>();
-  const { twinCity, twinCountry, artistA, artistB, listeningDecade } = poster;
+  const { twinCity, twinCountry, artistA, artistB, listeningDecade } = poster ?? {};
 
   // Draw ahead of time: the share call must happen straight from the tap, or Safari refuses it.
   useEffect(() => {
-    if (!open) return;
+    if (!open || !twinCity || !twinCountry || !artistA || !artistB || !listeningDecade) return;
     let url: string | undefined;
     let live = true;
     void drawPoster({ twinCity, twinCountry, artistA, artistB, listeningDecade })
@@ -51,7 +53,7 @@ export default function ShareDrawer({
     };
   }, [open, twinCity, twinCountry, artistA, artistB, listeningDecade]);
 
-  const posterText = shareText(poster);
+  const posterText = poster ? shareText(poster) : "";
   const canShareFile = !!file && !!navigator.canShare?.({ files: [file] });
   const canShare = typeof navigator.share === "function";
 
@@ -86,7 +88,9 @@ export default function ShareDrawer({
             people on here, the better the odds yours shows up.
           </DrawerDescription>
         </DrawerHeader>
-        <div className="grid gap-2 px-4">
+        <div
+          className={cn("grid gap-2 px-4", !poster && "pb-[max(1rem,env(safe-area-inset-bottom))]")}
+        >
           {canShare && (
             <Button
               size="lg"
@@ -106,48 +110,50 @@ export default function ShareDrawer({
           </Button>
         </div>
 
-        <div className="mx-4 mt-4 flex items-center gap-4 border-t border-white/10 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          {preview ? (
-            <img
-              src={preview}
-              alt="Missing poster for your audio twin"
-              className="h-28 rounded-lg ring-1 ring-white/10"
-            />
-          ) : (
-            <div className="aspect-[4/5] h-28 animate-pulse rounded-lg bg-white/5" />
-          )}
-          <div className="grid flex-1 gap-2">
-            <p className="text-sm text-muted-foreground">
-              Or post a missing poster to your story, in case your twin follows the same people.
-            </p>
-            {canShareFile ? (
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-fit rounded-full"
-                onClick={() => share({ files: [file], text: posterText }, "poster_native")}
-              >
-                <Share2 /> Share poster
-              </Button>
+        {poster && (
+          <div className="mx-4 mt-4 flex items-center gap-4 border-t border-white/10 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            {preview ? (
+              <img
+                src={preview}
+                alt="Missing poster for your audio twin"
+                className="h-28 rounded-lg ring-1 ring-white/10"
+              />
             ) : (
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-fit rounded-full"
-                disabled={!preview}
-                asChild
-              >
-                <a
-                  href={preview}
-                  download={FILE_NAME}
-                  onClick={() => track("share", { method: "poster_download" })}
-                >
-                  <Download /> Save poster
-                </a>
-              </Button>
+              <div className="aspect-[4/5] h-28 animate-pulse rounded-lg bg-white/5" />
             )}
+            <div className="grid flex-1 gap-2">
+              <p className="text-sm text-muted-foreground">
+                Or post a missing poster to your story, in case your twin follows the same people.
+              </p>
+              {canShareFile ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-fit rounded-full"
+                  onClick={() => share({ files: [file], text: posterText }, "poster_native")}
+                >
+                  <Share2 /> Share poster
+                </Button>
+              ) : (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-fit rounded-full"
+                  disabled={!preview}
+                  asChild
+                >
+                  <a
+                    href={preview}
+                    download={FILE_NAME}
+                    onClick={() => track("share", { method: "poster_download" })}
+                  >
+                    <Download /> Save poster
+                  </a>
+                </Button>
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </DrawerContent>
     </Drawer>
   );

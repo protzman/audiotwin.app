@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import Page from "@/components/Page";
 import NameSettings from "@/components/NameSettings";
 import TipLink from "@/components/TipLink";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -20,8 +21,7 @@ import { useAuth } from "@/lib/auth";
 import { reportPair } from "@/lib/chat";
 import { track } from "@/lib/analytics";
 import { usePair, useUserCard } from "@/lib/live";
-import ShareDrawer from "@/components/ShareDrawer";
-import { Share2 } from "lucide-react";
+import TellFriends from "@/components/TellFriends";
 
 export default function Me() {
   const { user } = useAuth();
@@ -113,7 +113,12 @@ export default function Me() {
   return (
     <Page map={{ state: "waiting", self: c.selfGeo, twin: c.twinGeo }}>
       <section className="flex min-h-[55dvh] flex-col justify-end pb-6">
-        <p className="font-mono text-sm font-semibold text-primary">Card locked · waiting</p>
+        <p className="flex items-center gap-2 font-mono text-sm font-semibold text-primary">
+          Card locked
+          <Badge variant="outline" className="rounded-full border-primary text-primary">
+            waiting
+          </Badge>
+        </p>
         <h1 className="mt-3 text-4xl leading-tight font-black text-balance">
           Your twin in {c.twinGeo.name} hasn't shown up yet.
         </h1>
@@ -121,28 +126,20 @@ export default function Me() {
           You can leave this page. Your chat opens as soon as they lock in a matching card.
         </p>
         {pair.data && (
-          <Button
-            size="lg"
-            className="mt-6 h-12 rounded-full font-bold"
-            onClick={() => setSharing(true)}
-          >
-            <Share2 /> Tell your friends
-          </Button>
+          <TellFriends
+            className="mt-6"
+            open={sharing}
+            onOpenChange={setSharing}
+            poster={{
+              twinCity: c.twinGeo.name,
+              twinCountry: c.twinGeo.cc,
+              artistA: pair.data.artistA,
+              artistB: pair.data.artistB,
+              listeningDecade: pair.data.listeningDecade,
+            }}
+          />
         )}
       </section>
-      {pair.data && (
-        <ShareDrawer
-          open={sharing}
-          onOpenChange={setSharing}
-          poster={{
-            twinCity: c.twinGeo.name,
-            twinCountry: c.twinGeo.cc,
-            artistA: pair.data.artistA,
-            artistB: pair.data.artistB,
-            listeningDecade: pair.data.listeningDecade,
-          }}
-        />
-      )}
 
       <div className="grid gap-4">
         <NameSettings uid={uid} card={c} />

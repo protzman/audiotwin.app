@@ -53,6 +53,7 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
     const route = a && b ? greatCirclePoints(coordinate(a), coordinate(b), 129) : [];
     let width = 0;
     let height = 0;
+    let headerBottom = 0;
     let frame = 0;
     let elapsed = 0;
     let previous: number | undefined;
@@ -83,7 +84,8 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
         // Big globe (wider than the screen, like desktop) whose top half shows above the text.
         // Keep in sync with the landing page's top padding.
         const d = Math.min(width * 1.25, height * 0.7);
-        const top = 56;
+        // Just below the sticky header (its height includes the phone's safe area).
+        const top = Math.max(56, headerBottom + 8);
         projection.fitExtent(
           [
             [(width - d) / 2, top],
@@ -157,10 +159,11 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
             g.addColorStop(1, "rgba(181, 255, 63, 0)");
             return g;
           };
-          ctx.lineWidth = 4;
-          ctx.strokeStyle = ring(0.12);
-          ctx.shadowColor = "rgba(181, 255, 63, 0.5)";
-          ctx.shadowBlur = 14;
+          // Halo like the header Tip button's: a blurred copy of the light, about half strength.
+          ctx.lineWidth = 6;
+          ctx.strokeStyle = ring(0.4);
+          ctx.shadowColor = "#b5ff3f";
+          ctx.shadowBlur = 22;
           outline();
           ctx.shadowBlur = 0;
           ctx.lineWidth = 1;
@@ -307,6 +310,7 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
     function resize() {
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
+      headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
       width = rect.width;
       height = rect.height;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);

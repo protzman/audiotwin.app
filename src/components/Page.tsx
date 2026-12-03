@@ -1,14 +1,11 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { Share2 } from "lucide-react";
 import { useStageMap, type StageMap } from "@/components/map/MapStage";
 import TipLink from "@/components/TipLink";
-import { Button } from "@/components/ui/button";
 import AccountButton from "@/components/AccountButton";
 import Logo from "@/components/Logo";
 import { cn } from "@/lib/utils";
 import { openConsentSettings } from "@/lib/consent";
-import { shareSite } from "@/lib/share";
 import { useAppHeight } from "@/lib/useAppHeight";
 
 /** Shared page shell: header, footer; describes what the persistent background globe shows. */
@@ -76,13 +73,6 @@ export default function Page({
 
       {!bare && (
         <footer className="px-5 pt-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-xs text-muted-foreground">
-          <Button
-            type="button"
-            onClick={() => void shareSite()}
-            className="mb-5 h-11 rounded-full px-6 font-bold"
-          >
-            <Share2 aria-hidden="true" /> Share AudioTwin
-          </Button>
           <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2">
             <Link to="/faq" className="hover:text-foreground">
               FAQ
