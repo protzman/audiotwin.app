@@ -1,7 +1,7 @@
 /**
  * A write batch sent through Firestore's REST API instead of the SDK's stream.
  *
- * Why: lock-in probes 20-35 pair slots with writes the rules reject. The SDK closes and reopens
+ * Why: lock-in probes several pair slots with writes the rules reject. The SDK closes and reopens
  * its write stream after every rejected write, so those probes ran one reconnect at a time
  * (~9 s on a phone). Plain HTTPS requests run in parallel and a rejection costs nothing extra.
  * Same interface as the SDK's WriteBatch subset submit.ts uses, so the matching logic is shared.

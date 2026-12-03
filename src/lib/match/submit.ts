@@ -6,7 +6,7 @@ import {
   type DocumentReference,
   type Firestore,
 } from "firebase/firestore";
-import { computePairKey, pairDocId } from "./pairKey";
+import { ageHashes, computePairKey, computeV6Key, pairDocId } from "./pairKey";
 import { cardInputSchema, citySchema, type CardInput } from "./schema";
 import type { UserDoc } from "./types";
 
@@ -21,17 +21,6 @@ function isRuleRejection(e: unknown) {
     : typeof e === "object" && e !== null && REJECTED.has(String((e as { code?: unknown }).code));
 }
 
-/**
- * Lock in the user's card and pair them. The Firestore rules decide what is allowed.
- * Both twins hash the same details into the same key, and each key is one pair row. Joining
- * and creating are sent at once; the rules let at most one through:
- *  - join succeeds if my twin is already waiting there (cities within ~100 km)   → role "B"
- *  - create succeeds if the row is empty                                          → role "A"
- *  - if my twin created it at the same moment, join again                         → role "B"
- *  - otherwise the row belongs to someone else                                    → role "conflict"
- * Every write needs users/{uid} not to exist, so a card can never be resubmitted: with a card
- * already there, every write is rejected and this throws.
- */
 /** The part of a write batch submitCard needs: the SDK's writeBatch, or restBatch in the app. */
 type Batch = {
   set(ref: DocumentReference, data: Record<string, unknown>): unknown;
@@ -39,6 +28,18 @@ type Batch = {
   commit(): Promise<void>;
 };
 
+/**
+ * Lock in the user's card and pair them. The Firestore rules decide what is allowed: both twins
+ * hash the same key (artists, decade, the pair of star signs), and the rules check the rest
+ * privately (ages within ±1 as hashes, cities within ~100 km both ways). See docs/matching-v6.md.
+ *  1. One parallel round: join a waiting v6 twin in any of the key's five slots, or a still-live
+ *     v5 card on its exact legacy key                                                → role "B"
+ *  2. Otherwise create my card in slot 0                                             → role "A"
+ *  3. Slot 0 taken: my twin may have created it a moment ago, so try joining again, then
+ *     move on to the next slot; all five taken by others                             → "conflict"
+ * Every write needs users/{uid} not to exist, so at most one of the parallel joins commits and a
+ * card can never be resubmitted. Writes go through restBatch in the app: rejections cost nothing.
+ */
 export async function submitCard(
   db: Firestore,
   uid: string,
@@ -47,21 +48,26 @@ export async function submitCard(
 ): Promise<SubmitOutcome> {
   const input = cardInputSchema.parse(raw);
   const userRef = doc(db, "users", uid);
-
-  const id = pairDocId(await computePairKey(input));
+  const [key, legacyId] = await Promise.all([
+    computeV6Key(input),
+    computePairKey(input).then(pairDocId),
+  ]);
+  const { selfAgeH, twinAgeHs } = await ageHashes(key, input.selfAge, input.twinAge);
   const selfGeo = citySchema.parse(input.selfCity);
   const twinGeo = citySchema.parse(input.twinCity);
+  const idFor = (slot: number) => `${key}-${slot}`;
 
-  const card = (pairKey: string, role: UserDoc["role"]) => ({
+  const card = (pairKey: string, role: UserDoc["role"], legacy = false) => ({
     pairKey,
     role,
     selfGeo,
     twinGeo,
     revealName: false,
     createdAt: serverTimestamp(),
+    ...(!legacy && { v: 6, selfAgeH, twinAgeHs }),
   });
 
-  /** Run a write: true if it committed, false if the rules rejected it. */
+  /** Run a write: false means the rules rejected it, while transport failures still escape. */
   const attempt = async (write: () => Promise<void>): Promise<boolean> => {
     try {
       await write();
@@ -72,10 +78,10 @@ export async function submitCard(
     }
   };
 
-  const join = () =>
+  const join = (id: string, legacy = false) =>
     attempt(async () => {
       const b = newBatch();
-      b.set(userRef, card(id, "B"));
+      b.set(userRef, card(id, "B", legacy));
       b.update(doc(db, "pairs", id), {
         memberB: uid,
         status: "active",
@@ -84,11 +90,14 @@ export async function submitCard(
       await b.commit();
     });
 
-  const create = () =>
+  const create = (id: string) =>
     attempt(async () => {
       const b = newBatch();
       b.set(userRef, card(id, "A"));
       b.set(doc(db, "pairs", id), {
+        v: 6,
+        aSelfAgeH: selfAgeH,
+        aTwinAgeHs: twinAgeHs,
         memberA: uid,
         memberB: null,
         aSelfGeo: selfGeo,
@@ -104,16 +113,32 @@ export async function submitCard(
       await b.commit();
     });
 
-  // Join and create go out together. The rules let at most one succeed: both need me to have
-  // no card yet, joining needs a waiting row and creating needs an empty one.
-  const [joined, created] = await Promise.all([join(), create()]);
-  if (joined) return { role: "B", pairKey: id };
-  if (created) return { role: "A", pairKey: id };
-  // Both bounced: my twin created the row at the same moment, so it wasn't there to join yet.
-  if (await join()) return { role: "B", pairKey: id };
+  // Blindly join any exact v5 pair while all five v6 slots are probed in parallel.
+  const firstJoins = await Promise.all([
+    join(legacyId, true),
+    ...Array.from({ length: 5 }, (_, slot) => join(idFor(slot))),
+  ]);
+  const joinedAt = firstJoins.findIndex(Boolean);
+  if (joinedAt === 0) return { role: "B", pairKey: legacyId };
+  if (joinedAt > 0) return { role: "B", pairKey: idFor(joinedAt - 1) };
 
+  if (await create(idFor(0))) return { role: "A", pairKey: idFor(0) };
+
+  // Slot 0 may have appeared between the parallel join probes and the first create attempt.
+  const retryJoins = await Promise.all(Array.from({ length: 5 }, (_, slot) => join(idFor(slot))));
+  const retryAt = retryJoins.findIndex(Boolean);
+  if (retryAt >= 0) return { role: "B", pairKey: idFor(retryAt) };
+
+  for (let slot = 1; slot < 5; slot++) {
+    if (await create(idFor(slot))) return { role: "A", pairKey: idFor(slot) };
+    const joins = await Promise.all(Array.from({ length: 5 }, (_, index) => join(idFor(index))));
+    const joined = joins.findIndex(Boolean);
+    if (joined >= 0) return { role: "B", pairKey: idFor(joined) };
+  }
+
+  const conflictId = idFor(0);
   const b = newBatch();
-  b.set(userRef, card(id, "conflict"));
+  b.set(userRef, card(conflictId, "conflict"));
   await b.commit();
-  return { role: "conflict", pairKey: id };
+  return { role: "conflict", pairKey: conflictId };
 }

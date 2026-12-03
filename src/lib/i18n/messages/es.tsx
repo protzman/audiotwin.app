@@ -180,6 +180,8 @@ const es: Messages = {
       "Usa la edad que tenías el 2 de diciembre, aunque hayas cumplido años después. Nunca se guarda.",
     yourAge: "Tu edad el 2 de dic.",
     yourSign: "Tu signo",
+    spotifyBirthdayHint:
+      "Si tu cuenta de Spotify tiene otra fecha de nacimiento, usa la de Spotify.",
     tooYoung: (min: number) =>
       `Lo sentimos, necesitas tener al menos ${min} años para usar AudioTwin.`,
     yourCity: "Tu ciudad",

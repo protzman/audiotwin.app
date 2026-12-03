@@ -4,7 +4,7 @@
  * `import.meta.env.DEV` is false in production builds, so all of this is dead code there.
  */
 import { Timestamp } from "firebase/firestore";
-import { computePairKey } from "./match/pairKey";
+import { computeV6Key } from "./match/pairKey";
 import { citySchema, type CardInput } from "./match/schema";
 import type { MessageDoc, PairDoc, UserDoc } from "./match/types";
 
@@ -94,7 +94,7 @@ export function previewUpdate(path: string, patch: Record<string, unknown>) {
 let joinTimer: ReturnType<typeof setTimeout> | undefined;
 
 export async function previewSubmit(input: CardInput) {
-  const pairKey = `${await computePairKey(input)}-0`;
+  const pairKey = `${await computeV6Key(input)}-0`;
   const now = Timestamp.now();
   const selfGeo = citySchema.parse(input.selfCity);
   const twinGeo = citySchema.parse(input.twinCity);

@@ -3,13 +3,19 @@
 Find the stranger Spotify Wrapped 2026 called your "Audio Twin", then chat with them.
 Vite+ · React · TypeScript · Zod · shadcn/ui · Firebase (Auth, Firestore, Hosting, Analytics) · AdSense.
 
-## How matching works (no backend)
+## How matching works
 
-Both twins compute the same `pairKey = sha256(shared slide fields + sorted country pair)` on their phones
-(`src/lib/match/`). Pairs live in numbered slots `pairs/{key}-0..4`. `firestore.rules` lets at most two
-people claim a pair, requires mirrored cities within ~100 km (Spotify may label you by a nearby big city),
-locks each account to one card forever, and limits reads of the pair/chat to its two members.
-Field roles live in `src/lib/match/fields.ts`. Adjust them once real screenshots are in.
+No backend: both twins hash the same key on their phones (the two artists, the listening decade and the
+pair of star signs), and pairs live in private slots `pairs/{key}-0..4`. `firestore.rules` is the matching
+engine: it checks ages within ±1 (both stored only as hashes) and cities within ~100 km both ways, lets
+at most two people claim a pair, locks each account to one card, and limits reads to the two members.
+The full contract (v6) is in [docs/matching-v6.md](docs/matching-v6.md).
+
+### Matching versions / v5 sunset
+
+v5 cards are still matched through a legacy exact-key join for backwards compatibility. Later, we may
+force v5 card holders to re-enter by moving `ONE_ROW_LIVE_MS`, dropping the legacy join, and removing
+the v5 rules. Ideally, we will send a re-entry email first, once match emails exist.
 
 ## Develop
 

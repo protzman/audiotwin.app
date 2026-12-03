@@ -347,6 +347,7 @@ export default function Submit() {
             onChange={(v) => set("selfStarSign", v)}
           />
         </div>
+        <p className="-mt-3 text-xs text-muted-foreground">{t.submit.spotifyBirthdayHint}</p>
         {tooYoung && (
           <p role="alert" className="text-sm text-destructive">
             {t.submit.tooYoung(minimumAge(draft.selfCity!.cc))}

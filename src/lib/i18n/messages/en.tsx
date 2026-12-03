@@ -179,6 +179,8 @@ const en = {
     ageHint: "Use your age on Dec 2, even if you've had a birthday since. Never stored.",
     yourAge: "Your age on Dec 2",
     yourSign: "Your star sign",
+    spotifyBirthdayHint:
+      "If your Spotify account has a different birthday than your real one, use Spotify's.",
     tooYoung: (min: number) => `Sorry, you need to be at least ${min} to use AudioTwin.`,
     yourCity: "Your city",
     yourCityPlaceholder: "Where are you?",

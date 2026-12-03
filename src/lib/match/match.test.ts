@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vite-plus/test";
 import { normalizeText } from "./normalize";
-import { canonicalPairString, computePairKey, isNear } from "./pairKey";
+import {
+  ageHashes,
+  canonicalPairString,
+  canonicalV6String,
+  computePairKey,
+  computeV6Key,
+  isNear,
+  nearDist,
+} from "./pairKey";
 import { cardInputSchema, type City } from "./schema";
 
 const austin: City = { id: 4671654, name: "Austin", cc: "US", lat: 30.27, lng: -97.74 };
@@ -112,6 +120,57 @@ describe("pair key", () => {
   });
 });
 
+describe("v6 pair key", () => {
+  it("is identical for mirrored twins with swapped artists and case or accents changed", async () => {
+    const a = await computeV6Key({
+      ...shared,
+      artistA: "Beyoncé",
+      artistB: "The Weeknd",
+      selfStarSign: "leo",
+      twinStarSign: "scorpio",
+      selfCity: austin,
+      twinCity: lisbon,
+    });
+    const b = await computeV6Key({
+      ...shared,
+      artistA: "the WEEKND",
+      artistB: "BEYONCE",
+      selfStarSign: "scorpio",
+      twinStarSign: "leo",
+      selfAge: 31,
+      twinAge: 29,
+      selfCity: lisbon,
+      twinCity: austin,
+    });
+    expect(a).toBe(b);
+    expect(
+      canonicalV6String({
+        ...shared,
+        artistA: "Beyoncé",
+        artistB: "The Weeknd",
+        selfStarSign: "leo",
+        twinStarSign: "scorpio",
+        selfCity: austin,
+        twinCity: lisbon,
+      }),
+    ).toBe("audiotwin-v6|beyonce|weeknd|20|leo|scorpio");
+  });
+
+  it("changes when either star sign changes", async () => {
+    const base = await computeV6Key({ ...shared, selfCity: austin, twinCity: lisbon });
+    expect(
+      await computeV6Key({ ...shared, twinStarSign: "aries", selfCity: austin, twinCity: lisbon }),
+    ).not.toBe(base);
+  });
+
+  it("hashes ages with a symmetric one year tolerance", async () => {
+    const key = await computeV6Key({ ...shared, selfCity: austin, twinCity: lisbon });
+    const { selfAgeH, twinAgeHs } = await ageHashes(key, 30, 31);
+    expect(twinAgeHs).toContain(selfAgeH);
+    expect((await ageHashes(key, 30, 32)).twinAgeHs).not.toContain(selfAgeH);
+  });
+});
+
 describe("isNear (keep in sync with near() in firestore.rules)", () => {
   it("treats a suburb and its big city as the same place", () => {
     expect(isNear(fallsChurch, washington)).toBe(true);
@@ -124,6 +183,16 @@ describe("isNear (keep in sync with near() in firestore.rules)", () => {
     expect(isNear(washington, richmond)).toBe(false); // ~150 km
     expect(isNear(ghent, lille)).toBe(false); // close, but another country
     expect(isNear(austin, lisbon)).toBe(false);
+  });
+});
+
+describe("nearDist (v6 cross-border proximity)", () => {
+  it("allows nearby cities across a border", () => {
+    expect(nearDist(ghent, lille)).toBe(true);
+    expect(isNear(ghent, lille)).toBe(false);
+  });
+  it("rejects cities roughly 200 km apart", () => {
+    expect(nearDist(ghent, { ...lille, lat: 52.85, lng: 2.35 })).toBe(false);
   });
 });
 

@@ -4,7 +4,8 @@ rules_version = '2';
 // Invariants:
 //  - Each account creates exactly one users/{uid} card, in the same batch as creating or
 //    joining its pair (or as a "conflict" card). Cards are never edited (except name/reveal); they can only be deleted outright ("Delete my data").
-//  - A pair has at most two members. The joiner's cities must mirror the creator's.
+//  - A pair has at most two members. v5 joins mirror cities in the same country; v6 joins allow
+//    cities within roughly 100 km across borders and ages within one year in both directions.
 //  - Only the two members can read a pair, its messages, or each other's card.
 service cloud.firestore {
   match /databases/{db}/documents {
@@ -34,6 +35,21 @@ service cloud.firestore {
       let lngTol = math.abs(a.lat) <= 50 ? 1.3 : 2.6;
       return a.cc == b.cc && dLat <= 1.0 && dLng <= lngTol;
     }
+    // Keep identical to nearDist() in src/lib/match/pairKey.ts.
+    function nearDist(a, b) {
+      let dLat = math.abs(a.lat - b.lat);
+      let dLngRaw = math.abs(a.lng - b.lng);
+      let dLng = dLngRaw > 180 ? 360 - dLngRaw : dLngRaw;
+      let lngTol = math.abs(a.lat) <= 50 ? 1.3 : 2.6;
+      return dLat <= 1.0 && dLng <= lngTol;
+    }
+    function validAgeHash(h) { return h is string && h.matches('^[0-9a-f]{64}$'); }
+    function validAgeHashes(hs) {
+      return hs is list && hs.size() >= 1 && hs.size() <= 3
+        && validAgeHash(hs[0])
+        && (hs.size() < 2 || validAgeHash(hs[1]))
+        && (hs.size() < 3 || validAgeHash(hs[2]));
+    }
     function validPairId(k) { return k is string && k.matches('^[0-9a-f]{64}-[0-4]$'); }
 
     // A display name may only be stored while it's revealed, so a twin can never read a hidden name.
@@ -50,11 +66,16 @@ service cloud.firestore {
       function validCardShape() {
         let d = card();
         return d.keys().hasAll(['pairKey', 'role', 'selfGeo', 'twinGeo', 'revealName', 'createdAt'])
-          && d.keys().hasOnly(['pairKey', 'role', 'selfGeo', 'twinGeo', 'revealName', 'createdAt', 'displayName'])
+          && d.keys().hasOnly(['pairKey', 'role', 'selfGeo', 'twinGeo', 'revealName', 'createdAt',
+                               'displayName', 'v', 'selfAgeH', 'twinAgeHs'])
           && validPairId(d.pairKey)
           && validGeo(d.selfGeo) && validGeo(d.twinGeo)
           && d.revealName is bool && validName(d)
-          && d.createdAt == request.time;
+          && d.createdAt == request.time
+          // v6 age hashes travel together; legacy cards have none of these fields.
+          && ((('v' in d) && ('selfAgeH' in d) && ('twinAgeHs' in d)
+                && d.v == 6 && validAgeHash(d.selfAgeH) && validAgeHashes(d.twinAgeHs))
+              || (!('v' in d) && !('selfAgeH' in d) && !('twinAgeHs' in d)));
       }
 
       // The role must be backed by the pair write in the same batch.
@@ -110,15 +131,19 @@ service cloud.firestore {
         let d = request.resource.data;
         let u = getAfter(userPath(me())).data;
         return d.keys().hasAll(['memberA', 'memberB', 'aSelfGeo', 'aTwinGeo', 'artistA', 'artistB',
-                                'listeningDecade', 'topGenre', 'status', 'createdAt', 'joinedAt'])
+                                'listeningDecade', 'topGenre', 'status', 'createdAt', 'joinedAt',
+                                'v', 'aSelfAgeH', 'aTwinAgeHs'])
           && d.keys().hasOnly(['memberA', 'memberB', 'aSelfGeo', 'aTwinGeo', 'artistA', 'artistB',
-                               'listeningDecade', 'topGenre', 'status', 'createdAt', 'joinedAt'])
+                               'listeningDecade', 'topGenre', 'status', 'createdAt', 'joinedAt',
+                               'v', 'aSelfAgeH', 'aTwinAgeHs'])
+          && d.v == 6 && validAgeHash(d.aSelfAgeH) && validAgeHashes(d.aTwinAgeHs)
           && d.memberA == me() && d.memberB == null
           && d.status == 'waiting' && d.createdAt == request.time && d.joinedAt == null
           && sharedFieldsValid(d)
           // card is created in this same batch, as role A, for this key, with the same cities
           && !exists(userPath(me()))
           && u.pairKey == pairKey && u.role == 'A'
+          && u.v == 6 && d.aSelfAgeH == u.selfAgeH && d.aTwinAgeHs == u.twinAgeHs
           && d.aSelfGeo == u.selfGeo && d.aTwinGeo == u.twinGeo;
       }
 
@@ -135,6 +160,20 @@ service cloud.firestore {
           && near(u.selfGeo, r.aTwinGeo) && near(u.twinGeo, r.aSelfGeo);
       }
 
+      function isV6Join() {
+        let d = request.resource.data;
+        let r = resource.data;
+        let u = getAfter(userPath(me())).data;
+        return ('v' in r) && r.v == 6 && r.memberB == null && r.memberA != me() && r.status == 'waiting'
+          && d.diff(r).affectedKeys().hasOnly(['memberB', 'status', 'joinedAt'])
+          && d.memberB == me() && d.status == 'active' && d.joinedAt == request.time
+          && !exists(userPath(me()))
+          && u.pairKey == pairKey && u.role == 'B' && u.v == 6
+          && u.selfAgeH in r.aTwinAgeHs && r.aSelfAgeH in u.twinAgeHs
+          // v6 drops the country check while keeping the same distance tolerances.
+          && nearDist(u.selfGeo, r.aTwinGeo) && nearDist(u.twinGeo, r.aSelfGeo);
+      }
+
       function isBlock() {
         let d = request.resource.data;
         return isMember(resource.data) && resource.data.status != 'blocked'
@@ -145,7 +184,8 @@ service cloud.firestore {
       allow get: if isMember(resource.data);
       allow list: if false;
       allow create: if signedIn() && validCreate();
-      allow update: if signedIn() && (isJoin() || isBlock());
+      allow update: if signedIn()
+        && ((!('v' in resource.data) && isJoin()) || isV6Join() || isBlock());
       // A waiting pair (nobody joined yet) is removed when its creator deletes their data.
       allow delete: if signedIn() && resource.data.memberA == me() && resource.data.memberB == null;
 

@@ -5,10 +5,13 @@ import type { City } from "./schema";
 // one card per user, creates only into empty pair rows, joins only into waiting pairs whose
 // creator is my mirror (cities near each other). Batches are atomic.
 const store = new Map<string, Record<string, unknown>>();
-let denyNextJoin = 0;
+let beforeCreate: (() => Promise<void>) | undefined;
+let commitRound = 0;
+let scheduledRound = false;
+const rounds = new Set<number>();
 
 vi.mock("firebase/firestore", async () => {
-  const { isNear } = await import("./pairKey");
+  const { isNear, nearDist } = await import("./pairKey");
   class FirestoreError extends Error {
     code: string;
     constructor(code: string) {
@@ -36,6 +39,21 @@ vi.mock("firebase/firestore", async () => {
         update: (ref: { path: string }, data: Record<string, unknown>) =>
           writes.push({ path: ref.path, data, op: "update" }),
         async commit() {
+          const round = commitRound;
+          rounds.add(round);
+          if (!scheduledRound) {
+            scheduledRound = true;
+            queueMicrotask(() => {
+              commitRound++;
+              scheduledRound = false;
+            });
+          }
+          await Promise.resolve();
+          if (writes.some((w) => w.op === "set" && w.path.startsWith("pairs/")) && beforeCreate) {
+            const hook = beforeCreate;
+            beforeCreate = undefined;
+            await hook();
+          }
           const next = new Map(store);
           for (const w of writes) {
             const cur = next.get(w.path);
@@ -44,15 +62,30 @@ vi.mock("firebase/firestore", async () => {
             } else if (w.op === "set") {
               if (cur) deny(); // slot taken
             } else {
-              if (denyNextJoin > 0) {
-                denyNextJoin--;
-                deny();
-              }
               if (!cur) throw new FirestoreError("not-found");
               const card = writes.find((x) => x.path.startsWith("users/"))!.data;
-              if (cur.memberB !== null) deny();
-              if (!isNear(card.selfGeo as City, cur.aTwinGeo as City)) deny();
-              if (!isNear(card.twinGeo as City, cur.aSelfGeo as City)) deny();
+              if (cur.memberB !== null || cur.status !== "waiting") deny();
+              if (cur.v === 6) {
+                if (card.v !== 6) deny();
+                const { selfAgeH, twinAgeHs } = card as { selfAgeH: string; twinAgeHs: string[] };
+                const { aSelfAgeH, aTwinAgeHs } = cur as {
+                  aSelfAgeH: string;
+                  aTwinAgeHs: string[];
+                };
+                if (!aTwinAgeHs.includes(selfAgeH) || !twinAgeHs.includes(aSelfAgeH)) deny();
+                if (!nearDist(card.selfGeo as City, cur.aTwinGeo as City)) deny();
+                if (!nearDist(card.twinGeo as City, cur.aSelfGeo as City)) deny();
+              } else {
+                if (card.v === 6) {
+                  // Legacy joins retain today's exact city and age behavior.
+                  if (!isNear(card.selfGeo as City, cur.aTwinGeo as City)) deny();
+                  if (!isNear(card.twinGeo as City, cur.aSelfGeo as City)) deny();
+                  if (card.selfGeo === undefined) deny();
+                } else {
+                  if (!isNear(card.selfGeo as City, cur.aTwinGeo as City)) deny();
+                  if (!isNear(card.twinGeo as City, cur.aSelfGeo as City)) deny();
+                }
+              }
             }
             next.set(w.path, w.op === "update" ? { ...cur, ...w.data } : w.data);
           }
@@ -72,6 +105,7 @@ const seattle: City = { id: 5809844, name: "Seattle", cc: "US", lat: 47.61, lng:
 const ghent: City = { id: 2797656, name: "Gent", cc: "BE", lat: 51.05, lng: 3.72 };
 const antwerp: City = { id: 2803138, name: "Antwerpen", cc: "BE", lat: 51.22, lng: 4.4 };
 const liege: City = { id: 2792413, name: "Liège", cc: "BE", lat: 50.63, lng: 5.57 };
+const lille: City = { id: 2998324, name: "Lille", cc: "FR", lat: 50.63, lng: 3.06 };
 
 // Same age/sign on both sides keeps the city-focused tests simple; mirroring is tested separately.
 const shared = {
@@ -93,7 +127,10 @@ const db = {} as never;
 describe("submitCard", () => {
   beforeEach(() => {
     store.clear();
-    denyNextJoin = 0;
+    beforeCreate = undefined;
+    commitRound = 0;
+    scheduledRound = false;
+    rounds.clear();
   });
 
   it("first person creates the pair row and waits as A", async () => {
@@ -122,16 +159,28 @@ describe("submitCard", () => {
     expect(b).toMatchObject({ role: "B", pairKey: a.pairKey });
   });
 
-  it("needs the exact ages: one year off is a different row", async () => {
+  it("matches v6 twins whose age differs by one year", async () => {
     await submitCard(db, "me", me);
-    expect((await submitCard(db, "t1", { ...twin, selfAge: twin.selfAge + 1 })).role).toBe("A");
-    expect((await submitCard(db, "t2", { ...twin, selfAge: twin.selfAge - 1 })).role).toBe("A");
+    expect(await submitCard(db, "t1", { ...twin, selfAge: twin.selfAge + 1 })).toMatchObject({
+      role: "B",
+    });
   });
 
-  it("creates the pair row under the exact key", async () => {
-    const { computePairKey } = await import("./pairKey");
+  it("does not match ages that differ by two", async () => {
+    await submitCard(db, "me", me);
+    expect((await submitCard(db, "t1", { ...twin, selfAge: twin.selfAge + 2 })).role).toBe("A");
+  });
+
+  it("matches nearby twins across a country border", async () => {
+    await submitCard(db, "me", me);
+    const borderTwin = { ...twin, selfCity: lille };
+    expect((await submitCard(db, "t1", borderTwin)).role).toBe("B");
+  });
+
+  it("creates the pair row under the v6 key", async () => {
+    const { computeV6Key } = await import("./pairKey");
     const r = await submitCard(db, "me", me);
-    expect(r.pairKey).toBe(`${await computePairKey(me)}-0`);
+    expect(r.pairKey).toBe(`${await computeV6Key(me)}-0`);
   });
 
   it("works in either order", async () => {
@@ -141,11 +190,12 @@ describe("submitCard", () => {
     expect(a).toMatchObject({ role: "B", pairKey: b.pairKey });
   });
 
-  it("a different pair with identical details gets the seat-taken card", async () => {
+  it("an occupied non-matching slot 0 falls back to slot 1", async () => {
     await submitCard(db, "me", me);
-    // Seattle ↔ Antwerp: same shared fields, same countries, different cities. One row per key.
+    // Same key, but outside the proximity bounds of the waiting card.
     const other = await submitCard(db, "s", { ...shared, selfCity: seattle, twinCity: antwerp });
-    expect(other.role).toBe("conflict");
+    expect(other).toMatchObject({ role: "A" });
+    expect(other.pairKey.endsWith("-1")).toBe(true);
     // My real twin still finds my card.
     const myTwin = await submitCard(db, "twin", twin);
     expect(myTwin.role).toBe("B");
@@ -155,17 +205,40 @@ describe("submitCard", () => {
   it("does not match cities that are too far apart", async () => {
     const mine = await submitCard(db, "me", me);
     const far = await submitCard(db, "x", { ...shared, selfCity: liege, twinCity: seattle });
-    expect(far.role).toBe("conflict");
+    expect(far).toMatchObject({ role: "A" });
+    expect(far.pairKey.endsWith("-1")).toBe(true);
     expect(store.get(`pairs/${mine.pairKey}`)).toMatchObject({ memberA: "me", memberB: null });
   });
 
-  it("a third look-alike after the pair is full gets the seat-taken card", async () => {
+  it("a third look-alike after slot 0 is full uses slot 1", async () => {
     const a = await submitCard(db, "me", me);
     await submitCard(db, "twin", twin);
     const c = await submitCard(db, "copycat", twin);
-    expect(c.role).toBe("conflict");
+    expect(c).toMatchObject({ role: "A" });
+    expect(c.pairKey.endsWith("-1")).toBe(true);
     expect(store.get(`pairs/${a.pairKey}`)).toMatchObject({ memberA: "me", memberB: "twin" });
-    expect(store.get("users/copycat")).toMatchObject({ role: "conflict" });
+    expect(store.get("users/copycat")).toMatchObject({ role: "A" });
+  });
+
+  it("writes the conflict card on slot 0 when all five slots are occupied", async () => {
+    const { ageHashes, computeV6Key } = await import("./pairKey");
+    const key = await computeV6Key(me);
+    const hashes = await ageHashes(key, 40, 50);
+    for (let slot = 0; slot < 5; slot++) {
+      store.set(`pairs/${key}-${slot}`, {
+        v: 6,
+        aSelfAgeH: hashes.selfAgeH,
+        aTwinAgeHs: hashes.twinAgeHs,
+        memberA: `other-${slot}`,
+        memberB: null,
+        aSelfGeo: seattle,
+        aTwinGeo: antwerp,
+        status: "waiting",
+      });
+    }
+    const result = await submitCard(db, "me", me);
+    expect(result).toMatchObject({ role: "conflict", pairKey: `${key}-0` });
+    expect(store.get("users/me")).toMatchObject({ role: "conflict", pairKey: `${key}-0` });
   });
 
   it("refuses a second card and leaves the first one alone", async () => {
@@ -174,11 +247,56 @@ describe("submitCard", () => {
     expect(store.get("users/me")).toMatchObject({ role: "A", pairKey: first.pairKey });
   });
 
-  it("retries the join after losing a create race to the twin", async () => {
+  it("joins when the twin creates slot 0 between the join and create rounds", async () => {
+    const { computeV6Key, ageHashes } = await import("./pairKey");
+    beforeCreate = async () => {
+      const key = await computeV6Key(me);
+      const ageH = await ageHashes(key, twin.selfAge, twin.twinAge);
+      store.set(`pairs/${key}-0`, {
+        v: 6,
+        aSelfAgeH: ageH.selfAgeH,
+        aTwinAgeHs: ageH.twinAgeHs,
+        memberA: "twin",
+        memberB: null,
+        aSelfGeo: twin.selfCity,
+        aTwinGeo: twin.twinCity,
+        status: "waiting",
+      });
+      store.set("users/twin", {
+        v: 6,
+        selfAgeH: ageH.selfAgeH,
+        twinAgeHs: ageH.twinAgeHs,
+        pairKey: `${key}-0`,
+        role: "A",
+        selfGeo: twin.selfCity,
+        twinGeo: twin.twinCity,
+      });
+    };
+    const b = await submitCard(db, "me", me);
+    expect(b).toMatchObject({ role: "B", pairKey: expect.stringMatching(/-0$/) });
+  });
+
+  it("joins a legacy v5 waiting pair", async () => {
+    const { computePairKey, pairDocId } = await import("./pairKey");
+    const id = pairDocId(await computePairKey(me));
+    store.set(`pairs/${id}`, {
+      memberA: "legacy",
+      memberB: null,
+      aSelfGeo: twin.selfCity,
+      aTwinGeo: twin.twinCity,
+      status: "waiting",
+    });
+    expect(await submitCard(db, "me", me)).toMatchObject({ role: "B", pairKey: id });
+    expect("v" in store.get("users/me")!).toBe(false);
+  });
+
+  it("uses two commit rounds for a fresh create and one for a join", async () => {
     await submitCard(db, "me", me);
-    denyNextJoin = 1; // twin's first join attempt bounces (e.g. my pair wasn't visible yet)
-    const b = await submitCard(db, "twin", twin);
-    expect(b.role).toBe("B");
+    expect(rounds.size).toBe(2);
+    rounds.clear();
+    commitRound = 0;
+    await submitCard(db, "twin", twin);
+    expect(rounds.size).toBe(1);
   });
 
   it("strips extra city fields and never stores the display name at submit", async () => {

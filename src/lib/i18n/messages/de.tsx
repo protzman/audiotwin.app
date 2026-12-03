@@ -181,6 +181,7 @@ const de: Messages = {
       "Gib dein Alter am 2. Dezember an, auch wenn du seitdem Geburtstag hattest. Wird nie gespeichert.",
     yourAge: "Dein Alter am 2.12.",
     yourSign: "Dein Sternzeichen",
+    spotifyBirthdayHint: "Hat dein Spotify-Konto ein anderes Geburtsdatum, nimm das von Spotify.",
     tooYoung: (min: number) => `Sorry, du musst mindestens ${min} sein, um AudioTwin zu nutzen.`,
     yourCity: "Deine Stadt",
     yourCityPlaceholder: "Wo bist du?",

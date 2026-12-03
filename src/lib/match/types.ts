@@ -3,6 +3,9 @@ import type { City } from "./schema";
 
 /** users/{uid}: one per account, created once, never deleted. */
 export type UserDoc = {
+  v?: 6;
+  selfAgeH?: string;
+  twinAgeHs?: string[];
   pairKey: string;
   role: "A" | "B" | "conflict";
   selfGeo: City;
@@ -15,6 +18,9 @@ export type UserDoc = {
 
 /** pairs/{pairKey}: the twin pair and chat room. Readable only by its two members. */
 export type PairDoc = {
+  v?: 6;
+  aSelfAgeH?: string;
+  aTwinAgeHs?: string[];
   memberA: string;
   memberB: string | null;
   aSelfGeo: City;

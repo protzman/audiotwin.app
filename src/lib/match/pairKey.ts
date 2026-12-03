@@ -1,4 +1,4 @@
-import { NEAR, PAIR_KEY_VERSION, SHARED_FIELDS } from "./fields";
+import { NEAR, PAIR_KEY_VERSION, PAIR_KEY_VERSION_V6, SHARED_FIELDS } from "./fields";
 import { normalizeText } from "./normalize";
 import type { CardInput, City } from "./schema";
 
@@ -16,7 +16,7 @@ type KeyInput = Pick<
 > & { topGenre?: string }; // accepted but not hashed
 
 /**
- * The exact string both twins hash:
+ * The exact legacy v5 string both twins hash for the sunset join:
  *   shared slide fields + the two people, each as "age|sign|country", sorted.
  * My "self" person is my twin's "twin" person and vice versa, so sorting makes both keys equal.
  * Cities are NOT in the key — Spotify only shows a nearby city, so they're matched by
@@ -38,12 +38,35 @@ export function canonicalPairString(card: KeyInput): string {
   return [PAIR_KEY_VERSION, ...shared, ...people].join("|");
 }
 
-/** SHA-256 hex of the canonical string. Both twins compute the same value on their own devices. */
-export async function computePairKey(card: KeyInput): Promise<string> {
-  const bytes = new TextEncoder().encode(canonicalPairString(card));
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
+/** V6 hashes only exact shared fields and the unordered pair of exact star signs. */
+export function canonicalV6String(card: KeyInput): string {
+  const shared = SHARED_FIELDS.map((f) => normalizeText(String(card[f])));
+  const artists = [shared[0], shared[1]].sort();
+  const signs = [card.selfStarSign.toLowerCase(), card.twinStarSign.toLowerCase()].sort();
+  return [PAIR_KEY_VERSION_V6, artists[0], artists[1], String(card.listeningDecade), ...signs].join(
+    "|",
+  );
+}
+
+/** SHA-256 lowercase hex, computed on the device. */
+async function sha256(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
+
+/** SHA-256 hex of the v6 canonical string, equal for mirrored twins. */
+export const computeV6Key = (card: KeyInput) => sha256(canonicalV6String(card));
+
+/** Age numbers stay on device; documents contain only hashes for exact/±1 rule checks. */
+export async function ageHashes(key: string, selfAge: number, twinAge: number) {
+  const ageH = (age: number) => sha256(`${key}|age|${age}`);
+  const twinAges = [twinAge - 1, twinAge, twinAge + 1].filter((age) => age >= 1 && age <= 120);
+  const [selfAgeH, ...twinAgeHs] = await Promise.all([ageH(selfAge), ...twinAges.map(ageH)]);
+  return { selfAgeH, twinAgeHs };
+}
+
+/** SHA-256 hex of the canonical string. Both twins compute the same value on their own devices. */
+export const computePairKey = (card: KeyInput) => sha256(canonicalPairString(card));
 
 /** The pair document id for a key: one row per match. The "-0" suffix is kept from when keys
  *  had several slots, so existing pairs, chat links and the rules' id check keep working. */
@@ -58,4 +81,13 @@ export function isNear(a: City, b: City): boolean {
   const dLng = Math.min(dLngRaw, 360 - dLngRaw);
   const lngTol = Math.abs(a.lat) <= NEAR.highLat ? NEAR.lng : NEAR.lngHighLat;
   return a.cc === b.cc && dLat <= NEAR.lat && dLng <= lngTol;
+}
+
+/** Same proximity bounds as isNear, without requiring cities to share a country. */
+export function nearDist(a: City, b: City): boolean {
+  const dLat = Math.abs(a.lat - b.lat);
+  const dLngRaw = Math.abs(a.lng - b.lng);
+  const dLng = Math.min(dLngRaw, 360 - dLngRaw);
+  const lngTol = Math.abs(a.lat) <= NEAR.highLat ? NEAR.lng : NEAR.lngHighLat;
+  return dLat <= NEAR.lat && dLng <= lngTol;
 }

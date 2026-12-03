@@ -2,7 +2,8 @@
  * Which Audio Twin slide fields take part in matching, and how.
  *
  * - "shared":   identical on both twins' slides → part of the pair key.
- * - "mirrored": my slide shows *my twin's* value (location) → handled by sorting the city pair.
+ * - "mirrored": my slide shows my twin's value → signs are sorted into the key; ages and
+ *               locations are checked by the rules (age hashes and proximity).
  * - "info":     shown in the app but NOT part of the pair key (unverified on real slides).
  *
  * If real screenshots show a field behaves differently, change its role here.
@@ -11,13 +12,13 @@ export const FIELD_ROLES = {
   artistA: "shared",
   artistB: "shared",
   listeningDecade: "shared",
-  // Not in the v5 key: Spotify translates it and some slide versions don't show it at all.
+  // Not in either key: Spotify translates it and some slide versions don't show it at all.
   // Still collected (optional) so legacy v4/v3 keys, which hashed it, can be found.
   topGenre: "info",
   // Mirrored: my slide shows my twin's value; their slide shows mine.
   age: "mirrored",
   starSign: "mirrored",
-  location: "mirrored", // country is in the key; the city itself is matched by proximity
+  location: "mirrored", // city proximity is checked by the rules; v6 ignores country
 } as const;
 
 export type FieldName = keyof typeof FIELD_ROLES;
@@ -29,6 +30,7 @@ export const SHARED_FIELDS = (Object.keys(FIELD_ROLES) as FieldName[]).filter(
 
 /** Bump if normalization or the hashed fields change, so old and new keys never collide. */
 export const PAIR_KEY_VERSION = "audiotwin-v5";
+export const PAIR_KEY_VERSION_V6 = "audiotwin-v6";
 /**
  * Cities are matched by proximity, not exact id, because Spotify may label you by a nearby
  * bigger city (Falls Church → Washington). Keep these numbers identical to `near()` in firestore.rules.
