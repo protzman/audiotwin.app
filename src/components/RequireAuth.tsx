@@ -1,7 +1,7 @@
 import { Suspense, lazy } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuth } from "@/lib/auth";
-import { PREVIEW } from "@/lib/preview";
+import { PREVIEW } from "@/lib/previewFlag";
 import Connecting from "@/components/Connecting";
 
 // Loads Firestore, so it's split out of the landing page's bundle.
