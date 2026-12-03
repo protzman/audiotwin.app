@@ -1,0 +1,477 @@
+/**
+ * English, the source text. es.tsx and de.tsx must have exactly the same keys (the type checker
+ * enforces it). Plain strings for plain text; functions for text with values or links in it.
+ */
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+import type { Zodiac } from "@/lib/match/fields";
+
+const en = {
+  common: {
+    tryAgain: "Try again",
+    cancel: "Cancel",
+    deleting: "Deleting…",
+    saving: "Saving…",
+    loading: "Loading…",
+    close: "Close",
+    howMatchingWorks: "How matching works",
+    age: "Age",
+  },
+  header: {
+    home: "AudioTwin home",
+    tip: "Tip",
+    language: "Language",
+  },
+  footer: {
+    faq: "FAQ",
+    privacy: "Privacy",
+    terms: "Terms",
+    cookieSettings: "Cookie settings",
+    coffee: "Buy me a coffee ☕",
+  },
+  tip: {
+    title: "Enjoying AudioTwin?",
+    body: "It's free and made by one person. A coffee keeps the servers on.",
+  },
+  landing: {
+    title: "Somewhere out there is your Audio Twin.",
+    subtitle: "Spotify told you they exist. Now let's help you find them.",
+    cta: "Find my twin",
+    steps: [
+      {
+        title: "Add your Audio Twin slides",
+        body: "Upload a screenshot or type it in. The screenshot is read on your phone and never leaves it.",
+      },
+      {
+        title: "We find your twin",
+        body: "When your twin adds their slide, the details line up and you're matched. Just the two of you.",
+      },
+      { title: "Say hi", body: "Your own private chat. Stay anonymous as long as you like." },
+    ],
+    whatIsTitle: "What is a Spotify Wrapped Audio Twin?",
+    whatIsBody:
+      "Spotify Wrapped 2026 tells you that one person out there listens the way you do: your Audio Twin. It shows the city they're close to, their age and star sign, and the two artists you both hop between, but not who they are. AudioTwin matches your Audio Twin slide with theirs so the two of you can finally meet. It's free and needs no Spotify login.",
+  },
+  login: {
+    title: "One account, one twin.",
+    body: "Signing in keeps matches one-to-one. Your twin never sees your email or photo, only a name if you choose to share one.",
+    google: "Continue with Google",
+    failed: "Sign-in didn't work. Try again?",
+  },
+  notFound: {
+    message: "This page doesn't exist.",
+    chat: "This chat doesn't exist, or it isn't yours.",
+    home: "Go home",
+  },
+  connecting: {
+    slowTitle: "Still connecting…",
+    slowBody:
+      "We can't reach AudioTwin right now. Check your connection, or pause your ad blocker for this site.",
+  },
+  account: {
+    label: (who: string) => `Account: ${who}`,
+    signedIn: "Signed in",
+    switch: "Switch account",
+    signOut: "Sign out",
+    deleteData: "Delete my data",
+    switchFailed: "Couldn't switch accounts. Try again.",
+    deleted: "Your data and account were deleted.",
+    deleteFailed: "Couldn't finish deleting. Please try again.",
+    deleteTitle: "Delete all your data?",
+    deleteBody:
+      "This permanently deletes your card, your messages, and your AudioTwin sign-in. If you have a twin, your chat with them closes for good. This can't be undone.",
+    deleteConfirm: "Delete everything",
+  },
+  consent: {
+    label: "Cookie settings",
+    title: "Your cookies, your choice",
+    body: "We use cookies for analytics and ads only with your permission. The app works without them.",
+    privacyLink: "Privacy policy",
+    reject: "Reject non-essential",
+    accept: "Accept all",
+    choose: "Choose",
+    analytics: "Analytics",
+    ads: "Ads",
+    save: "Save",
+  },
+  share: {
+    button: "Tell your friends",
+    title: "Tell your friends",
+    body: "Everyone got an Audio Twin in their Wrapped. Send them here to find theirs. The more people on here, the better the odds yours shows up.",
+    native: "Share with friends",
+    copy: "Copy link",
+    copied: "Link copied. Paste it anywhere.",
+    copyFailed: "Couldn't copy.",
+    shareFailed: "Couldn't open sharing. Copy the link instead.",
+    posterAlt: "Missing poster for your audio twin",
+    posterPitch:
+      "Or post a missing poster to your story, in case your twin follows the same people.",
+    sharePoster: "Share poster",
+    savePoster: "Save poster",
+    invite:
+      "Spotify Wrapped gave you an Audio Twin too. I just put mine on AudioTwin to find who it is. Find yours:",
+    posterText: (place: string, a: string, b: string, url: string) =>
+      `Looking for my Spotify Audio Twin near ${place}. We both hop between ${a} and ${b}. Is it you? Find yours at ${url}`,
+    siteTitle: "AudioTwin: Find your Spotify Audio Twin",
+    linkCopied: "Link copied",
+    siteShareFailed: (url: string) => `Couldn't share. The link is ${url}`,
+    houseAd: "Know someone hunting for their Audio Twin?",
+    houseAdButton: "Share",
+    advertisement: "Advertisement",
+  },
+  /** Drawn on the shareable poster image. */
+  poster: {
+    missing: "Missing",
+    subtitle: "my Spotify Audio Twin",
+    lastSeen: "Last seen near",
+    hop: "We both hop between",
+    listeningAge: "Listening age",
+    cta: "Is it you? Find your twin at",
+  },
+  upload: {
+    pageTitle: "Your Audio Twin slide",
+    title: "Add your Audio Twin screenshots",
+    slide1: `"Your audio twin is close to…"`,
+    slide2: `"How you're connected"`,
+    languages:
+      'Screenshots can be in English, Spanish or German. You can also tap "Type it in instead" below.',
+    chooseLabel: "Choose Audio Twin screenshots",
+    tap: "Tap to upload screenshots",
+    tapAgain: "Choose different screenshots",
+    reading: (n: number, pct: number) =>
+      `Reading ${n} screenshot${n > 1 ? "s" : ""} on your device… ${pct}%`,
+    readingLabel: "Reading screenshots",
+    firstTime: "First time takes a little longer while the reader downloads.",
+    notImages: "Choose screenshots of your Audio Twin slides.",
+    unreadable:
+      "We couldn't read that screenshot. Type the details in instead. Your match will still work.",
+    failed: "We couldn't read these images. Try again or type it in.",
+    private: "Your screenshots are read on your phone and never uploaded.",
+    manual: "Type it in instead",
+  },
+  submit: {
+    checkTitle: "Check every detail",
+    checkBody: "Make sure it matches your slide exactly. Your twin's card is matched against it.",
+    screenshotAlt: "Your screenshot",
+    slideSays: "Your slide says your twin is",
+    yearsOld: (n: number) => `${n} years old`,
+    listens: (when: string) => `usually listens in the ${when.toLowerCase()}`,
+    joined: (when: string) => `joined ${when}`,
+    yourSlide: "Your slide",
+    hopFrom: "You two hop from…",
+    artistA: "Artist A",
+    artistB: "Artist B",
+    artistsHint: "Type them exactly as they appear on your slide.",
+    listeningAge: "Listening age",
+    listeningAgeHint: `It's on your "How you're connected" slide or your Listening Age slide.`,
+    decade: (d: number) => `${d}s`,
+    topGenre: "Top genre",
+    genrePlaceholder: "e.g. Indie Pop",
+    optional: "Optional.",
+    yourTwin: "Your twin",
+    copyFromSlide: "Copy these from your slide.",
+    theirCity: "Their city",
+    theirCityPlaceholder: "Where is your twin?",
+    slideSaysPlace: (place: string) => `Your slide says: “${place}”`,
+    theirAge: "Their age",
+    theirSign: "Their star sign",
+    aboutYou: "About you",
+    ageHint: "Use your age on Dec 2, even if you've had a birthday since. Never stored.",
+    yourAge: "Your age on Dec 2",
+    yourSign: "Your star sign",
+    tooYoung: (min: number) => `Sorry, you need to be at least ${min} to use AudioTwin.`,
+    yourCity: "Your city",
+    yourCityPlaceholder: "Where are you?",
+    yourCityHint: "Where you actually live. We match anything within about 100 km.",
+    displayName: "Display name",
+    anonymous: "Anonymous",
+    nameHint: "Optional. Only shown if you choose to reveal it.",
+    agree: (terms: (text: string) => ReactNode, privacy: (text: string) => ReactNode) => (
+      <>
+        I'm 16 or older and agree to the {terms("Terms")} and {privacy("Privacy Policy")}.
+      </>
+    ),
+    review: "Review & lock in",
+    useScreenshot: "Use a screenshot instead",
+    missingFields: "A few fields still need filling in.",
+    saveFailed: "Couldn't save your card. Check your connection and try again.",
+    lockTitle: "Lock in your card?",
+    lockBody:
+      "Make sure it matches your slide. You can start over until your twin joins, but once you're matched your card is final.",
+    artists: "Artists",
+    genre: "Genre",
+    you: "You",
+    twin: "Twin",
+    checkAgain: "Let me check again",
+    locking: "Locking in…",
+    lock: "Lock it in",
+  },
+  cityPicker: {
+    label: "City",
+    placeholder: "Choose a city",
+    search: (label: string) => `Search ${label.toLowerCase()}`,
+    searchPlaceholder: "City, or city, state / country",
+    startTyping: "Start typing a city",
+    keepTyping: "Keep typing…",
+    searching: "Searching…",
+    noMatch: "No match. Try the nearest bigger town.",
+    loadFailed: "Couldn't load cities.",
+  },
+  zodiacPicker: { pick: "Pick one" },
+  zodiac: {
+    aries: "Aries",
+    taurus: "Taurus",
+    gemini: "Gemini",
+    cancer: "Cancer",
+    leo: "Leo",
+    virgo: "Virgo",
+    libra: "Libra",
+    scorpio: "Scorpio",
+    sagittarius: "Sagittarius",
+    capricorn: "Capricorn",
+    aquarius: "Aquarius",
+    pisces: "Pisces",
+  } satisfies Record<Zodiac, string>,
+  me: {
+    opening: "Opening your chat…",
+    match: (self: string, twin: string) => `It's a match · ${self} ⟷ ${twin}`,
+    namedHere: (name: string) => `${name} is here.`,
+    twinHere: (city: string) => `Your Audio Twin from ${city} is here.`,
+    matchedBody:
+      "Your twin locked in a matching card. Say hi! You can stay anonymous as long as you like.",
+    viewChat: "View chat",
+    cardLocked: "Card locked",
+    waiting: "waiting",
+    notYet: (city: string) => `Your twin in ${city} hasn't shown up yet.`,
+    waitingBody:
+      "You can leave this page. Your chat opens as soon as they lock in a matching card.",
+    conflictTitle: "Your twin's seat is taken.",
+    conflictBody:
+      "Someone already matched with a card identical to yours. If you think they're not the real twin, tell us. We review every report.",
+    reportThanks: "Thanks, we'll take a look.",
+    reportPlaceholder: "Anything we should know? (optional)",
+    sendFailed: "Couldn't send. Try again.",
+    reportIt: "Report it",
+    updateLabel: "Matching update",
+    reenterTitle: "Please enter your card again.",
+    reenterBody:
+      "We made matching simpler and more exact, so your twin can find you right away. Re-enter your card once to keep waiting for them. Use your age on Dec 2, even if you've had a birthday since.",
+    reenter: "Re-enter my card",
+    mistakeTitle: "Made a mistake on your card?",
+    mistakeBody: "Start over to enter it again. Your account stays, only your card is removed.",
+    startOver: "Start over",
+    twinFound: "Your twin just found you!",
+    startOverFailed: "Couldn't start over. Check your connection and try again.",
+    startOverTitle: "Start over?",
+    startOverBody:
+      "Your current card is deleted and you'll fill it in again. If your twin hasn't joined yet, you won't lose them. They'll find your new card as long as it matches their slide.",
+    keepCard: "Keep my card",
+    deleteAndStart: "Delete and start over",
+  },
+  name: {
+    show: "Show my name to my twin",
+    label: "Display name",
+    saved: "Saved",
+    saveFailed: "Couldn't save your name. Check your connection.",
+    toggleFailed: "Couldn't save. Try again.",
+  },
+  chat: {
+    yourTwin: "Your Audio Twin",
+    icebreakers: [
+      "What's your #1 song this year?",
+      "Which artist deserves more love?",
+      "What's your dream concert?",
+    ],
+    slowDown: "Slow down a sec",
+    sendFailed: "Message couldn't send. Try again.",
+    blockedToast: "Chat blocked",
+    reported: "Report received. Thank you.",
+    actionFailed: "Couldn't save that. Please try again.",
+    with: (name: string) => `Chat with ${name}`,
+    options: "Chat options",
+    blockedNote: "This chat is blocked. You don't need to do anything else.",
+    notJoined: "Your twin hasn't joined yet. Your conversation can start when they arrive.",
+    loadFailed: "Couldn't load this conversation. Reopen the chat to try again.",
+    tuningIn: "Tuning in…",
+    sayHi: "Say hi to your Audio Twin 👋",
+    sayHiBody: "Your taste already clicked. Start with a little music talk.",
+    blockTitle: "Block this chat?",
+    reportTitle: "Report this chat",
+    menuBody: "Make this space comfortable for you.",
+    blockBody: "Both of you will be unable to send more messages in this conversation.",
+    reportBody: "Tell us what happened. Your report will be sent for review.",
+    block: "Block",
+    report: "Report",
+    reason: "Reason",
+    blockChat: "Block chat",
+    sendReport: "Send report",
+    safety:
+      "Stay safe: don't click links or share personal details like your phone number, address or passwords. Report anything suspicious from the ⋯ menu.",
+    dismissSafety: "Dismiss safety tip",
+    messageLabel: "Message your Audio Twin",
+    unavailable: "Chat is unavailable",
+    placeholder: "Find your frequency…",
+    send: "Send message",
+    sendingMessage: "Sending message",
+    conversation: "Conversation",
+    you: "You",
+    twin: "Your twin",
+    sending: "sending…",
+    newMessages: "New messages ↓",
+  },
+  legal: {
+    englishOnly: "",
+  },
+  faq: {
+    title: "Spotify Wrapped Audio Twin FAQ",
+    subtitle: "How AudioTwin finds your twin.",
+    items: [
+      {
+        q: "What is a Spotify Wrapped Audio Twin?",
+        a: (
+          <>
+            Your Audio Twin is the person Spotify Wrapped 2026 says listens most like you. Your
+            Wrapped shows the city they're close to, their age and star sign, and the two artists
+            you both hop between, but not their name or profile.
+          </>
+        ),
+      },
+      {
+        q: "How do I find my Spotify Audio Twin?",
+        a: (
+          <>
+            Spotify doesn't tell you who they are, so you both need to be on AudioTwin. Sign in, add
+            your Audio Twin slides (upload screenshots or type in what they say) and lock in your
+            card. When your twin does the same, the details line up and you're matched into a
+            private chat. Sharing AudioTwin with friends makes it more likely your twin hears about
+            it.
+          </>
+        ),
+      },
+      {
+        q: "Can Spotify tell me who my Audio Twin is?",
+        a: (
+          <>
+            No. Spotify only shows a few details about your twin, not their name or account, and
+            there's no way to message them in the app. AudioTwin is a fan-made way for the two of
+            you to find each other, and isn't affiliated with Spotify.
+          </>
+        ),
+      },
+      {
+        q: "Is my Audio Twin a real person?",
+        a: (
+          <>
+            Yes, Spotify matches you with another real listener. You'll only meet them here if they
+            add their slide too, so it can take a while.
+          </>
+        ),
+      },
+      {
+        q: "What goes into a match?",
+        a: (
+          <>
+            <p>Everything has to line up between your card and your twin's:</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              <li>The two artists you "hop" between (in either order)</li>
+              <li>Your listening age (the decade)</li>
+              <li>Your age and star sign, and your twin's</li>
+              <li>Your countries, and your cities within about 100 km of each other</li>
+            </ul>
+            <p className="mt-2">
+              Your slide describes your twin, and theirs describes you, so each of you enters your
+              own details plus what your slide says about the other person. Only your real twin's
+              card fits.
+            </p>
+          </>
+        ),
+      },
+      {
+        q: "Why do you need my age and star sign?",
+        a: (
+          <>
+            They're how we know you're really each other's twin: your twin's slide shows your age
+            and sign, so your card has to agree with it. Without them, anyone with the same two
+            artists could claim the seat.
+          </>
+        ),
+      },
+      {
+        q: "Is my age and star sign stored anywhere?",
+        a: (
+          <>
+            No. Your phone mixes your details into a <em>match code</em>, a long scrambled string,
+            before anything is sent. The code doesn't contain your age or sign in readable form, and
+            only you and your twin can ever see it. Your twin's phone builds the same code from
+            their side, and that's how we spot the match. Your artists, listening age, genre and
+            cities are saved with your card; other users can't browse them, and only your matched
+            twin sees them. See the <Link to="/privacy">privacy policy</Link> for the details.
+          </>
+        ),
+      },
+      {
+        q: "Which age should I enter?",
+        a: (
+          <>
+            Your age on Dec 2, the day before Wrapped came out. If you've had a birthday since,
+            still enter the age you were on Dec 2, because that's what your twin's slide shows and
+            it has to match exactly. If you gave Spotify a made-up birthday, enter that age and star
+            sign.
+          </>
+        ),
+      },
+      {
+        q: "My slide doesn't mention a listening age or genre",
+        a: (
+          <>
+            Spotify shows different versions of the "How you're connected" slide. For the listening
+            age, use the decade from your Listening Age slide in Wrapped. Genre is optional, so
+            leave it blank if your slide doesn't show one.
+          </>
+        ),
+      },
+      {
+        q: "My Wrapped isn't in English",
+        a: (
+          <>
+            Screenshot reading works in English, Spanish and German. For other languages, tap "Type
+            it in instead" on the upload screen and enter your details by hand. Your match works
+            exactly the same, even if your twin's Wrapped is in a different language.
+          </>
+        ),
+      },
+      {
+        q: "I made a mistake on my card",
+        a: (
+          <>
+            As long as your twin hasn't joined yet, open your card and tap{" "}
+            <strong>Start over</strong>. Your card is deleted and you can fill it in again. Your
+            account stays.
+          </>
+        ),
+      },
+      {
+        q: "My twin hasn't shown up yet",
+        a: (
+          <>
+            They have to find AudioTwin too. There's no way to search for them. Your card waits for
+            them, and the moment they lock in a matching card, your chat opens. Sharing AudioTwin is
+            the best way to help them find it. We don't send notifications yet, so check back now
+            and then.
+          </>
+        ),
+      },
+      {
+        q: "How do I delete my data?",
+        a: (
+          <>
+            Open the account menu at the top of the screen and choose{" "}
+            <strong>Delete my data</strong>. It removes your card, your messages and your account.
+          </>
+        ),
+      },
+    ] as { q: string; a: ReactNode }[],
+  },
+};
+
+export default en;

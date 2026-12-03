@@ -37,6 +37,7 @@ import { submitCard } from "@/lib/match/submit";
 import { PREVIEW, previewSubmit } from "@/lib/preview";
 import { NAME_KEY } from "@/components/NameSettings";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 type Draft = {
   artistA: string;
@@ -152,7 +153,7 @@ export default function Submit() {
   const review = () => {
     setShowErrors(true);
     if (!parsed.success || !draft.ageOk) {
-      toast.error("A few fields still need filling in.");
+      toast.error(t.submit.missingFields);
       return;
     }
     setConfirming(true);
@@ -174,7 +175,7 @@ export default function Submit() {
       void navigate("/me", { replace: true });
     } catch (e) {
       console.error(e);
-      toast.error("Couldn't save your card. Check your connection and try again.");
+      toast.error(t.submit.saveFailed);
       setSubmitting(false);
     }
   };
@@ -182,7 +183,7 @@ export default function Submit() {
   if (step === "upload") {
     return (
       <Page>
-        <h1 className="mt-6 mb-6 text-3xl font-black">Your Audio Twin slide</h1>
+        <h1 className="mt-6 mb-6 text-3xl font-black">{t.upload.pageTitle}</h1>
         <ScreenshotUpload onResult={onOcr} onManual={() => setStep("review")} />
       </Page>
     );
@@ -190,10 +191,8 @@ export default function Submit() {
 
   return (
     <Page>
-      <h1 className="mt-6 text-3xl font-black">Check every detail</h1>
-      <p className="mt-2 text-muted-foreground">
-        Make sure it matches your slide exactly. Your twin's card is matched against it.
-      </p>
+      <h1 className="mt-6 text-3xl font-black">{t.submit.checkTitle}</h1>
+      <p className="mt-2 text-muted-foreground">{t.submit.checkBody}</p>
 
       {previews.length > 0 && (
         <div className="mt-4 flex justify-center-safe gap-2 overflow-x-auto">
@@ -201,7 +200,7 @@ export default function Submit() {
             <img
               key={u}
               src={u}
-              alt="Your screenshot"
+              alt={t.submit.screenshotAlt}
               className="h-48 shrink-0 rounded-xl border border-border object-contain"
             />
           ))}
@@ -210,16 +209,13 @@ export default function Submit() {
 
       {twinFacts && (
         <div className="mt-4 rounded-2xl border border-border bg-card/70 p-4 text-sm backdrop-blur">
-          <p className="font-mono text-sm font-semibold text-primary">
-            Your slide says your twin is
-          </p>
+          <p className="font-mono text-sm font-semibold text-primary">{t.submit.slideSays}</p>
           <p className="mt-1">
             {[
-              twinFacts.age && `${twinFacts.age} years old`,
-              twinFacts.starSign &&
-                twinFacts.starSign[0].toUpperCase() + twinFacts.starSign.slice(1),
-              twinFacts.listens && `usually listens in the ${twinFacts.listens.toLowerCase()}`,
-              twinFacts.joined && `joined ${twinFacts.joined}`,
+              twinFacts.age && t.submit.yearsOld(twinFacts.age),
+              twinFacts.starSign && t.zodiac[twinFacts.starSign],
+              twinFacts.listens && t.submit.listens(twinFacts.listens),
+              twinFacts.joined && t.submit.joined(twinFacts.joined),
             ]
               .filter(Boolean)
               .join(" · ")}
@@ -228,12 +224,12 @@ export default function Submit() {
       )}
 
       <div className="mt-6 grid gap-5 rounded-3xl border border-border bg-card/80 p-5 backdrop-blur">
-        <SectionTitle>Your slide</SectionTitle>
+        <SectionTitle>{t.submit.yourSlide}</SectionTitle>
         <div className="grid gap-2">
-          <Label>You two hop from…</Label>
+          <Label>{t.submit.hopFrom}</Label>
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <Input
-              placeholder="Artist A"
+              placeholder={t.submit.artistA}
               className="h-12"
               value={draft.artistA}
               aria-invalid={err("artistA")}
@@ -241,23 +237,19 @@ export default function Submit() {
             />
             <ArrowRight className="size-4 text-muted-foreground" />
             <Input
-              placeholder="Artist B"
+              placeholder={t.submit.artistB}
               className="h-12"
               value={draft.artistB}
               aria-invalid={err("artistB")}
               onChange={(e) => set("artistB", e.target.value)}
             />
           </div>
-          <p className="text-sm text-muted-foreground">
-            Type them exactly as they appear on your slide.
-          </p>
+          <p className="text-sm text-muted-foreground">{t.submit.artistsHint}</p>
         </div>
 
         <div className="grid gap-2">
-          <Label>Listening age</Label>
-          <p className="-mt-1 text-sm text-muted-foreground">
-            It's on your "How you're connected" slide or your Listening Age slide.
-          </p>
+          <Label>{t.submit.listeningAge}</Label>
+          <p className="-mt-1 text-sm text-muted-foreground">{t.submit.listeningAgeHint}</p>
           <div
             className={cn(
               "flex flex-wrap gap-2",
@@ -273,45 +265,45 @@ export default function Submit() {
                 className="rounded-full"
                 onClick={() => set("listeningDecade", d)}
               >
-                {d}s
+                {t.submit.decade(d)}
               </Button>
             ))}
           </div>
         </div>
 
         <div className="grid gap-2">
-          <Label htmlFor="genre">Top genre</Label>
+          <Label htmlFor="genre">{t.submit.topGenre}</Label>
           <Input
             id="genre"
-            placeholder="e.g. Indie Pop"
+            placeholder={t.submit.genrePlaceholder}
             className="h-12"
             value={draft.topGenre}
             aria-invalid={err("topGenre")}
             onChange={(e) => set("topGenre", e.target.value)}
           />
-          <p className="text-sm text-muted-foreground">Optional.</p>
+          <p className="text-sm text-muted-foreground">{t.submit.optional}</p>
         </div>
 
-        <SectionTitle className="mt-3">Your twin</SectionTitle>
-        <p className="-mt-3 text-sm text-muted-foreground">Copy these from your slide.</p>
+        <SectionTitle className="mt-3">{t.submit.yourTwin}</SectionTitle>
+        <p className="-mt-3 text-sm text-muted-foreground">{t.submit.copyFromSlide}</p>
         <div className={cn("grid gap-2", err("twinCity") && "rounded-lg ring-2 ring-destructive")}>
           <CityPicker
-            label="Their city"
+            label={t.submit.theirCity}
             value={draft.twinCity}
             onChange={(c) => set("twinCity", c)}
-            placeholder="Where is your twin?"
+            placeholder={t.submit.theirCityPlaceholder}
           />
           {twinHint && (
-            <p className="text-sm text-muted-foreground">Your slide says: “{twinHint}”</p>
+            <p className="text-sm text-muted-foreground">{t.submit.slideSaysPlace(twinHint)}</p>
           )}
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="grid gap-2">
-            <Label htmlFor="twin-age">Their age</Label>
+            <Label htmlFor="twin-age">{t.submit.theirAge}</Label>
             <Input
               id="twin-age"
               inputMode="numeric"
-              placeholder="Age"
+              placeholder={t.common.age}
               maxLength={3}
               className="h-12"
               value={draft.twinAge}
@@ -320,27 +312,27 @@ export default function Submit() {
             />
           </div>
           <ZodiacPicker
-            label="Their star sign"
+            label={t.submit.theirSign}
             value={draft.twinStarSign}
             invalid={err("twinStarSign")}
             onChange={(v) => set("twinStarSign", v)}
           />
         </div>
 
-        <SectionTitle className="mt-3">About you</SectionTitle>
+        <SectionTitle className="mt-3">{t.submit.aboutYou}</SectionTitle>
         <p className="-mt-3 text-sm text-muted-foreground">
-          Use your age on Dec 2, even if you've had a birthday since. Never stored.{" "}
+          {t.submit.ageHint}{" "}
           <a href="/faq" target="_blank" className="underline">
-            How matching works
+            {t.common.howMatchingWorks}
           </a>
         </p>
         <div className="grid grid-cols-2 gap-3">
           <div className="grid gap-2">
-            <Label htmlFor="self-age">Your age on Dec 2</Label>
+            <Label htmlFor="self-age">{t.submit.yourAge}</Label>
             <Input
               id="self-age"
               inputMode="numeric"
-              placeholder="Age"
+              placeholder={t.common.age}
               maxLength={3}
               className="h-12"
               value={draft.selfAge}
@@ -349,7 +341,7 @@ export default function Submit() {
             />
           </div>
           <ZodiacPicker
-            label="Your star sign"
+            label={t.submit.yourSign}
             value={draft.selfStarSign}
             invalid={err("selfStarSign")}
             onChange={(v) => set("selfStarSign", v)}
@@ -357,36 +349,32 @@ export default function Submit() {
         </div>
         {tooYoung && (
           <p role="alert" className="text-sm text-destructive">
-            Sorry, you need to be at least {minimumAge(draft.selfCity!.cc)} to use AudioTwin.
+            {t.submit.tooYoung(minimumAge(draft.selfCity!.cc))}
           </p>
         )}
         <div className={cn("grid gap-2", err("selfCity") && "rounded-lg ring-2 ring-destructive")}>
           <CityPicker
-            label="Your city"
+            label={t.submit.yourCity}
             value={draft.selfCity}
             onChange={(c) => set("selfCity", c)}
-            placeholder="Where are you?"
+            placeholder={t.submit.yourCityPlaceholder}
           />
-          <p className="text-sm text-muted-foreground">
-            Where you actually live. We match anything within about 100 km.
-          </p>
+          <p className="text-sm text-muted-foreground">{t.submit.yourCityHint}</p>
         </div>
 
         <div className="grid gap-2">
           <Label htmlFor="name" className="mt-3">
-            Display name
+            {t.submit.displayName}
           </Label>
           <Input
             id="name"
-            placeholder="Anonymous"
+            placeholder={t.submit.anonymous}
             className="h-12"
             maxLength={40}
             value={draft.displayName}
             onChange={(e) => set("displayName", e.target.value)}
           />
-          <p className="text-sm text-muted-foreground">
-            Optional. Only shown if you choose to reveal it.
-          </p>
+          <p className="text-sm text-muted-foreground">{t.submit.nameHint}</p>
         </div>
 
         <label
@@ -402,23 +390,26 @@ export default function Submit() {
             onChange={(e) => set("ageOk", e.target.checked)}
           />
           <span>
-            I'm 16 or older and agree to the{" "}
-            <a href="/terms" target="_blank" className="underline">
-              Terms
-            </a>{" "}
-            and{" "}
-            <a href="/privacy" target="_blank" className="underline">
-              Privacy Policy
-            </a>
-            .
+            {t.submit.agree(
+              (text) => (
+                <a href="/terms" target="_blank" className="underline">
+                  {text}
+                </a>
+              ),
+              (text) => (
+                <a href="/privacy" target="_blank" className="underline">
+                  {text}
+                </a>
+              ),
+            )}
           </span>
         </label>
 
         <Button size="lg" className="h-12 rounded-full font-bold" onClick={review}>
-          Review &amp; lock in
+          {t.submit.review}
         </Button>
         <Button variant="ghost" size="sm" onClick={() => setStep("upload")}>
-          Use a screenshot instead
+          {t.submit.useScreenshot}
         </Button>
       </div>
 
@@ -426,49 +417,46 @@ export default function Submit() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Lock className="size-4" /> Lock in your card?
+              <Lock className="size-4" /> {t.submit.lockTitle}
             </DialogTitle>
-            <DialogDescription>
-              Make sure it matches your slide. You can start over until your twin joins, but once
-              you're matched your card is final.
-            </DialogDescription>
+            <DialogDescription>{t.submit.lockBody}</DialogDescription>
           </DialogHeader>
           {parsed.success && (
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-              <dt className="text-muted-foreground">Artists</dt>
+              <dt className="text-muted-foreground">{t.submit.artists}</dt>
               <dd>
                 {parsed.data.artistA} → {parsed.data.artistB}
               </dd>
-              <dt className="text-muted-foreground">Age</dt>
-              <dd>{parsed.data.listeningDecade}s</dd>
+              <dt className="text-muted-foreground">{t.submit.listeningAge}</dt>
+              <dd>{t.submit.decade(parsed.data.listeningDecade)}</dd>
               {parsed.data.topGenre && (
                 <>
-                  <dt className="text-muted-foreground">Genre</dt>
+                  <dt className="text-muted-foreground">{t.submit.genre}</dt>
                   <dd>{parsed.data.topGenre}</dd>
                 </>
               )}
-              <dt className="text-muted-foreground">You</dt>
+              <dt className="text-muted-foreground">{t.submit.you}</dt>
               <dd>
                 {parsed.data.selfCity.name}, {parsed.data.selfCity.cc} · {parsed.data.selfAge} ·{" "}
-                <span className="capitalize">
-                  {ZODIAC_SYMBOL[parsed.data.selfStarSign]} {parsed.data.selfStarSign}
+                <span>
+                  {ZODIAC_SYMBOL[parsed.data.selfStarSign]} {t.zodiac[parsed.data.selfStarSign]}
                 </span>
               </dd>
-              <dt className="text-muted-foreground">Twin</dt>
+              <dt className="text-muted-foreground">{t.submit.twin}</dt>
               <dd>
                 {parsed.data.twinCity.name}, {parsed.data.twinCity.cc} · {parsed.data.twinAge} ·{" "}
-                <span className="capitalize">
-                  {ZODIAC_SYMBOL[parsed.data.twinStarSign]} {parsed.data.twinStarSign}
+                <span>
+                  {ZODIAC_SYMBOL[parsed.data.twinStarSign]} {t.zodiac[parsed.data.twinStarSign]}
                 </span>
               </dd>
             </dl>
           )}
           <DialogFooter className="gap-2">
             <Button variant="outline" disabled={submitting} onClick={() => setConfirming(false)}>
-              Let me check again
+              {t.submit.checkAgain}
             </Button>
             <Button disabled={submitting} onClick={lockIn}>
-              {submitting ? "Locking in…" : "Lock it in"}
+              {submitting ? t.submit.locking : t.submit.lock}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ChatMessage } from "@/lib/chat";
 import { cn } from "@/lib/utils";
 import { formatMessageTime, startsTimeGroup } from "./message-helpers";
+import { t } from "@/lib/i18n";
 
 export type MessageListProps = { messages: ChatMessage[]; uid: string };
 
@@ -33,7 +34,7 @@ export function MessageList({ messages, uid }: MessageListProps) {
       <div
         ref={viewport}
         role="log"
-        aria-label="Conversation"
+        aria-label={t.chat.conversation}
         aria-live="polite"
         className="h-full overflow-y-auto overscroll-contain px-4 py-5"
         onScroll={() => {
@@ -64,7 +65,7 @@ export function MessageList({ messages, uid }: MessageListProps) {
                 </p>
               )}
               <div className={cn("mb-2 flex flex-col", mine ? "items-end" : "items-start")}>
-                <span className="sr-only">{mine ? "You" : "Your twin"}: </span>
+                <span className="sr-only">{mine ? t.chat.you : t.chat.twin}: </span>
                 <p
                   className={cn(
                     "max-w-[85%] rounded-3xl px-4 py-3 whitespace-pre-wrap wrap-anywhere text-[15px] leading-relaxed",
@@ -75,7 +76,9 @@ export function MessageList({ messages, uid }: MessageListProps) {
                 >
                   {message.body}
                 </p>
-                {message.pending && <span className="mt-1 text-xs text-zinc-500">sending…</span>}
+                {message.pending && (
+                  <span className="mt-1 text-xs text-zinc-500">{t.chat.sending}</span>
+                )}
               </div>
             </div>
           );
@@ -91,7 +94,7 @@ export function MessageList({ messages, uid }: MessageListProps) {
             setUnread(false);
           }}
         >
-          New messages ↓
+          {t.chat.newMessages}
         </button>
       )}
     </div>

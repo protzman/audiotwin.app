@@ -38,6 +38,46 @@
       content="Match your Spotify Wrapped 2026 Audio Twin slide and chat with your twin."
     />
     <meta name="twitter:image" content="https://audiotwin.app/og.png?v=2" />
+    <!-- Language: mirrors pickLocale() in src/lib/i18n/locale.ts. The prerendered page is in English,
+         so in another language it stays hidden until main.tsx renders the translation (at most 3 s). -->
+    <style>
+      .i18n-pending #root {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      (function () {
+        var locales = ["en", "es", "de"];
+        var pick = null;
+        try {
+          pick = localStorage.getItem("audiotwin-locale");
+        } catch (e) {}
+        if (locales.indexOf(pick) < 0) {
+          pick = "en";
+          var prefs =
+            navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language];
+          for (var i = 0; i < prefs.length; i++) {
+            var base = String(prefs[i] || "")
+              .toLowerCase()
+              .split("-")[0];
+            if (locales.indexOf(base) >= 0) {
+              pick = base;
+              break;
+            }
+          }
+        }
+        var html = document.documentElement;
+        html.lang = pick;
+        if (pick !== "en") {
+          html.classList.add("i18n-pending");
+          setTimeout(function () {
+            html.classList.remove("i18n-pending");
+          }, 3000);
+        }
+      })();
+    </script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {

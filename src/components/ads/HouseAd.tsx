@@ -1,17 +1,18 @@
 import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { shareSite } from "@/lib/share";
+import { t } from "@/lib/i18n";
 
 export default function HouseAd() {
   return (
     <div className="flex min-h-40 flex-col items-start justify-center gap-4 rounded-xl border border-lime-400/25 bg-black p-5 text-white">
-      <p className="text-lg font-semibold">Know someone hunting for their Audio Twin?</p>
+      <p className="text-lg font-semibold">{t.share.houseAd}</p>
       <Button
         type="button"
         onClick={() => void shareSite()}
         className="min-h-11 bg-lime-300 text-black hover:bg-lime-200"
       >
-        <Share2 aria-hidden="true" /> Share
+        <Share2 aria-hidden="true" /> {t.share.houseAdButton}
       </Button>
       {import.meta.env.VITE_TIP_URL && (
         <a
@@ -20,7 +21,7 @@ export default function HouseAd() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Buy me a coffee ☕
+          {t.footer.coffee}
         </a>
       )}
     </div>

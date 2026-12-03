@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import HouseAd from "./HouseAd";
+import { t } from "@/lib/i18n";
 
 declare global {
   interface Window {
@@ -63,7 +64,7 @@ function Placement({ slot, client }: { slot: string; client: string }) {
 export default function AdSlot({ slot, className }: { slot: string; className?: string }) {
   const client = import.meta.env.VITE_ADSENSE_CLIENT;
   return (
-    <aside aria-label="Advertisement" className={cn("min-h-48 w-full", className)}>
+    <aside aria-label={t.share.advertisement} className={cn("min-h-48 w-full", className)}>
       <p className="mb-1 text-center text-[10px] text-muted-foreground">Ad</p>
       {client ? <Placement key={`${client}:${slot}`} client={client} slot={slot} /> : <HouseAd />}
     </aside>

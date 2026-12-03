@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import Page from "@/components/Page";
 import { Button } from "@/components/ui/button";
 import { signInWithGoogle, useAuth } from "@/lib/auth";
+import { t } from "@/lib/i18n";
 
 function safeNext(next: string | null) {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/me";
@@ -23,7 +24,7 @@ export default function Login() {
       await fn();
     } catch (e) {
       console.error(e);
-      toast.error("Sign-in didn't work. Try again?");
+      toast.error(t.login.failed);
     } finally {
       setBusy(false);
     }
@@ -32,11 +33,8 @@ export default function Login() {
   return (
     <Page center>
       <div className="w-full max-w-sm rounded-3xl border border-border bg-card/80 p-6 backdrop-blur">
-        <h1 className="text-2xl font-black">One account, one twin.</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Signing in keeps matches one-to-one. Your twin never sees your email or photo, only a name
-          if you choose to share one.
-        </p>
+        <h1 className="text-2xl font-black">{t.login.title}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t.login.body}</p>
         <div className="mt-6 grid gap-3">
           <Button
             size="lg"
@@ -44,7 +42,7 @@ export default function Login() {
             disabled={busy}
             onClick={go(signInWithGoogle)}
           >
-            <GoogleIcon /> Continue with Google
+            <GoogleIcon /> {t.login.google}
           </Button>
         </div>
       </div>

@@ -4,9 +4,11 @@ import { useStageMap, type StageMap } from "@/components/map/MapStage";
 import TipLink from "@/components/TipLink";
 import AccountButton from "@/components/AccountButton";
 import Logo from "@/components/Logo";
+import LanguagePicker from "@/components/LanguagePicker";
 import { cn } from "@/lib/utils";
 import { openConsentSettings } from "@/lib/consent";
 import { useAppHeight } from "@/lib/useAppHeight";
+import { t } from "@/lib/i18n";
 
 /** Shared page shell: header, footer; describes what the persistent background globe shows. */
 export default function Page({
@@ -45,6 +47,7 @@ export default function Page({
         >
           <Link
             to="/"
+            aria-label={t.header.home}
             className="flex items-center gap-2 font-mono text-lg font-bold tracking-tight"
           >
             <Logo />
@@ -52,7 +55,7 @@ export default function Page({
               audio<span className="text-primary">twin</span>
             </span>
           </Link>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-3">
             <AccountButton />
             <TipLink />
           </div>
@@ -73,20 +76,20 @@ export default function Page({
 
       {!bare && (
         <footer className="px-5 pt-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-xs text-muted-foreground">
-          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+          <nav className="flex flex-wrap justify-center gap-x-3.5 gap-y-2 whitespace-nowrap">
+            <LanguagePicker />
             <Link to="/faq" className="hover:text-foreground">
-              FAQ
+              {t.footer.faq}
             </Link>
             <Link to="/privacy" className="hover:text-foreground">
-              Privacy
+              {t.footer.privacy}
             </Link>
             <Link to="/terms" className="hover:text-foreground">
-              Terms
+              {t.footer.terms}
             </Link>
             <button type="button" onClick={openConsentSettings} className="hover:text-foreground">
-              Cookie settings
+              {t.footer.cookieSettings}
             </button>
-            <TipLink variant="text" />
           </nav>
         </footer>
       )}

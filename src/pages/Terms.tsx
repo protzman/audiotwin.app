@@ -1,7 +1,16 @@
+import { locale, t } from "@/lib/i18n";
 export default function Terms() {
   return (
-    <main className="mx-auto max-w-2xl space-y-5 px-5 py-12 text-base leading-7 text-foreground [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_a]:text-lime-400 [&_a]:underline">
+    <main
+      lang="en"
+      className="mx-auto max-w-2xl space-y-5 px-5 py-12 text-base leading-7 text-foreground [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_a]:text-lime-400 [&_a]:underline"
+    >
       <h1 className="text-3xl font-bold tracking-tight">Terms of use</h1>
+      {t.legal.englishOnly && (
+        <p lang={locale} className="rounded-xl border border-border bg-card/70 p-3 text-sm">
+          {t.legal.englishOnly}
+        </p>
+      )}
       <p className="text-sm text-muted-foreground">Dated 2 December 2026</p>
       <p>
         By using AudioTwin (audiotwin.app), you agree to these terms. AudioTwin helps people find

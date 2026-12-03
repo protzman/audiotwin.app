@@ -4,6 +4,7 @@ import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 import { TIP_URL } from "@/lib/tip";
+import { t } from "@/lib/i18n";
 
 export default function TipLink({
   variant = "pill",
@@ -11,7 +12,7 @@ export default function TipLink({
   placement,
   onClick,
 }: {
-  variant?: "pill" | "card" | "text";
+  variant?: "pill" | "card";
   className?: string;
   /** Analytics label for where the link was shown; defaults to the variant. */
   placement?: string;
@@ -41,7 +42,8 @@ export default function TipLink({
           asChild
           variant="ghost"
           size="sm"
-          className="relative h-8 rounded-full bg-background px-3 text-xs hover:bg-background hover:text-primary"
+          // 25px inside the 1.5px glow ring = 28px, like the globe and avatar buttons.
+          className="relative h-[25px] gap-1 rounded-full bg-background px-2.5 text-xs hover:bg-background hover:text-primary"
         >
           <a
             href={TIP_URL}
@@ -49,13 +51,11 @@ export default function TipLink({
             rel="noopener noreferrer"
             onClick={() => track("tip_click", { placement: variant })}
           >
-            <Coffee className="size-3.5" /> Tip
+            <Coffee className="size-3" /> {t.header.tip}
           </a>
         </Button>
       </span>
     );
-
-  if (variant === "text") return link(<>Buy me a coffee ☕</>, "hover:text-foreground");
 
   return link(
     <>
@@ -64,10 +64,8 @@ export default function TipLink({
       </div>
       {/* data-nosnippet: keep this out of Google's result description. */}
       <div className="min-w-0" data-nosnippet>
-        <p className="font-semibold">Enjoying AudioTwin?</p>
-        <p className="text-sm text-muted-foreground">
-          It's free and made by one person. A coffee keeps the servers on.
-        </p>
+        <p className="font-semibold">{t.tip.title}</p>
+        <p className="text-sm text-muted-foreground">{t.tip.body}</p>
       </div>
     </>,
     "flex items-center gap-4 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur transition-colors hover:border-primary/50",

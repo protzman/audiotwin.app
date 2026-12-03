@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Page from "@/components/Page";
 import { Button } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 
 /**
  * Loading screen for data that must come from the server. If it takes over 10 s (offline, an
@@ -16,17 +17,14 @@ export default function Connecting() {
     <Page center map="keep">
       {slow ? (
         <div className="grid max-w-sm gap-3 text-center">
-          <p className="font-semibold">Still connecting…</p>
-          <p className="text-sm text-muted-foreground">
-            We can't reach AudioTwin right now. Check your connection, or pause your ad blocker for
-            this site.
-          </p>
+          <p className="font-semibold">{t.connecting.slowTitle}</p>
+          <p className="text-sm text-muted-foreground">{t.connecting.slowBody}</p>
           <Button variant="outline" onClick={() => window.location.reload()}>
-            Try again
+            {t.common.tryAgain}
           </Button>
         </div>
       ) : (
-        "Loading…"
+        t.common.loading
       )}
     </Page>
   );

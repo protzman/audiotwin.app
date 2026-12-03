@@ -25,7 +25,7 @@ describe("message time groups", () => {
   });
   it("formats a timestamp in the user's locale", () => {
     expect(formatMessageTime(1700000000000)).toBe(
-      new Intl.DateTimeFormat(undefined, {
+      new Intl.DateTimeFormat("en", {
         month: "short",
         day: "numeric",
         hour: "numeric",

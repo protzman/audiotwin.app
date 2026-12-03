@@ -22,6 +22,7 @@ import TipLink from "@/components/TipLink";
 import { TIP_URL } from "@/lib/tip";
 import { Composer } from "./Composer";
 import { MessageList } from "./MessageList";
+import { t } from "@/lib/i18n";
 
 export type ChatRoomProps = {
   pairKey: string;
@@ -31,11 +32,6 @@ export type ChatRoomProps = {
   subtitle?: string;
   status: PairDoc["status"];
 };
-const icebreakers = [
-  "What's your #1 song this year?",
-  "Which artist deserves more love?",
-  "What's your dream concert?",
-];
 
 // Keyed state prevents a previous room's messages or drafts appearing in another room.
 export default function ChatRoom(props: ChatRoomProps) {
@@ -77,9 +73,7 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
     } catch (error) {
       const code =
         typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
-      toast.error(
-        code === "permission-denied" ? "Slow down a sec" : "Message couldn't send. Try again.",
-      );
+      toast.error(code === "permission-denied" ? t.chat.slowDown : t.chat.sendFailed);
     }
   }
   async function confirm() {
@@ -89,22 +83,22 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
       if (dialog === "block") {
         await blockPair(pairKey, uid);
         setLocallyBlocked(true);
-        toast.success("Chat blocked");
+        toast.success(t.chat.blockedToast);
       } else {
         await reportPair(pairKey, uid, reason);
         setReason("");
-        toast.success("Report received. Thank you.");
+        toast.success(t.chat.reported);
       }
       setDialog(null);
     } catch {
-      toast.error("Couldn't save that. Please try again.");
+      toast.error(t.chat.actionFailed);
     } finally {
       setBusy(false);
     }
   }
   return (
     <section
-      aria-label={`Chat with ${twinName}`}
+      aria-label={t.chat.with(twinName)}
       className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-1 flex-col overflow-hidden border-t border-white/10 bg-zinc-950/80 text-zinc-100 backdrop-blur-md md:rounded-2xl md:border"
     >
       <header className="flex shrink-0 items-center gap-2 border-b border-white/10 py-1.5 pr-1.5 pl-4">
@@ -115,7 +109,7 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
         <Button
           variant="ghost"
           className="size-10"
-          aria-label="Chat options"
+          aria-label={t.chat.options}
           onClick={() => setDialog("menu")}
         >
           <MoreHorizontal />
@@ -127,9 +121,7 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
           role="status"
           className="border-b border-white/10 bg-zinc-900 px-4 py-3 text-sm text-zinc-300"
         >
-          {blocked
-            ? "This chat is blocked. You don't need to do anything else."
-            : "Your twin hasn't joined yet. Your conversation can start when they arrive."}
+          {blocked ? t.chat.blockedNote : t.chat.notJoined}
         </p>
       )}
       {failed ? (
@@ -137,23 +129,21 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
           role="alert"
           className="flex flex-1 items-center justify-center p-6 text-center text-zinc-400"
         >
-          Couldn't load this conversation. Reopen the chat to try again.
+          {t.chat.loadFailed}
         </div>
       ) : !loaded ? (
         <p role="status" className="flex-1 p-6 text-center text-zinc-400">
-          Tuning in…
+          {t.chat.tuningIn}
         </p>
       ) : messages.length ? (
         <MessageList messages={messages} uid={uid} />
       ) : (
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 overflow-y-auto p-6 text-center">
           <Sparkles className="size-10 text-lime-300" />
-          <h2 className="text-2xl font-bold">Say hi to your Audio Twin 👋</h2>
-          <p className="max-w-xs text-sm text-zinc-400">
-            Your taste already clicked. Start with a little music talk.
-          </p>
+          <h2 className="text-2xl font-bold">{t.chat.sayHi}</h2>
+          <p className="max-w-xs text-sm text-zinc-400">{t.chat.sayHiBody}</p>
           <div className="grid w-full max-w-sm gap-2">
-            {icebreakers.map((text) => (
+            {t.chat.icebreakers.map((text) => (
               <button
                 key={text}
                 type="button"
@@ -181,17 +171,17 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
           <DialogHeader>
             <DialogTitle>
               {dialog === "menu"
-                ? "Chat options"
+                ? t.chat.options
                 : dialog === "block"
-                  ? "Block this chat?"
-                  : "Report this chat"}
+                  ? t.chat.blockTitle
+                  : t.chat.reportTitle}
             </DialogTitle>
             <DialogDescription className="text-zinc-400">
               {dialog === "menu"
-                ? "Make this space comfortable for you."
+                ? t.chat.menuBody
                 : dialog === "block"
-                  ? "Both of you will be unable to send more messages in this conversation."
-                  : "Tell us what happened. Your report will be sent for review."}
+                  ? t.chat.blockBody
+                  : t.chat.reportBody}
             </DialogDescription>
           </DialogHeader>
           {dialog === "menu" ? (
@@ -203,7 +193,7 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
                 onClick={() => setDialog("block")}
               >
                 <ShieldBan />
-                Block
+                {t.chat.block}
               </Button>
               <Button
                 variant="ghost"
@@ -211,7 +201,7 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
                 onClick={() => setDialog("report")}
               >
                 <Flag />
-                Report
+                {t.chat.report}
               </Button>
             </div>
           ) : (
@@ -219,7 +209,7 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
               {dialog === "report" && (
                 <div>
                   <label htmlFor="report-reason" className="mb-2 block text-sm">
-                    Reason
+                    {t.chat.reason}
                   </label>
                   <textarea
                     id="report-reason"
@@ -240,14 +230,18 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
                   disabled={busy}
                   onClick={() => setDialog(null)}
                 >
-                  Cancel
+                  {t.common.cancel}
                 </Button>
                 <Button
                   className="min-h-11 bg-lime-300 text-black hover:bg-lime-200"
                   disabled={busy || (dialog === "report" && !reason.trim())}
                   onClick={() => void confirm()}
                 >
-                  {busy ? "Saving…" : dialog === "block" ? "Block chat" : "Send report"}
+                  {busy
+                    ? t.common.saving
+                    : dialog === "block"
+                      ? t.chat.blockChat
+                      : t.chat.sendReport}
                 </Button>
               </DialogFooter>
             </>
@@ -266,13 +260,10 @@ function SafetyNote({ pairKey }: { pairKey: string }) {
   return (
     <div className="flex shrink-0 items-start gap-2 border-b border-white/10 bg-amber-300/10 px-4 py-2 text-xs text-amber-100">
       <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden="true" />
-      <p className="flex-1">
-        Stay safe: don't click links or share personal details like your phone number, address or
-        passwords. Report anything suspicious from the ⋯ menu.
-      </p>
+      <p className="flex-1">{t.chat.safety}</p>
       <button
         type="button"
-        aria-label="Dismiss safety tip"
+        aria-label={t.chat.dismissSafety}
         className="-m-1 p-1 text-amber-200/70 hover:text-amber-100"
         onClick={() => {
           localStorage.setItem(key, "1");
@@ -318,7 +309,7 @@ function TipNudge({
       />
       <button
         type="button"
-        aria-label="Close"
+        aria-label={t.common.close}
         onClick={close}
         className="absolute top-2 right-2 rounded-full p-1.5 text-muted-foreground hover:text-foreground"
       >

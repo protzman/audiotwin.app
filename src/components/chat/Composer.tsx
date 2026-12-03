@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { MESSAGE_MAX } from "@/lib/match/types";
 import { Button } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 
 export type ComposerProps = {
   value: string;
@@ -38,12 +39,12 @@ export function Composer({ value, onChange, onSend, disabled = false }: Composer
       <div className="flex items-end gap-2">
         <textarea
           ref={input}
-          aria-label="Message your Audio Twin"
+          aria-label={t.chat.messageLabel}
           rows={1}
           value={value}
           disabled={disabled || sending}
           maxLength={MESSAGE_MAX}
-          placeholder={disabled ? "Chat is unavailable" : "Find your frequency…"}
+          placeholder={disabled ? t.chat.unavailable : t.chat.placeholder}
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={(event) => {
             const touch =
@@ -62,7 +63,7 @@ export function Composer({ value, onChange, onSend, disabled = false }: Composer
         />
         <Button
           type="submit"
-          aria-label={sending ? "Sending message" : "Send message"}
+          aria-label={sending ? t.chat.sendingMessage : t.chat.send}
           disabled={disabled || sending || !value.trim()}
           className="size-12 rounded-full bg-lime-300 text-black hover:bg-lime-200"
         >

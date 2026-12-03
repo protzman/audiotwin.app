@@ -8,6 +8,7 @@ import NotFound from "@/pages/NotFound";
 import { useAuth } from "@/lib/auth";
 import { usePair, useUserCard } from "@/lib/live";
 import { PAIR_ID_RE } from "@/lib/match/pairKey";
+import { t } from "@/lib/i18n";
 
 export default function Twin() {
   const { pairKey } = useParams();
@@ -26,12 +27,12 @@ export default function Twin() {
   const twin = useUserCard(twinUid);
 
   if (!validKey || pair.error || (!pair.loading && !pair.data))
-    return <NotFound message="This chat doesn't exist, or it isn't yours." />;
+    return <NotFound message={t.notFound.chat} />;
   if (pair.loading || me.loading || !pair.data || !me.data) return <Connecting />;
 
   const p = pair.data;
   const twinName =
-    twin.data?.revealName && twin.data.displayName ? twin.data.displayName : "Your Audio Twin";
+    twin.data?.revealName && twin.data.displayName ? twin.data.displayName : t.chat.yourTwin;
 
   return (
     <Page bare wide map={{ state: "connected", self: me.data.selfGeo, twin: me.data.twinGeo }}>

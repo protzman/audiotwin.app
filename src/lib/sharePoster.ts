@@ -3,6 +3,8 @@
  * device, so nothing is uploaded. It only shows what's on my own slide about my twin (the city
  * Spotify gave) and the two shared artists, never anything about me.
  */
+import { locale, t } from "@/lib/i18n";
+
 export const SITE_URL = "https://audiotwin.app";
 
 export type PosterInput = {
@@ -19,20 +21,19 @@ const LIME = "#B5FF3F";
 const PURPLE = "#C6A0FF";
 const FONT = '"Nunito Variable", ui-rounded, system-ui, sans-serif';
 
-const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
-
-/** "Gent, Belgium" */
+/** "Gent, Belgium", with the country named in the visitor's language ("Gent, Bélgica"). */
 export function placeLabel(city: string, cc: string) {
-  const country = countryNames.of(cc.toUpperCase());
+  let country: string | undefined;
+  try {
+    country = new Intl.DisplayNames([locale], { type: "region" }).of(cc.toUpperCase());
+  } catch {
+    // Unknown region code: just the city.
+  }
   return country ? `${city}, ${country}` : city;
 }
 
-/** The main share: an invite for friends to find their own twin. */
-export const INVITE_TEXT =
-  "Spotify Wrapped gave you an Audio Twin too. I just put mine on AudioTwin to find who it is. Find yours:";
-
 export function shareText(p: PosterInput) {
-  return `Looking for my Spotify Audio Twin near ${placeLabel(p.twinCity, p.twinCountry)}. We both hop between ${p.artistA} and ${p.artistB}. Is it you? Find yours at ${SITE_URL}`;
+  return t.share.posterText(placeLabel(p.twinCity, p.twinCountry), p.artistA, p.artistB, SITE_URL);
 }
 
 /** Break text into at most `maxLines` lines that fit `width`, ending with "…" if cut short. */
@@ -98,11 +99,11 @@ export async function drawPoster(p: PosterInput): Promise<Blob> {
   let y = 380;
   ctx.fillStyle = LIME;
   ctx.font = `900 180px ${FONT}`;
-  ctx.fillText("Missing", pad, y, inner);
+  ctx.fillText(t.poster.missing, pad, y, inner);
   y += 90;
   ctx.fillStyle = "#fff";
   ctx.font = `800 64px ${FONT}`;
-  ctx.fillText("my Spotify Audio Twin", pad, y, inner);
+  ctx.fillText(t.poster.subtitle, pad, y, inner);
 
   const label = (text: string) => {
     y += 110;
@@ -119,16 +120,16 @@ export async function drawPoster(p: PosterInput): Promise<Blob> {
     }
   };
 
-  label("Last seen near");
+  label(t.poster.lastSeen);
   value(placeLabel(p.twinCity, p.twinCountry), "#fff", 72, 2);
-  label("We both hop between");
+  label(t.poster.hop);
   value(`${p.artistA} & ${p.artistB}`, PURPLE, 60, 3);
-  label("Listening age");
-  value(`${p.listeningDecade}s`, "#fff", 60, 1);
+  label(t.poster.listeningAge);
+  value(t.submit.decade(p.listeningDecade), "#fff", 60, 1);
 
   ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
   ctx.font = `700 40px ${FONT}`;
-  ctx.fillText("Is it you? Find your twin at", pad, H - 150);
+  ctx.fillText(t.poster.cta, pad, H - 150, inner);
   ctx.fillStyle = LIME;
   ctx.font = `900 64px ${FONT}`;
   ctx.fillText(SITE_URL.replace("https://", ""), pad, H - 80);

@@ -5,8 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandItem, CommandList } from "@/components/ui/command";
 import { ZODIAC, ZODIAC_SYMBOL, type Zodiac } from "@/lib/match/fields";
-
-const name = (z: Zodiac) => z[0].toUpperCase() + z.slice(1);
+import { t } from "@/lib/i18n";
 
 /** Star-sign dropdown built like CityPicker (Popover + Command) so both pickers match. */
 export default function ZodiacPicker({
@@ -42,7 +41,7 @@ export default function ZodiacPicker({
             className="min-h-12 w-full justify-between text-left"
           >
             <span className={current ? "truncate" : "truncate text-muted-foreground"}>
-              {current ? `${ZODIAC_SYMBOL[current]} ${name(current)}` : "Pick one"}
+              {current ? `${ZODIAC_SYMBOL[current]} ${t.zodiac[current]}` : t.zodiacPicker.pick}
             </span>
             <ChevronsUpDown className="shrink-0 opacity-50" aria-hidden="true" />
           </Button>
@@ -65,7 +64,7 @@ export default function ZodiacPicker({
                   }}
                 >
                   <span className="w-5 text-center">{ZODIAC_SYMBOL[z]}</span>
-                  {name(z)}
+                  {t.zodiac[z]}
                 </CommandItem>
               ))}
             </CommandList>

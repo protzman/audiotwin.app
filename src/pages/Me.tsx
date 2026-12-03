@@ -22,6 +22,7 @@ import { reportPair } from "@/lib/chat";
 import { track } from "@/lib/analytics";
 import { usePair, useUserCard } from "@/lib/live";
 import TellFriends from "@/components/TellFriends";
+import { t } from "@/lib/i18n";
 
 export default function Me() {
   const { user } = useAuth();
@@ -74,7 +75,7 @@ export default function Me() {
   if (alreadySeen)
     return (
       <Page center map="keep">
-        Opening your chat…
+        {t.me.opening}
       </Page>
     );
 
@@ -84,14 +85,12 @@ export default function Me() {
       <Page map={{ state: "connected", self: c.selfGeo, twin: c.twinGeo }}>
         <section className="flex min-h-[55dvh] flex-col justify-end pb-6">
           <p className="font-mono text-sm font-semibold text-primary">
-            It's a match · {c.selfGeo.name} ⟷ {c.twinGeo.name}
+            {t.me.match(c.selfGeo.name, c.twinGeo.name)}
           </p>
           <h1 className="mt-3 text-4xl leading-tight font-black text-balance">
-            {revealed ? `${revealed} is here.` : `Your Audio Twin from ${c.twinGeo.name} is here.`}
+            {revealed ? t.me.namedHere(revealed) : t.me.twinHere(c.twinGeo.name)}
           </h1>
-          <p className="mt-3 text-muted-foreground">
-            Your twin locked in a matching card. Say hi! You can stay anonymous as long as you like.
-          </p>
+          <p className="mt-3 text-muted-foreground">{t.me.matchedBody}</p>
           <Button
             size="lg"
             className="mt-6 h-12 rounded-full font-bold"
@@ -100,7 +99,7 @@ export default function Me() {
               void navigate(`/twin/${c.pairKey}`);
             }}
           >
-            View chat
+            {t.me.viewChat}
           </Button>
         </section>
         <NameSettings uid={uid} card={c} />
@@ -114,17 +113,15 @@ export default function Me() {
     <Page map={{ state: "waiting", self: c.selfGeo, twin: c.twinGeo }}>
       <section className="flex min-h-[55dvh] flex-col justify-end pb-6">
         <p className="flex items-center gap-2 font-mono text-sm font-semibold text-primary">
-          Card locked
+          {t.me.cardLocked}
           <Badge variant="outline" className="rounded-full border-primary text-primary">
-            waiting
+            {t.me.waiting}
           </Badge>
         </p>
         <h1 className="mt-3 text-4xl leading-tight font-black text-balance">
-          Your twin in {c.twinGeo.name} hasn't shown up yet.
+          {t.me.notYet(c.twinGeo.name)}
         </h1>
-        <p className="mt-3 text-muted-foreground">
-          You can leave this page. Your chat opens as soon as they lock in a matching card.
-        </p>
+        <p className="mt-3 text-muted-foreground">{t.me.waitingBody}</p>
         {pair.data && (
           <TellFriends
             className="mt-6"
@@ -155,17 +152,14 @@ function Conflict({ uid, pairKey }: { uid: string; pairKey: string }) {
   const [sent, setSent] = useState(false);
   return (
     <Page center>
-      <h1 className="text-3xl font-black">Your twin's seat is taken.</h1>
-      <p className="mt-3 text-muted-foreground">
-        Someone already matched with a card identical to yours. If you think they're not the real
-        twin, tell us. We review every report.
-      </p>
+      <h1 className="text-3xl font-black">{t.me.conflictTitle}</h1>
+      <p className="mt-3 text-muted-foreground">{t.me.conflictBody}</p>
       {sent ? (
-        <p className="mt-6 text-primary">Thanks, we'll take a look.</p>
+        <p className="mt-6 text-primary">{t.me.reportThanks}</p>
       ) : (
         <div className="mt-6 grid w-full gap-3">
           <Textarea
-            placeholder="Anything we should know? (optional)"
+            placeholder={t.me.reportPlaceholder}
             maxLength={500}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
@@ -176,11 +170,11 @@ function Conflict({ uid, pairKey }: { uid: string; pairKey: string }) {
                 await reportPair(pairKey, uid, reason || "conflict: seat taken");
                 setSent(true);
               } catch {
-                toast.error("Couldn't send. Try again.");
+                toast.error(t.me.sendFailed);
               }
             }}
           >
-            Report it
+            {t.me.reportIt}
           </Button>
         </div>
       )}
@@ -202,19 +196,15 @@ function Reenter() {
   const [open, setOpen] = useState(false);
   return (
     <Page center>
-      <p className="font-mono text-sm font-semibold text-primary">Matching update</p>
-      <h1 className="mt-3 text-3xl font-black text-balance">Please enter your card again.</h1>
-      <p className="mt-3 text-muted-foreground">
-        We made matching simpler and more exact, so your twin can find you right away. Re-enter your
-        card once to keep waiting for them. Use your age on Dec 2, even if you've had a birthday
-        since.
-      </p>
+      <p className="font-mono text-sm font-semibold text-primary">{t.me.updateLabel}</p>
+      <h1 className="mt-3 text-3xl font-black text-balance">{t.me.reenterTitle}</h1>
+      <p className="mt-3 text-muted-foreground">{t.me.reenterBody}</p>
       <Button
         size="lg"
         className="mt-6 h-12 w-full rounded-full font-bold"
         onClick={() => setOpen(true)}
       >
-        Re-enter my card
+        {t.me.reenter}
       </Button>
       <StartOverDialog open={open} onOpenChange={setOpen} />
     </Page>
@@ -227,12 +217,10 @@ function StartOver() {
   return (
     <>
       <div className="rounded-2xl border border-border bg-card/70 p-4 text-sm backdrop-blur">
-        <p className="font-semibold">Made a mistake on your card?</p>
-        <p className="mt-1 text-muted-foreground">
-          Start over to enter it again. Your account stays, only your card is removed.
-        </p>
+        <p className="font-semibold">{t.me.mistakeTitle}</p>
+        <p className="mt-1 text-muted-foreground">{t.me.mistakeBody}</p>
         <Button variant="outline" size="sm" className="mt-3" onClick={() => setOpen(true)}>
-          Start over
+          {t.me.startOver}
         </Button>
       </div>
       <StartOverDialog open={open} onOpenChange={setOpen} />
@@ -258,26 +246,23 @@ function StartOverDialog({
     } catch (e) {
       setBusy(false);
       onOpenChange(false);
-      if (e instanceof AlreadyMatchedError) toast.success("Your twin just found you!");
-      else toast.error("Couldn't start over. Check your connection and try again.");
+      if (e instanceof AlreadyMatchedError) toast.success(t.me.twinFound);
+      else toast.error(t.me.startOverFailed);
     }
   };
   return (
     <Dialog open={open} onOpenChange={(o) => !busy && onOpenChange(o)}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Start over?</DialogTitle>
-          <DialogDescription>
-            Your current card is deleted and you'll fill it in again. If your twin hasn't joined
-            yet, you won't lose them. They'll find your new card as long as it matches their slide.
-          </DialogDescription>
+          <DialogTitle>{t.me.startOverTitle}</DialogTitle>
+          <DialogDescription>{t.me.startOverBody}</DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2">
           <Button variant="outline" disabled={busy} onClick={() => onOpenChange(false)}>
-            Keep my card
+            {t.me.keepCard}
           </Button>
           <Button disabled={busy} onClick={go}>
-            {busy ? "Deleting…" : "Delete and start over"}
+            {busy ? t.common.deleting : t.me.deleteAndStart}
           </Button>
         </DialogFooter>
       </DialogContent>

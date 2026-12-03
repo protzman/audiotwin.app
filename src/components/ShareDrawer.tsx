@@ -11,7 +11,8 @@ import {
 } from "@/components/ui/drawer";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import { INVITE_TEXT, SITE_URL, drawPoster, shareText, type PosterInput } from "@/lib/sharePoster";
+import { SITE_URL, drawPoster, shareText, type PosterInput } from "@/lib/sharePoster";
+import { t } from "@/lib/i18n";
 
 const FILE_NAME = "my-audio-twin.png";
 
@@ -63,18 +64,17 @@ export default function ShareDrawer({
       await navigator.share(data);
       track("share", { method });
     } catch (e) {
-      if ((e as Error).name !== "AbortError")
-        toast.error("Couldn't open sharing. Copy the link instead.");
+      if ((e as Error).name !== "AbortError") toast.error(t.share.shareFailed);
     }
   };
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(`${INVITE_TEXT} ${SITE_URL}`);
-      toast.success("Link copied. Paste it anywhere.");
+      await navigator.clipboard.writeText(`${t.share.invite} ${SITE_URL}`);
+      toast.success(t.share.copied);
       track("share", { method: "invite_copy" });
     } catch {
-      toast.error("Couldn't copy.");
+      toast.error(t.share.copyFailed);
     }
   };
 
@@ -82,11 +82,8 @@ export default function ShareDrawer({
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="mx-auto max-w-lg">
         <DrawerHeader>
-          <DrawerTitle className="text-xl font-black">Tell your friends</DrawerTitle>
-          <DrawerDescription>
-            Everyone got an Audio Twin in their Wrapped. Send them here to find theirs. The more
-            people on here, the better the odds yours shows up.
-          </DrawerDescription>
+          <DrawerTitle className="text-xl font-black">{t.share.title}</DrawerTitle>
+          <DrawerDescription>{t.share.body}</DrawerDescription>
         </DrawerHeader>
         <div
           className={cn("grid gap-2 px-4", !poster && "pb-[max(1rem,env(safe-area-inset-bottom))]")}
@@ -95,9 +92,9 @@ export default function ShareDrawer({
             <Button
               size="lg"
               className="h-12 rounded-full font-bold"
-              onClick={() => share({ text: INVITE_TEXT, url: SITE_URL }, "invite_native")}
+              onClick={() => share({ text: t.share.invite, url: SITE_URL }, "invite_native")}
             >
-              <Share2 /> Share with friends
+              <Share2 /> {t.share.native}
             </Button>
           )}
           <Button
@@ -106,7 +103,7 @@ export default function ShareDrawer({
             className={canShare ? "rounded-full" : "h-12 rounded-full font-bold"}
             onClick={copy}
           >
-            <Link2 /> Copy link
+            <Link2 /> {t.share.copy}
           </Button>
         </div>
 
@@ -115,16 +112,14 @@ export default function ShareDrawer({
             {preview ? (
               <img
                 src={preview}
-                alt="Missing poster for your audio twin"
+                alt={t.share.posterAlt}
                 className="h-28 rounded-lg ring-1 ring-white/10"
               />
             ) : (
               <div className="aspect-[4/5] h-28 animate-pulse rounded-lg bg-white/5" />
             )}
             <div className="grid flex-1 gap-2">
-              <p className="text-sm text-muted-foreground">
-                Or post a missing poster to your story, in case your twin follows the same people.
-              </p>
+              <p className="text-sm text-muted-foreground">{t.share.posterPitch}</p>
               {canShareFile ? (
                 <Button
                   variant="outline"
@@ -132,7 +127,7 @@ export default function ShareDrawer({
                   className="w-fit rounded-full"
                   onClick={() => share({ files: [file], text: posterText }, "poster_native")}
                 >
-                  <Share2 /> Share poster
+                  <Share2 /> {t.share.sharePoster}
                 </Button>
               ) : (
                 <Button
@@ -147,7 +142,7 @@ export default function ShareDrawer({
                     download={FILE_NAME}
                     onClick={() => track("share", { method: "poster_download" })}
                   >
-                    <Download /> Save poster
+                    <Download /> {t.share.savePoster}
                   </a>
                 </Button>
               )}

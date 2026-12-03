@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Command, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { loadChunkFor, searchCities, type CityHit } from "@/lib/cities";
 import type { City } from "@/lib/match/schema";
+import { t } from "@/lib/i18n";
 
 function flag(cc: string) {
   return /^[a-z]{2}$/i.test(cc)
@@ -53,8 +54,8 @@ function useCitySearch(query: string) {
 export default function CityPicker({
   value,
   onChange,
-  placeholder = "Choose a city",
-  label = "City",
+  placeholder = t.cityPicker.placeholder,
+  label = t.cityPicker.label,
 }: {
   value?: City;
   onChange: (c: City) => void;
@@ -73,13 +74,13 @@ export default function CityPicker({
 
   const message =
     status === "idle"
-      ? "Start typing a city"
+      ? t.cityPicker.startTyping
       : status === "short"
-        ? "Keep typing…"
+        ? t.cityPicker.keepTyping
         : status === "loading" && !results.length
-          ? "Searching…"
+          ? t.cityPicker.searching
           : status === "ready" && !results.length
-            ? "No match. Try the nearest bigger town."
+            ? t.cityPicker.noMatch
             : null;
 
   return (
@@ -111,17 +112,17 @@ export default function CityPicker({
         >
           <Command shouldFilter={false}>
             <CommandInput
-              aria-label={`Search ${label.toLowerCase()}`}
-              placeholder="City, or city, state / country"
+              aria-label={t.cityPicker.search(label)}
+              placeholder={t.cityPicker.searchPlaceholder}
               value={query}
               onValueChange={setQuery}
             />
             <CommandList id={`${id}-list`}>
               {status === "error" ? (
                 <div className="p-4 text-sm">
-                  <p role="alert">Couldn't load cities.</p>
+                  <p role="alert">{t.cityPicker.loadFailed}</p>
                   <Button className="mt-2 min-h-11" onClick={retry}>
-                    Try again
+                    {t.common.tryAgain}
                   </Button>
                 </div>
               ) : message ? (

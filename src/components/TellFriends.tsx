@@ -4,6 +4,7 @@ import ShareDrawer from "@/components/ShareDrawer";
 import { Button } from "@/components/ui/button";
 import type { PosterInput } from "@/lib/sharePoster";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 /**
  * The full-width "Tell your friends" button and its share drawer. With a `poster` (a waiting
@@ -31,7 +32,7 @@ export default function TellFriends({
         className={cn("h-12 w-full rounded-full font-bold", className)}
         onClick={() => setOpen(true)}
       >
-        <Share2 /> Tell your friends
+        <Share2 /> {t.share.button}
       </Button>
       <ShareDrawer open={isOpen} onOpenChange={setOpen} poster={poster} />
     </>

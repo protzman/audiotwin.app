@@ -1,4 +1,5 @@
 import { openConsentSettings } from "@/lib/consent";
+import { locale, t } from "@/lib/i18n";
 
 const sections = [
   ["controller", "Who we are"],
@@ -17,8 +18,16 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <main className="mx-auto max-w-2xl space-y-5 px-5 py-12 text-base leading-7 text-foreground [&_h2]:mt-10 [&_h2]:scroll-mt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_a]:text-lime-400 [&_a]:underline [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
+    <main
+      lang="en"
+      className="mx-auto max-w-2xl space-y-5 px-5 py-12 text-base leading-7 text-foreground [&_h2]:mt-10 [&_h2]:scroll-mt-6 [&_h2]:text-xl [&_h2]:font-semibold [&_a]:text-lime-400 [&_a]:underline [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6"
+    >
       <h1 className="text-3xl font-bold tracking-tight">Privacy notice</h1>
+      {t.legal.englishOnly && (
+        <p lang={locale} className="rounded-xl border border-border bg-card/70 p-3 text-sm">
+          {t.legal.englishOnly}
+        </p>
+      )}
       <p className="text-sm text-muted-foreground">Dated 2 December 2026</p>
       <p>
         AudioTwin pairs people whose Spotify Wrapped 2026 Audio Twin slides mirror each other and

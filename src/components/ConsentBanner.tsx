@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { getConsent, onConsentChange, setConsent } from "@/lib/consent";
+import { t } from "@/lib/i18n";
 
 export default function ConsentBanner() {
   const [open, setOpen] = useState(() => !getConsent());
@@ -34,24 +35,23 @@ export default function ConsentBanner() {
   return (
     <section
       data-nosnippet
-      aria-label="Cookie settings"
+      aria-label={t.consent.label}
       className="dark fixed inset-x-0 bottom-0 z-40 max-h-[85dvh] overflow-y-auto border-t border-lime-400/30 bg-zinc-950 px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-zinc-100 shadow-2xl"
     >
       <div className="mx-auto max-w-3xl space-y-4">
-        <h2 className="text-lg font-semibold">Your cookies, your choice</h2>
+        <h2 className="text-lg font-semibold">{t.consent.title}</h2>
         <p className="text-sm leading-6 text-zinc-300">
-          We use cookies for analytics and ads only with your permission. The app works without
-          them.{" "}
+          {t.consent.body}{" "}
           <a href="/privacy" className="text-lime-400 underline">
-            Privacy policy
+            {t.consent.privacyLink}
           </a>
         </p>
         <div className="grid gap-2 sm:grid-cols-3">
           <Button variant="outline" className="min-h-11" onClick={() => save(false, false)}>
-            Reject non-essential
+            {t.consent.reject}
           </Button>
           <Button variant="outline" className="min-h-11" onClick={() => save(true, true)}>
-            Accept all
+            {t.consent.accept}
           </Button>
           <Button
             variant="outline"
@@ -60,17 +60,17 @@ export default function ConsentBanner() {
             aria-controls="consent-options"
             onClick={() => setExpanded(!expanded)}
           >
-            Choose
+            {t.consent.choose}
           </Button>
         </div>
         {expanded && (
           <div id="consent-options" className="space-y-3 border-t border-zinc-800 pt-3">
             <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4">
-              <span>Analytics</span>
+              <span>{t.consent.analytics}</span>
               <Switch checked={analytics} onCheckedChange={setAnalytics} />
             </label>
             <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4">
-              <span>Ads</span>
+              <span>{t.consent.ads}</span>
               <Switch checked={ads} onCheckedChange={setAds} />
             </label>
             <Button
@@ -78,7 +78,7 @@ export default function ConsentBanner() {
               className="min-h-11 w-full"
               onClick={() => save(analytics, ads)}
             >
-              Save
+              {t.consent.save}
             </Button>
           </div>
         )}

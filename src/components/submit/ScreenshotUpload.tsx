@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { track } from "@/lib/analytics";
 import type { OcrResult } from "@/lib/match/schema";
 import { runOcr } from "@/lib/ocr/ocr";
+import { t } from "@/lib/i18n";
 
 export type ScreenshotUploadProps = {
   /** previewUrls are owned by the caller (revoke when done). */
@@ -33,7 +34,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
   async function read(chosen: File[]) {
     const images = chosen.filter((f) => f.type.startsWith("image/")).slice(0, MAX_FILES);
     if (!images.length) {
-      setError("Choose screenshots of your Audio Twin slides.");
+      setError(t.upload.notImages);
       return;
     }
     track("upload_screenshot", { count: images.length });
@@ -47,9 +48,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
       const found = Object.keys(result.fields).length;
       track("ocr_done", { fields: found });
       if (!found) {
-        setError(
-          "We couldn't read that screenshot. If it isn't in English, type the details in instead. Your match will still work.",
-        );
+        setError(t.upload.unreadable);
         return;
       }
       onResult(
@@ -58,7 +57,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
       );
     } catch (e) {
       console.error(e);
-      if (mounted.current) setError("We couldn't read these images. Try again or type it in.");
+      if (mounted.current) setError(t.upload.failed);
     } finally {
       if (mounted.current) setRunning(false);
     }
@@ -68,19 +67,16 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
     <Card className="mx-auto w-full max-w-lg border border-lime-300/30 bg-zinc-950/40 text-white shadow-xl shadow-lime-300/5 backdrop-blur-xl">
       <CardContent className="space-y-5">
         <div>
-          <h2 className="text-xl font-bold">Add your Audio Twin screenshots</h2>
+          <h2 className="text-xl font-bold">{t.upload.title}</h2>
           <ol className="mt-3 space-y-3 text-sm text-zinc-300">
             <li>
-              <span className="font-mono text-lime-300">1.</span> "Your audio twin is close to…"
+              <span className="font-mono text-lime-300">1.</span> {t.upload.slide1}
             </li>
             <li>
-              <span className="font-mono text-lime-300">2.</span> "How you're connected"
+              <span className="font-mono text-lime-300">2.</span> {t.upload.slide2}
             </li>
           </ol>
-          <p className="mt-2 text-sm text-zinc-400">
-            Screenshots work best in English right now, but we're working on other languages too.
-            You can also tap "Type it in instead" below.
-          </p>
+          <p className="mt-2 text-sm text-zinc-400">{t.upload.languages}</p>
         </div>
 
         <input
@@ -88,7 +84,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
           type="file"
           accept="image/*"
           multiple
-          aria-label="Choose Audio Twin screenshots"
+          aria-label={t.upload.chooseLabel}
           className="sr-only"
           disabled={running}
           onChange={(event) => {
@@ -112,24 +108,21 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
         >
           <ImagePlus className="size-9" aria-hidden="true" />
           <span className="text-base font-semibold">
-            {files.length ? "Choose different screenshots" : "Tap to upload screenshots"}
+            {files.length ? t.upload.tapAgain : t.upload.tap}
           </span>
         </Button>
 
         {running && (
           <div role="status" className="space-y-2">
             <p className="text-sm text-lime-200">
-              Reading {files.length} screenshot{files.length > 1 ? "s" : ""} on your device…{" "}
-              {Math.round(progress * 100)}%
+              {t.upload.reading(files.length, Math.round(progress * 100))}
             </p>
             <Progress
-              aria-label="Reading screenshots"
+              aria-label={t.upload.readingLabel}
               value={Math.round(progress * 100)}
               className="h-3"
             />
-            <p className="text-xs text-zinc-500">
-              First time takes a little longer while the reader downloads.
-            </p>
+            <p className="text-xs text-zinc-500">{t.upload.firstTime}</p>
           </div>
         )}
 
@@ -146,7 +139,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
                 disabled={running}
                 onClick={() => void read(files)}
               >
-                Try again
+                {t.common.tryAgain}
               </Button>
             )}
           </div>
@@ -154,7 +147,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
 
         <p className="flex items-start gap-2 text-sm leading-relaxed text-zinc-400">
           <ShieldCheck className="size-4 shrink-0 text-lime-300" aria-hidden="true" />
-          Your screenshots are read on your phone and never uploaded.
+          {t.upload.private}
         </p>
         <Button
           type="button"
@@ -162,7 +155,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
           className="min-h-12 w-full text-zinc-300"
           onClick={onManual}
         >
-          Type it in instead
+          {t.upload.manual}
         </Button>
       </CardContent>
     </Card>

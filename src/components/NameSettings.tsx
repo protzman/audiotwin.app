@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { db } from "@/lib/db";
 import { PREVIEW, previewUpdate } from "@/lib/preview";
 import type { UserDoc } from "@/lib/match/types";
+import { t } from "@/lib/i18n";
 
 /** The name lives on this device until it's revealed; only then is it written to the card. */
 export const NAME_KEY = "audiotwin-name";
@@ -33,7 +34,7 @@ export default function NameSettings({ uid, card }: { uid: string; card: UserDoc
     const next = clean(name);
     if (next === lastSaved.current) return;
     setSaved(false);
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       localStorage.setItem(NAME_KEY, next);
       const done = () => {
         lastSaved.current = next;
@@ -42,26 +43,26 @@ export default function NameSettings({ uid, card }: { uid: string; card: UserDoc
       if (!card.revealName) return done();
       save(uid, { displayName: next })
         .then(done)
-        .catch(() => toast.error("Couldn't save your name. Check your connection."));
+        .catch(() => toast.error(t.name.saveFailed));
     }, SAVE_DELAY);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [name, uid, card.revealName]);
 
   const toggle = (revealName: boolean) =>
     save(uid, { revealName, displayName: revealName ? clean(name) : "" }).catch(() =>
-      toast.error("Couldn't save. Try again."),
+      toast.error(t.name.toggleFailed),
     );
 
   return (
     <div className="grid gap-3 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur">
       <div className="flex items-center justify-between gap-4">
-        <Label htmlFor="reveal">Show my name to my twin</Label>
+        <Label htmlFor="reveal">{t.name.show}</Label>
         <Switch id="reveal" checked={card.revealName} onCheckedChange={toggle} />
       </div>
       <div className="relative">
         <Input
-          aria-label="Display name"
-          placeholder="Display name"
+          aria-label={t.name.label}
+          placeholder={t.name.label}
           maxLength={40}
           className="w-full pr-9"
           value={name}
@@ -69,7 +70,7 @@ export default function NameSettings({ uid, card }: { uid: string; card: UserDoc
         />
         {saved && (
           <Check
-            aria-label="Saved"
+            aria-label={t.name.saved}
             className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-primary"
           />
         )}

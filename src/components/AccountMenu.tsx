@@ -20,6 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { signInWithGoogle, signOut, useAuth } from "@/lib/auth";
+import { t } from "@/lib/i18n";
 
 /** Header account bubble (same size as the ghost Tip button) with switch / sign out. */
 export default function AccountMenu() {
@@ -30,7 +31,7 @@ export default function AccountMenu() {
   const [deleting, setDeleting] = useState(false);
   if (!user) return null;
 
-  const label = user.email ?? user.displayName ?? "Signed in";
+  const label = user.email ?? user.displayName ?? t.account.signedIn;
   const initial = (user.displayName ?? user.email ?? "?").trim()[0]?.toUpperCase() ?? "?";
 
   const switchAccount = async () => {
@@ -39,7 +40,7 @@ export default function AccountMenu() {
       await signInWithGoogle(); // Google always shows the account chooser
       void navigate("/me");
     } catch {
-      toast.error("Couldn't switch accounts. Try again.");
+      toast.error(t.account.switchFailed);
       void navigate("/login");
     }
   };
@@ -51,11 +52,11 @@ export default function AccountMenu() {
       const { deleteMyData } = await import("@/lib/deleteData");
       await deleteMyData();
       setConfirmDelete(false);
-      toast.success("Your data and account were deleted.");
+      toast.success(t.account.deleted);
       void navigate("/", { replace: true });
     } catch (e) {
       console.error(e);
-      toast.error("Couldn't finish deleting. Please try again.");
+      toast.error(t.account.deleteFailed);
     } finally {
       setDeleting(false);
     }
@@ -68,20 +69,20 @@ export default function AccountMenu() {
           <Button
             variant="ghost"
             size="icon"
-            aria-label={`Account: ${label}`}
-            className="group size-8 overflow-hidden rounded-full p-0 opacity-50 transition-opacity hover:opacity-100 data-[state=open]:opacity-100"
+            aria-label={t.account.label(label)}
+            className="group size-7 overflow-hidden rounded-full p-0 opacity-60 transition-opacity hover:opacity-100 data-[state=open]:opacity-100"
           >
             {user.photoURL && !imgFailed ? (
               <img
                 src={user.photoURL}
                 alt=""
                 referrerPolicy="no-referrer"
-                className="size-7 rounded-full grayscale transition group-hover:opacity-100 group-hover:grayscale-0 group-data-[state=open]:opacity-100 group-data-[state=open]:grayscale-0"
+                className="size-6 rounded-full grayscale transition group-hover:opacity-100 group-hover:grayscale-0 group-data-[state=open]:opacity-100 group-data-[state=open]:grayscale-0"
                 onError={() => setImgFailed(true)}
               />
             ) : (
-              <span className="flex size-7 items-center justify-center rounded-full bg-zinc-800 text-xs font-bold text-zinc-300 transition group-hover:bg-zinc-700 group-hover:text-white">
-                {user.email || user.displayName ? initial : <UserRound className="size-4" />}
+              <span className="flex size-6 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-bold text-zinc-300 transition group-hover:bg-zinc-700 group-hover:text-white">
+                {user.email || user.displayName ? initial : <UserRound className="size-3.5" />}
               </span>
             )}
           </Button>
@@ -92,16 +93,16 @@ export default function AccountMenu() {
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => void switchAccount()}>
-            <ArrowLeftRight /> Switch account
+            <ArrowLeftRight /> {t.account.switch}
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={() => void signOut().then(() => navigate("/", { replace: true }))}
           >
-            <LogOut /> Sign out
+            <LogOut /> {t.account.signOut}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirmDelete(true)}>
-            <Trash2 /> Delete my data
+            <Trash2 /> {t.account.deleteData}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -109,22 +110,19 @@ export default function AccountMenu() {
       <Dialog open={confirmDelete} onOpenChange={(o) => !deleting && setConfirmDelete(o)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete all your data?</DialogTitle>
-            <DialogDescription>
-              This permanently deletes your card, your messages, and your AudioTwin sign-in. If you
-              have a twin, your chat with them closes for good. This can't be undone.
-            </DialogDescription>
+            <DialogTitle>{t.account.deleteTitle}</DialogTitle>
+            <DialogDescription>{t.account.deleteBody}</DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
             <Button variant="outline" disabled={deleting} onClick={() => setConfirmDelete(false)}>
-              Cancel
+              {t.common.cancel}
             </Button>
             <Button
               variant="destructive"
               disabled={deleting}
               onClick={() => void removeEverything()}
             >
-              {deleting ? "Deleting…" : "Delete everything"}
+              {deleting ? t.common.deleting : t.account.deleteConfirm}
             </Button>
           </DialogFooter>
         </DialogContent>
