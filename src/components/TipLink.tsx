@@ -62,7 +62,8 @@ export default function TipLink({
       <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
         <Coffee className="size-5" />
       </div>
-      <div className="min-w-0">
+      {/* data-nosnippet: keep this out of Google's result description. */}
+      <div className="min-w-0" data-nosnippet>
         <p className="font-semibold">Enjoying AudioTwin?</p>
         <p className="text-sm text-muted-foreground">
           It's free and made by one person. A coffee keeps the servers on.

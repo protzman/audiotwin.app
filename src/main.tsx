@@ -18,11 +18,21 @@ const app = (
   </StrictMode>
 );
 
-// "/" ships prerendered HTML (scripts/prerender.mjs): adopt it instead of repainting it, so the
-// headline that's already on screen stays put. Every other route gets an empty #root.
+// "/" and "/faq" ship prerendered HTML (scripts/prerender.mjs): adopt it instead of repainting
+// it, so what's already on screen stays put. Every other route gets an empty #root. A lazy page
+// (the FAQ) must finish loading first, or the first render would be empty and not match.
 const root = document.getElementById("root")!;
-if (root.hasChildNodes() && location.pathname === "/") hydrateRoot(root, app);
-else createRoot(root).render(app);
+if (root.hasChildNodes()) {
+  const hydrate = () => hydrateRoot(root, app);
+  if (router.state.initialized) hydrate();
+  else {
+    const stop = router.subscribe((state) => {
+      if (!state.initialized) return;
+      stop();
+      hydrate();
+    });
+  }
+} else createRoot(root).render(app);
 
 // Overlays live in their own root so they never differ from the prerendered markup.
 const overlays = document.body.appendChild(document.createElement("div"));

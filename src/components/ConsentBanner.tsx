@@ -33,6 +33,7 @@ export default function ConsentBanner() {
   if (!open) return null;
   return (
     <section
+      data-nosnippet
       aria-label="Cookie settings"
       className="dark fixed inset-x-0 bottom-0 z-40 max-h-[85dvh] overflow-y-auto border-t border-lime-400/30 bg-zinc-950 px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-zinc-100 shadow-2xl"
     >

@@ -1,18 +1,46 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { FaqJsonLd } from "@/lib/seo";
 import Page from "@/components/Page";
 
 type QA = { q: string; a: React.ReactNode };
 
 const FAQ: QA[] = [
   {
-    q: "What is AudioTwin?",
+    q: "What is a Spotify Wrapped Audio Twin?",
     a: (
       <>
-        Spotify Wrapped tells you that you have an Audio Twin somewhere in the world, but not who
-        they are. AudioTwin lets the two of you find each other: you each enter what your slides
-        say, and when the details line up, you're matched into a private chat.
+        Your Audio Twin is the person Spotify Wrapped 2026 says listens most like you. Your Wrapped
+        shows the city they're close to, their age and star sign, and the two artists you both hop
+        between, but not their name or profile.
+      </>
+    ),
+  },
+  {
+    q: "How do I find my Spotify Audio Twin?",
+    a: (
+      <>
+        Spotify doesn't tell you who they are, so you both need to be on AudioTwin. Sign in, add
+        your Audio Twin slides (upload screenshots or type in what they say) and lock in your card.
+        When your twin does the same, the details line up and you're matched into a private chat.
+        Sharing AudioTwin with friends makes it more likely your twin hears about it.
+      </>
+    ),
+  },
+  {
+    q: "Can Spotify tell me who my Audio Twin is?",
+    a: (
+      <>
+        No. Spotify only shows a few details about your twin, not their name or account, and there's
+        no way to message them in the app. AudioTwin is a fan-made way for the two of you to find
+        each other, and isn't affiliated with Spotify.
+      </>
+    ),
+  },
+  {
+    q: "Is my Audio Twin a real person?",
+    a: (
+      <>
+        Yes, Spotify matches you with another real listener. You'll only meet them here if they add
+        their slide too, so it can take a while.
       </>
     ),
   },
@@ -118,20 +146,12 @@ const FAQ: QA[] = [
 ];
 
 export default function Faq() {
-  // Answers are JSX, so read their rendered text for the structured data.
-  const list = useRef<HTMLDivElement>(null);
-  const [items, setItems] = useState<{ q: string; a: string }[]>([]);
-  useEffect(() => {
-    const answers = list.current?.querySelectorAll("[data-answer]") ?? [];
-    setItems(FAQ.map(({ q }, i) => ({ q, a: answers[i]?.textContent?.trim() ?? "" })));
-  }, []);
   return (
     <Page>
-      {items.length > 0 && <FaqJsonLd items={items} />}
       <div className="mt-6 [&_a]:text-lime-400 [&_a]:underline">
         <h1 className="text-3xl font-black">Spotify Wrapped Audio Twin FAQ</h1>
         <p className="mt-2 text-muted-foreground">How AudioTwin finds your twin.</p>
-        <div ref={list} className="mt-6 grid gap-3">
+        <div className="mt-6 grid gap-3">
           {FAQ.map(({ q, a }) => (
             <details
               key={q}
