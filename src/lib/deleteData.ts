@@ -20,6 +20,7 @@ import { db } from "@/lib/db";
 import { PREVIEW, previewReset, previewSignOut, previewStartOver } from "@/lib/preview";
 import type { PairDoc, UserDoc } from "@/lib/match/types";
 import { NAME_KEY } from "@/components/NameSettings";
+import { deleteAllNotices } from "@/lib/notices";
 
 /** Thrown by startOver() when a twin joined before the card could be removed. */
 export class AlreadyMatchedError extends Error {
@@ -104,6 +105,7 @@ export async function deleteMyData() {
   }
 
   await deleteDoc(doc(db, "matchPoll", uid));
+  await deleteAllNotices(uid);
   if (card) await deleteDoc(doc(db, "users", uid));
 
   try {

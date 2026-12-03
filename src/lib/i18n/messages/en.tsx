@@ -276,6 +276,10 @@ const en = {
     keepCard: "Keep my card",
     deleteAndStart: "Delete and start over",
   },
+  notices: {
+    title: "Message from the AudioTwin team",
+    gotIt: "Got it",
+  },
   poll: {
     badge: "New",
     cardTitle: "Help us decide what's next",

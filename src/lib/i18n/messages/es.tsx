@@ -282,6 +282,10 @@ const es: Messages = {
     keepCard: "Mantener mi tarjeta",
     deleteAndStart: "Borrar y empezar de nuevo",
   },
+  notices: {
+    title: "Mensaje del equipo de AudioTwin",
+    gotIt: "Entendido",
+  },
   poll: {
     badge: "Nuevo",
     cardTitle: "Ayúdanos a decidir qué viene",

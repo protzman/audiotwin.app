@@ -283,6 +283,10 @@ const de: Messages = {
     keepCard: "Karte behalten",
     deleteAndStart: "Löschen und neu anfangen",
   },
+  notices: {
+    title: "Nachricht vom AudioTwin-Team",
+    gotIt: "Alles klar",
+  },
   poll: {
     badge: "Neu",
     cardTitle: "Hilf uns zu entscheiden, was als Nächstes kommt",

@@ -234,6 +234,18 @@ service cloud.firestore {
       allow delete: if signedIn() && userId == me();
     }
 
+    // ---------- inbox/{uid}/notices/{id}: messages from the AudioTwin team ----------
+    // Written only by the admin (scripts/admin.mjs, which bypasses these rules). The owner can read
+    // them, mark one seen once, or delete them. A TTL policy on expiresAt removes them.
+    match /inbox/{userId}/notices/{noticeId} {
+      allow read: if signedIn() && userId == me();
+      allow update: if signedIn() && userId == me()
+        && !('seenAt' in resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seenAt'])
+        && request.resource.data.seenAt == request.time;
+      allow delete: if signedIn() && userId == me();
+    }
+
     // ---------- reports ----------
     match /reports/{reportId} {
       allow create: if signedIn()

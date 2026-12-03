@@ -75,6 +75,11 @@ export default function Privacy() {
           &ldquo;Delete my data&rdquo; removes it.
         </li>
         <li>
+          If we send you a one-way message in the app (for example, about your report), we store it
+          with your user id until it expires, usually within a few weeks, or until you delete your
+          data. We can see whether you've opened it.
+        </li>
+        <li>
           Reports contain your user id, pair id, and the free-text reason you submit. Please avoid
           including unnecessary sensitive information.
         </li>
