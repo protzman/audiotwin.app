@@ -31,7 +31,7 @@ export default function Landing() {
     <Page>
       {/* Phones: leave room for the globe drawn at the top of the background (see DitherMap). */}
       <section className="flex flex-col pt-[calc(min(125vw,70dvh)*0.55)] pb-8 sm:min-h-[62dvh] sm:justify-end sm:pt-0">
-        <p className="font-mono text-sm font-semibold text-primary">Wrapped 2026</p>
+        <p className="font-mono text-sm font-semibold text-primary">Spotify Wrapped 2026</p>
         <h1 className="mt-3 text-5xl leading-[0.95] font-black tracking-tight text-balance sm:text-6xl">
           Somewhere out there is your Audio Twin.
         </h1>
@@ -63,6 +63,22 @@ export default function Landing() {
             </div>
           </div>
         ))}
+      </section>
+
+      <section className="pb-8 text-sm text-muted-foreground">
+        <h2 className="text-base font-semibold text-foreground">
+          What is a Spotify Wrapped Audio Twin?
+        </h2>
+        <p className="mt-2">
+          Spotify Wrapped 2026 tells you that one person out there listens the way you do: your
+          Audio Twin. It shows the city they're close to, their age and star sign, and the two
+          artists you both hop between, but not who they are. AudioTwin matches your Audio Twin
+          slide with theirs so the two of you can finally meet. It's free and needs no Spotify
+          login.{" "}
+          <Link to="/faq" className="text-primary underline">
+            How matching works
+          </Link>
+        </p>
       </section>
 
       <TipLink variant="card" />

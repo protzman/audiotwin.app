@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /me
+Disallow: /submit
+Disallow: /twin/
+Disallow: /login
+Disallow: /map-demo
+
+Sitemap: https://audiotwin.app/sitemap.xml

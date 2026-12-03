@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { FaqJsonLd } from "@/lib/seo";
 import Page from "@/components/Page";
 
 type QA = { q: string; a: React.ReactNode };
@@ -116,12 +118,20 @@ const FAQ: QA[] = [
 ];
 
 export default function Faq() {
+  // Answers are JSX, so read their rendered text for the structured data.
+  const list = useRef<HTMLDivElement>(null);
+  const [items, setItems] = useState<{ q: string; a: string }[]>([]);
+  useEffect(() => {
+    const answers = list.current?.querySelectorAll("[data-answer]") ?? [];
+    setItems(FAQ.map(({ q }, i) => ({ q, a: answers[i]?.textContent?.trim() ?? "" })));
+  }, []);
   return (
     <Page>
+      {items.length > 0 && <FaqJsonLd items={items} />}
       <div className="mt-6 [&_a]:text-lime-400 [&_a]:underline">
-        <h1 className="text-3xl font-black">FAQ</h1>
+        <h1 className="text-3xl font-black">Spotify Wrapped Audio Twin FAQ</h1>
         <p className="mt-2 text-muted-foreground">How AudioTwin finds your twin.</p>
-        <div className="mt-6 grid gap-3">
+        <div ref={list} className="mt-6 grid gap-3">
           {FAQ.map(({ q, a }) => (
             <details
               key={q}
@@ -136,7 +146,9 @@ export default function Faq() {
                   +
                 </span>
               </summary>
-              <div className="mt-3 text-sm leading-6 text-muted-foreground">{a}</div>
+              <div data-answer className="mt-3 text-sm leading-6 text-muted-foreground">
+                {a}
+              </div>
             </details>
           ))}
         </div>

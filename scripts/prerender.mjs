@@ -27,9 +27,30 @@ const cssTag = shell.match(/<link rel="stylesheet" crossorigin href="(\/assets\/
 if (!cssTag) throw new Error("prerender: stylesheet link not found");
 const css = readFileSync(path.join(dist, cssTag[1]), "utf8");
 
+// Search: the landing page is the canonical home (not the web.app domain), and tells Google
+// what the site is. Only here, not in app.html, so other routes don't all claim to be "/".
+const site = "https://audiotwin.app";
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "AudioTwin", alternateName: "Audio Twin", url: `${site}/` },
+    {
+      "@type": "WebApplication",
+      name: "AudioTwin",
+      url: `${site}/`,
+      applicationCategory: "SocialNetworkingApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      description:
+        "Find your Spotify Wrapped Audio Twin: add your Audio Twin slide, get matched with the real person, and chat.",
+    },
+  ],
+});
+const seo = `<link rel="canonical" href="${site}/" />\n    <meta name="robots" content="index, follow" />\n    <script type="application/ld+json">${jsonLd}</script>\n  `;
+
 const html = shell
   .replace(cssTag[0], () => `<style>${css}</style>`)
-  .replace("</head>", `  ${preload}</head>`)
+  .replace("</head>", () => `  ${seo}${preload}</head>`)
   .replace('<div id="root"></div>', `<div id="root">${await render()}</div>`);
 writeFileSync(shellPath, html);
 console.log(

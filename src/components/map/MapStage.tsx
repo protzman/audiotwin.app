@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import { Outlet } from "react-router";
 import type { City } from "@/lib/match/schema";
+import { RouteSeo } from "@/lib/seo";
 
 /**
  * One persistent background globe for the whole app. Pages describe the map they want and the
@@ -81,6 +82,7 @@ function BackgroundMap() {
 export function MapStageLayout() {
   return (
     <>
+      <RouteSeo />
       <BackgroundMap />
       <Outlet />
     </>
