@@ -283,6 +283,46 @@ const de: Messages = {
     keepCard: "Karte behalten",
     deleteAndStart: "Löschen und neu anfangen",
   },
+  poll: {
+    badge: "Neu",
+    cardTitle: "Hilf uns zu entscheiden, was als Nächstes kommt",
+    cardBody:
+      "Tausende von euch warten auf ihren Twin. Wir planen neue Wege, dich mit Leuten zu matchen, die so hören wie du. Sag uns, wie das funktionieren soll.",
+    cardCta: "Abstimmen, dauert 30 Sekunden",
+    votedTitle: "Danke fürs Abstimmen!",
+    votedBody: "Mit deinen Antworten entscheiden wir, was wir zuerst bauen.",
+    changeVote: "Meine Stimme ändern",
+    title: "Wie sollen wir dich matchen?",
+    intro:
+      "Wir bekommen Tausende Anmeldungen und planen deshalb ein paar neue Wege, Leute mit deinem Geschmack zu treffen – anhand deiner Top-5-Künstler- und Top-5-Songs-Slides. Deine Stimme entscheidet, was wir zuerst bauen.",
+    matchQ: "Matche mich mit Leuten, die … teilen",
+    match: {
+      artists5: {
+        label: "Genau meine Top-5-Künstler",
+        hint: "Ein 100-%-Match: seltener, aber am engsten",
+      },
+      mix: {
+        label: "3 meiner Top-5-Künstler und -Songs",
+        hint: "Eine Mischung aus gemeinsamen Künstlern und Songs",
+      },
+      songs3: { label: "3 meiner Top-5-Songs", hint: "Die Songs, die du am meisten gehört hast" },
+    },
+    groupQ: "Wenn du in einer Gruppe chatten würdest: Wie viele Leute sollten drin sein?",
+    group: {
+      one: "Nur 1 (zu zweit)",
+      small: "3–5 Leute",
+      medium: "6–10 Leute",
+      large: "Mehr als 10",
+    },
+    ideaLabel: "Noch andere Ideen? (optional)",
+    ideaPlaceholder: "Wie würdest du gern Leute treffen, die so hören wie du?",
+    later: "Vielleicht später",
+    send: "Stimme abschicken",
+    sending: "Wird gesendet…",
+    thanks: "Danke! Deine Stimme ist angekommen.",
+    failed:
+      "Deine Stimme konnte nicht gesendet werden. Prüf deine Verbindung und versuch es nochmal.",
+  },
   name: {
     show: "Meinem Twin meinen Namen zeigen",
     label: "Anzeigename",

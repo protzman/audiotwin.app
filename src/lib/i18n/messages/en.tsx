@@ -276,6 +276,42 @@ const en = {
     keepCard: "Keep my card",
     deleteAndStart: "Delete and start over",
   },
+  poll: {
+    badge: "New",
+    cardTitle: "Help us decide what's next",
+    cardBody:
+      "Thousands of you are waiting for your twin. We're planning new ways to match you with people who listen like you. Tell us how it should work.",
+    cardCta: "Vote, it takes 30 seconds",
+    votedTitle: "Thanks for voting!",
+    votedBody: "We'll use your answers to decide what to build first.",
+    changeVote: "Change my vote",
+    title: "How should we match you?",
+    intro:
+      "We're getting thousands of sign-ups, so we're planning a couple of new ways to meet people with taste like yours, using your top 5 artists and top 5 songs slides. Your vote decides what we build first.",
+    matchQ: "Match me with people who share…",
+    match: {
+      artists5: { label: "My exact top 5 artists", hint: "A 100% match: rarer, but the closest" },
+      mix: {
+        label: "3 of my top 5 artists and songs",
+        hint: "A mix of artists and songs in common",
+      },
+      songs3: { label: "3 of my top 5 songs", hint: "The songs you played the most" },
+    },
+    groupQ: "If you chatted in a group, how many people would you want in it?",
+    group: {
+      one: "Just 1 (one-on-one)",
+      small: "3–5 people",
+      medium: "6–10 people",
+      large: "More than 10",
+    },
+    ideaLabel: "Any other ideas? (optional)",
+    ideaPlaceholder: "How would you want to meet people who listen like you?",
+    later: "Maybe later",
+    send: "Send my vote",
+    sending: "Sending…",
+    thanks: "Thanks! Your vote is in.",
+    failed: "Couldn't send your vote. Check your connection and try again.",
+  },
   name: {
     show: "Show my name to my twin",
     label: "Display name",

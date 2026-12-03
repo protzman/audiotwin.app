@@ -215,6 +215,25 @@ service cloud.firestore {
       }
     }
 
+    // ---------- matchPoll/{uid}: one answer to the "how should we match you?" poll ----------
+    // Read in the Firebase console (or scripts/poll-results.mjs); only the author can read their own.
+    match /matchPoll/{userId} {
+      function validVote() {
+        let d = request.resource.data;
+        return d.keys().hasAll(['match', 'groupSize', 'idea', 'locale', 'createdAt'])
+          && d.keys().hasOnly(['match', 'groupSize', 'idea', 'locale', 'createdAt'])
+          && d.match in ['artists5', 'mix', 'songs3']
+          && d.groupSize in ['one', 'small', 'medium', 'large']
+          && d.idea is string && d.idea.size() <= 200
+          && d.locale in ['en', 'es', 'de']
+          && d.createdAt == request.time;
+      }
+      allow get: if signedIn() && userId == me();
+      allow list: if false;
+      allow create, update: if signedIn() && userId == me() && validVote();
+      allow delete: if signedIn() && userId == me();
+    }
+
     // ---------- reports ----------
     match /reports/{reportId} {
       allow create: if signedIn()

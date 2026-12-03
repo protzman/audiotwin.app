@@ -22,6 +22,7 @@ import { reportPair } from "@/lib/chat";
 import { track } from "@/lib/analytics";
 import { usePair, useUserCard } from "@/lib/live";
 import TellFriends from "@/components/TellFriends";
+import MatchingPoll from "@/components/MatchingPoll";
 import { t } from "@/lib/i18n";
 
 export default function Me() {
@@ -49,10 +50,13 @@ export default function Me() {
     !!pairKey &&
     !needsReentry(card.data?.createdAt) &&
     !localStorage.getItem(sharePromptKey);
+  // The matching poll opens by itself, but never on the same visit as the share prompt.
+  const [sharePromptedNow, setSharePromptedNow] = useState(false);
   useEffect(() => {
     if (!canPrompt) return;
     const t = setTimeout(() => {
       localStorage.setItem(sharePromptKey, "1");
+      setSharePromptedNow(true);
       setSharing(true);
     }, 1200);
     return () => clearTimeout(t);
@@ -139,6 +143,10 @@ export default function Me() {
       </section>
 
       <div className="grid gap-4">
+        <MatchingPoll
+          uid={uid}
+          autoOpen={!!pair.data && !canPrompt && !sharing && !sharePromptedNow}
+        />
         {pair.data && predatesSpellingFix(c.createdAt) && (
           <SpellingCheck
             pairKey={c.pairKey}

@@ -282,6 +282,45 @@ const es: Messages = {
     keepCard: "Mantener mi tarjeta",
     deleteAndStart: "Borrar y empezar de nuevo",
   },
+  poll: {
+    badge: "Nuevo",
+    cardTitle: "Ayúdanos a decidir qué viene",
+    cardBody:
+      "Miles de personas están esperando a su gemelo. Estamos planeando nuevas formas de conectarte con gente que escucha como tú. Dinos cómo debería funcionar.",
+    cardCta: "Vota, son 30 segundos",
+    votedTitle: "¡Gracias por votar!",
+    votedBody: "Usaremos tus respuestas para decidir qué hacer primero.",
+    changeVote: "Cambiar mi voto",
+    title: "¿Cómo deberíamos emparejarte?",
+    intro:
+      "Estamos recibiendo miles de registros, así que planeamos un par de formas nuevas de conocer gente con gustos como los tuyos, usando tus diapositivas de top 5 artistas y top 5 canciones. Tu voto decide qué hacemos primero.",
+    matchQ: "Emparéjame con gente que comparta…",
+    match: {
+      artists5: {
+        label: "Exactamente mis top 5 artistas",
+        hint: "Un match al 100 %: más raro, pero el más cercano",
+      },
+      mix: {
+        label: "3 de mis top 5 artistas y canciones",
+        hint: "Una mezcla de artistas y canciones en común",
+      },
+      songs3: { label: "3 de mis top 5 canciones", hint: "Las canciones que más escuchaste" },
+    },
+    groupQ: "Si chatearas en grupo, ¿cuántas personas querrías?",
+    group: {
+      one: "Solo 1 (cara a cara)",
+      small: "3–5 personas",
+      medium: "6–10 personas",
+      large: "Más de 10",
+    },
+    ideaLabel: "¿Alguna otra idea? (opcional)",
+    ideaPlaceholder: "¿Cómo te gustaría conocer a gente que escucha como tú?",
+    later: "Quizás luego",
+    send: "Enviar mi voto",
+    sending: "Enviando…",
+    thanks: "¡Gracias! Tu voto se ha enviado.",
+    failed: "No se pudo enviar tu voto. Revisa tu conexión e inténtalo otra vez.",
+  },
   name: {
     show: "Mostrar mi nombre a mi twin",
     label: "Nombre visible",

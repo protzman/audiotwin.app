@@ -103,6 +103,7 @@ export async function deleteMyData() {
     }
   }
 
+  await deleteDoc(doc(db, "matchPoll", uid));
   if (card) await deleteDoc(doc(db, "users", uid));
 
   try {

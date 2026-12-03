@@ -70,6 +70,11 @@ export default function Privacy() {
           only to the two twins, subject to the reported-chat review described below.
         </li>
         <li>
+          If you answer the matching poll, we store your user id, the options you chose, the
+          optional idea you type (up to 200 characters), your app language, and the time.
+          &ldquo;Delete my data&rdquo; removes it.
+        </li>
+        <li>
           Reports contain your user id, pair id, and the free-text reason you submit. Please avoid
           including unnecessary sensitive information.
         </li>
