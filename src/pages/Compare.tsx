@@ -75,7 +75,7 @@ export default function Compare() {
           </p>
           <Link
             to="/"
-            className="mt-4 inline-flex h-11 items-center rounded-full bg-primary px-5 font-bold text-primary-foreground no-underline!"
+            className="mt-4 inline-flex h-11 items-center rounded-full bg-primary px-5 font-bold text-primary-foreground! no-underline!"
           >
             Find your Audio Twin
           </Link>
