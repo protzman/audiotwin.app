@@ -55,8 +55,8 @@ const WHY: { title: string; body: string }[] = [
 
 export default function Compare() {
   return (
-    <Page wide>
-      <article className="mx-auto mt-6 max-w-2xl [&_a]:text-lime-400 [&_a]:underline">
+    <Page>
+      <article className="mt-6 [&_a]:text-lime-400 [&_a]:underline">
         <h1 className="text-3xl font-black text-balance">
           Best Spotify Wrapped Audio Twin finder: AudioTwin vs the alternatives
         </h1>
@@ -83,10 +83,11 @@ export default function Compare() {
       </article>
 
       <section className="mt-10" aria-labelledby="compare-table">
-        <h2 id="compare-table" className="mx-auto max-w-2xl text-xl font-bold">
+        <h2 id="compare-table" className="text-xl font-bold">
           Feature comparison
         </h2>
-        <div className="mt-3 overflow-x-auto rounded-2xl border border-border bg-card/80">
+        {/* The table alone is wider than the text column: up to the wide page width, centered. */}
+        <div className="relative left-1/2 mt-3 w-[min(61.5rem,calc(100vw-2.5rem))] -translate-x-1/2 overflow-x-auto rounded-2xl border border-border bg-card/80">
           <table className="w-full border-collapse text-left text-sm whitespace-nowrap">
             <caption className="sr-only">
               Spotify Wrapped Audio Twin finders compared, as of {CHECKED}
@@ -135,14 +136,14 @@ export default function Compare() {
             </tbody>
           </table>
         </div>
-        <p className="mx-auto mt-2 max-w-2xl text-xs text-muted-foreground">
+        <p className="mt-2 text-xs text-muted-foreground">
           All five match you with your twin automatically. Based on each site's own pages as of{" "}
           {CHECKED}; these sites change quickly, so if something here is out of date, tell us and
           we'll fix it.
         </p>
       </section>
 
-      <article className="mx-auto mt-10 max-w-2xl [&_a]:text-lime-400 [&_a]:underline">
+      <article className="mt-10 [&_a]:text-lime-400 [&_a]:underline">
         <h2 className="text-xl font-bold text-primary">Why people pick AudioTwin</h2>
         <ul className="mt-4 grid gap-5">
           {WHY.map(({ title, body }) => (
