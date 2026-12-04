@@ -24,6 +24,9 @@ import { track } from "@/lib/analytics";
 import { usePair, useUserCard } from "@/lib/live";
 import TellFriends from "@/components/TellFriends";
 import { useTasteMatches } from "@/lib/taste/matches";
+import { useUnreadRooms } from "@/lib/chat-read";
+import UnreadDot from "@/components/UnreadDot";
+import { tasteRoom } from "@/lib/chat";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +47,10 @@ export default function Me() {
       : pair.data.memberA
     : null;
   const connected = !!pair.data?.memberB;
+  const twinRoom = connected && pairKey ? pairRoom(pairKey) : null;
+  const tasteRooms = [taste.one, ...taste.groups].flatMap((m) => (m ? [tasteRoom(m.id)] : []));
+  const unread = useUnreadRooms(uid, twinRoom ? [twinRoom, ...tasteRooms] : tasteRooms);
+  const tasteUnread = tasteRooms.some((r) => unread.has(r));
   const twin = useUserCard(connected ? twinUid : null);
   const [sharing, setSharing] = useState(false);
   // Offer sharing once, right after a card is locked in (per card, on this device).
@@ -95,8 +102,14 @@ export default function Me() {
             className={cn(buttonVariants({ size: "lg" }), "mt-6 h-12 rounded-full font-bold")}
           >
             {t.me.viewChat}
+            {twinRoom && unread.has(twinRoom) && <UnreadDot className="ml-1 bg-zinc-950" />}
           </Link>
-          {hasTasteMatch && <TasteMatchesNote count={(taste.one ? 1 : 0) + taste.groups.length} />}
+          {hasTasteMatch && (
+            <TasteMatchesNote
+              count={(taste.one ? 1 : 0) + taste.groups.length}
+              unread={tasteUnread}
+            />
+          )}
         </section>
         {!taste.loading && !taste.profile && <TasteLink />}
         <NameSettings uid={uid} card={c} />
@@ -133,7 +146,7 @@ export default function Me() {
             }}
           />
         )}
-        {hasTasteMatch && <ChatsLink />}
+        {hasTasteMatch && <ChatsLink unread={tasteUnread} />}
       </section>
 
       <div className="grid gap-4">
@@ -175,7 +188,7 @@ function TasteLink() {
 }
 
 /** Shown once there is at least one match to open. */
-function ChatsLink() {
+function ChatsLink({ unread }: { unread: boolean }) {
   return (
     <Link
       to="/chat"
@@ -186,6 +199,7 @@ function ChatsLink() {
     >
       <MessageCircle />
       {t.inbox.title}
+      {unread && <UnreadDot />}
     </Link>
   );
 }
@@ -364,7 +378,7 @@ function StartOverDialog({
 }
 
 /** On the matched screen: the twin is the headline, taste chats a second, quieter line. */
-function TasteMatchesNote({ count }: { count: number }) {
+function TasteMatchesNote({ count, unread }: { count: number; unread: boolean }) {
   return (
     <Link
       to="/chat"
@@ -372,6 +386,7 @@ function TasteMatchesNote({ count }: { count: number }) {
     >
       <Sparkles className="size-4 text-primary" aria-hidden="true" />
       {t.me.tasteMatches(count)}
+      {unread && <UnreadDot />}
     </Link>
   );
 }

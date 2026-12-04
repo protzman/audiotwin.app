@@ -6,6 +6,8 @@ import Page from "@/components/Page";
 import ChatRoom from "@/components/chat/ChatRoom";
 import NameSettings from "@/components/NameSettings";
 import TipLink from "@/components/TipLink";
+import UnreadDot from "@/components/UnreadDot";
+import { useUnreadRooms } from "@/lib/chat-read";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/lib/auth";
@@ -28,6 +30,18 @@ export default function Chats() {
   const taste = useTasteMatches(card.data ? uid : null);
   const slots = buildChatSlots({ uid, pair: pair.data, twinSubtitle: subtitle, taste });
   const openTaste = [taste.one, ...taste.groups].find((m) => m && m.id === chatId) ?? null;
+  const roomOf = (slot: ChatSlot) =>
+    slot.state !== "active"
+      ? null
+      : slot.kind === "twin"
+        ? pairKey
+          ? pairRoom(pairKey)
+          : null
+        : tasteRoom(slot.id);
+  const unread = useUnreadRooms(
+    uid,
+    slots.map(roomOf).filter((r): r is string => !!r),
+  );
   const selected = slots.find((slot) => slot.id === chatId);
   const openTwin = selected?.kind === "twin" && selected.state === "active";
   const twinUid = openTwin
@@ -86,7 +100,12 @@ export default function Chats() {
           >
             <ul className="p-2">
               {slots.map((slot) => (
-                <SlotRow key={slot.id} slot={slot} selected={chatId === slot.id} />
+                <SlotRow
+                  key={slot.id}
+                  slot={slot}
+                  selected={chatId === slot.id}
+                  unread={unread.has(roomOf(slot) ?? "") && chatId !== slot.id}
+                />
               ))}
             </ul>
             {!card.loading && !card.data && !card.error && (
@@ -203,7 +222,15 @@ function BackToChats() {
   );
 }
 
-function SlotRow({ slot, selected }: { slot: ChatSlot; selected: boolean }) {
+function SlotRow({
+  slot,
+  selected,
+  unread,
+}: {
+  slot: ChatSlot;
+  selected: boolean;
+  unread: boolean;
+}) {
   const Icon = slot.kind === "group" ? Users : slot.kind === "one" ? Sparkles : MessageCircle;
   const content = (
     <>
@@ -218,7 +245,10 @@ function SlotRow({ slot, selected }: { slot: ChatSlot; selected: boolean }) {
         <Icon aria-hidden="true" className="size-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-bold">{slot.title}</span>
+        <span className="flex items-center gap-2 font-bold">
+          {slot.title}
+          {unread && <UnreadDot />}
+        </span>
         <span className="mt-1 block text-sm text-muted-foreground">{slot.subtitle}</span>
       </span>
       {slot.state === "active" && (

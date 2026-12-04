@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { ChatMessage } from "@/lib/chat";
 import { Bubble, BubbleContent } from "@/components/ui/bubble";
 import { Message, MessageContent, MessageFooter, MessageHeader } from "@/components/ui/message";
@@ -11,6 +11,7 @@ import {
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
 import { formatClock, formatMessageTime, startsTimeGroup } from "./message-helpers";
+import { lastRead } from "@/lib/chat-read";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,8 @@ export type MessageListProps = {
   names?: Record<string, string>;
   /** Shown above the first message (the safety reminder). */
   intro?: ReactNode;
+  /** The room path, to open at the first message I haven't read (see lib/chat-read). */
+  room?: string;
 };
 
 /**
@@ -47,10 +50,16 @@ const RUN_GAP = 2 * 60 * 1000;
 const millis = (m: ChatMessage | undefined) => (m && !m.pending ? m.createdAt.toMillis() : 0);
 
 /** Messages in runs per sender: name on top (groups), time under the last bubble of the run. */
-export function MessageList({ messages, uid, names, intro }: MessageListProps) {
+export function MessageList({ messages, uid, names, intro, room }: MessageListProps) {
   const order = names ? Object.keys(names).sort() : [];
+  // Fixed when the chat opens: reading it while it's open mustn't move the divider.
+  const [firstUnread] = useState(() => {
+    if (!room) return null;
+    const read = lastRead(room);
+    return messages.find((m) => m.senderId !== uid && millis(m) > read)?.id ?? null;
+  });
   return (
-    <MessageScrollerProvider autoScroll defaultScrollPosition="end">
+    <MessageScrollerProvider autoScroll defaultScrollPosition={firstUnread ? "last-anchor" : "end"}>
       <MessageScroller className="flex-1">
         <MessageScrollerViewport
           role="log"
@@ -84,8 +93,17 @@ export function MessageList({ messages, uid, names, intro }: MessageListProps) {
                 <MessageScrollerItem
                   key={message.id}
                   messageId={message.id}
+                  scrollAnchor={message.id === firstUnread}
                   className={lastOfRun ? "pb-3" : "pb-1"}
                 >
+                  {message.id === firstUnread && (
+                    <p
+                      role="separator"
+                      className="my-3 flex items-center gap-3 text-xs font-semibold text-lime-300 before:h-px before:flex-1 before:bg-lime-300/40 after:h-px after:flex-1 after:bg-lime-300/40"
+                    >
+                      {t.chat.unreadDivider}
+                    </p>
+                  )}
                   {dayBreak && (
                     <p className="my-4 text-center text-xs text-zinc-500">
                       <time dateTime={message.createdAt.toDate().toISOString()}>

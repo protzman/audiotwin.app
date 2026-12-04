@@ -417,6 +417,8 @@ const en = {
     twin: "Your twin",
     sending: "sending…",
     newMessages: "New messages ↓",
+    unreadDivider: "New messages",
+    unread: "Unread",
   },
   legal: {
     englishOnly: "",

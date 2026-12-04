@@ -20,6 +20,7 @@ import {
 import TipLink from "@/components/TipLink";
 import { TIP_URL } from "@/lib/tip";
 import { Composer } from "./Composer";
+import { markRead } from "@/lib/chat-read";
 import { MessageList } from "./MessageList";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -103,6 +104,17 @@ function Room({
       ),
     [room],
   );
+  // Everything on screen counts as read while the tab is visible (clears the inbox dot).
+  useEffect(() => {
+    const newest = messages.findLast((m) => !m.pending);
+    if (!newest) return;
+    const mark = () => {
+      if (document.visibilityState === "visible") markRead(room, newest.createdAt.toMillis());
+    };
+    mark();
+    document.addEventListener("visibilitychange", mark);
+    return () => document.removeEventListener("visibilitychange", mark);
+  }, [messages, room]);
   async function send() {
     const body = draft;
     try {
@@ -186,7 +198,13 @@ function Room({
           {t.chat.tuningIn}
         </p>
       ) : messages.length ? (
-        <MessageList messages={messages} uid={uid} names={names} intro={<SafetyNote />} />
+        <MessageList
+          messages={messages}
+          uid={uid}
+          names={names}
+          room={room}
+          intro={<SafetyNote />}
+        />
       ) : (
         <div className="flex min-h-0 flex-1 flex-col items-center gap-5 overflow-y-auto p-6 pt-5 text-center">
           <SafetyNote />

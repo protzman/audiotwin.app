@@ -426,6 +426,8 @@ const es: Messages = {
     twin: "Tu twin",
     sending: "enviando…",
     newMessages: "Mensajes nuevos ↓",
+    unreadDivider: "Mensajes nuevos",
+    unread: "Sin leer",
   },
   legal: {
     englishOnly: "Esta página solo está disponible en inglés.",

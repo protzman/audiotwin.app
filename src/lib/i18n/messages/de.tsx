@@ -433,6 +433,8 @@ const de: Messages = {
     twin: "Dein Twin",
     sending: "wird gesendet…",
     newMessages: "Neue Nachrichten ↓",
+    unreadDivider: "Neue Nachrichten",
+    unread: "Ungelesen",
   },
   legal: {
     englishOnly: "Diese Seite gibt es nur auf Englisch.",
