@@ -168,3 +168,23 @@ describe("preprocessPixels", () => {
     expect(preprocessPixels(new Uint8ClampedArray())).toHaveLength(0);
   });
 });
+
+describe("parseWrappedText — listening age in the 100s", () => {
+  it("reads 100s (Spotify's listening age can be 100)", () => {
+    const r = parseWrappedText(
+      "Your listening ages are both in the 100s. And you share Jazz as a top genre.",
+    );
+    expect(r.fields.listeningDecade).toBe(100);
+  });
+  it("still reads one-digit decades", () => {
+    expect(
+      parseWrappedText("Your listening ages are both in the 20s.").fields.listeningDecade,
+    ).toBe(20);
+    expect(parseWrappedText("You are both in the 90s.").fields.listeningDecade).toBe(90);
+  });
+  it("reads the German 100er", () => {
+    expect(parseWrappedText("Euer Hör-Alter: beide in den 100ern").fields.listeningDecade).toBe(
+      100,
+    );
+  });
+});

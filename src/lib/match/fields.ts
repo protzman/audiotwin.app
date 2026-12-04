@@ -72,7 +72,8 @@ export const ZODIAC_SYMBOL: Record<Zodiac, string> = {
   pisces: "♓",
 };
 
-export const LISTENING_DECADES = [10, 20, 30, 40, 50, 60, 70, 80, 90] as const;
+/** Listening Age decades. Spotify can say "100" for very old taste, so the 100s are a choice too. */
+export const LISTENING_DECADES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100] as const;
 
 /** EEA + UK + Switzerland: GDPR digital-consent age is up to 16 there, so we require 16+. */
 export const STRICT_AGE_COUNTRIES = new Set(

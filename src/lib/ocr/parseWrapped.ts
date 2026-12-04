@@ -136,10 +136,12 @@ export function parseWrappedText(raw: string): OcrResult {
   }
 
   const decade =
-    /listening\s+ages?\s+(?:are|is)\s+(?:both\s+)?in\s+(?:the|your)\s+(\d)0\s*'?s\b/i.exec(text) ??
-    /\bboth\s+in\s+(?:the|your)\s+(\d)0\s*'?s\b/i.exec(text) ??
+    /listening\s+ages?\s+(?:are|is)\s+(?:both\s+)?in\s+(?:the|your)\s+(10|\d)0\s*'?s\b/i.exec(
+      text,
+    ) ??
+    /\bboth\s+in\s+(?:the|your)\s+(10|\d)0\s*'?s\b/i.exec(text) ??
     // Spanish / German guess: a "listening age" phrase, then "los 20" / "20er" / "20ern".
-    /(?:edad(?:es)?\s+(?:de\s+escucha|musical(?:es)?)|h[öo]r-?\s*alter)[\s\S]{0,60}?(?<!\d)([1-9])0(?:\s*'?s\b|er|\b)/i.exec(
+    /(?:edad(?:es)?\s+(?:de\s+escucha|musical(?:es)?)|h[öo]r-?\s*alter)[\s\S]{0,60}?(?<!\d)(10|[1-9])0(?:\s*'?s\b|er|\b)/i.exec(
       text,
     );
   if (decade && decade[1] !== "0") {
