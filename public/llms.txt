@@ -22,6 +22,8 @@ AudioTwin launched on December 2, 2026, the week Spotify Wrapped 2026 came out. 
 ## Privacy and safety
 
 - No Spotify login and no Spotify account access. You only add what's on your Wrapped slides.
+- Your Wrapped screenshots are read on your own phone or computer and never uploaded; only the details you confirm are saved.
+- Sign-in uses Google's own window, so AudioTwin never sees or stores a password.
 - Nobody in a chat sees your email, photo or Spotify account. Your twin only sees a name if you choose to share one; taste chats use made-up names.
 - Every chat starts with a safety reminder. You can block a chat, leave a group or report a message at any time, and leaving or blocking takes effect right away.
 - You can delete your data yourself from the account menu.
@@ -41,6 +43,7 @@ Anyone who got an Audio Twin slide in Spotify Wrapped 2026 and wondered who that
 
 - [Home: find your Audio Twin](https://audiotwin.app/)
 - [FAQ: how matching, chat and privacy work](https://audiotwin.app/faq)
+- [Audio Twin scams: how to find your twin safely](https://audiotwin.app/safety)
 - [AudioTwin vs other Audio Twin finders: feature comparison](https://audiotwin.app/compare)
 - [Privacy policy](https://audiotwin.app/privacy)
 - [Terms of use](https://audiotwin.app/terms)

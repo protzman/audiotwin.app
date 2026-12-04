@@ -25,6 +25,7 @@ const en = {
   footer: {
     faq: "FAQ",
     compare: "Compare",
+    safety: "Safety",
     privacy: "Privacy",
     terms: "Terms",
     cookieSettings: "Cookie settings",

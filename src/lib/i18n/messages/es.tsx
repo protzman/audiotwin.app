@@ -22,6 +22,7 @@ const es: Messages = {
   footer: {
     faq: "FAQ",
     compare: "Comparar",
+    safety: "Seguridad",
     privacy: "Privacidad",
     terms: "Términos",
     cookieSettings: "Cookies",

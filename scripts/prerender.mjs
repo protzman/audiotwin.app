@@ -127,6 +127,13 @@ const faq = page({
 });
 writeFileSync(path.join(dist, "faq.html"), faq);
 
+for (const route of ["/safety"]) {
+  writeFileSync(
+    path.join(dist, `${route.slice(1)}.html`),
+    page({ body: await render(route), ...PAGES[route], path: route }),
+  );
+}
+
 // "/compare": real HTML for crawlers and AI assistants, like the FAQ.
 writeFileSync(
   path.join(dist, "compare.html"),

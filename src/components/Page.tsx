@@ -84,6 +84,9 @@ export default function Page({
             <Link to="/faq" className="hover:text-foreground">
               {t.footer.faq}
             </Link>
+            <Link to="/safety" className="hover:text-foreground">
+              {t.footer.safety}
+            </Link>
             <Link to="/compare" className="hover:text-foreground">
               {t.footer.compare}
             </Link>

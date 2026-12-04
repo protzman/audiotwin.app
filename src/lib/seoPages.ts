@@ -19,6 +19,12 @@ export const PAGES: Record<string, Meta> = {
       "How AudioTwin finds your Spotify Wrapped Audio Twin and people with your top 5, how the anonymous chat works, and how your privacy is protected.",
     index: true,
   },
+  "/safety": {
+    title: "Spotify Audio Twin Scams: How to Find Your Twin Safely | AudioTwin",
+    description:
+      "How to avoid Spotify Wrapped Audio Twin scams and phishing, and how AudioTwin keeps you safe: no Spotify login, screenshots never uploaded, anonymous chat, no public profiles.",
+    index: true,
+  },
   "/compare": {
     title: "Best Spotify Wrapped Audio Twin Finder 2026: AudioTwin vs Alternatives",
     description:

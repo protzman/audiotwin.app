@@ -47,6 +47,10 @@ export const routes: RouteObject[] = [
         lazy: () => page(() => import("@/pages/Faq")),
       },
       {
+        path: "/safety",
+        lazy: () => page(() => import("@/pages/Safety")),
+      },
+      {
         path: "/compare",
         lazy: () => page(() => import("@/pages/Compare")),
       },
