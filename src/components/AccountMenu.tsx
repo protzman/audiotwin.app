@@ -7,6 +7,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -65,43 +66,47 @@ export default function AccountMenu() {
   return (
     <>
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t.account.label(label)}
-            className="group size-7 overflow-hidden rounded-full p-0 opacity-60 transition-opacity hover:opacity-100 data-[state=open]:opacity-100"
-          >
-            {user.photoURL && !imgFailed ? (
-              <img
-                src={user.photoURL}
-                alt=""
-                referrerPolicy="no-referrer"
-                className="size-6 rounded-full grayscale transition group-hover:opacity-100 group-hover:grayscale-0 group-data-[state=open]:opacity-100 group-data-[state=open]:grayscale-0"
-                onError={() => setImgFailed(true)}
-              />
-            ) : (
-              <span className="flex size-6 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-bold text-zinc-300 transition group-hover:bg-zinc-700 group-hover:text-white">
-                {user.email || user.displayName ? initial : <UserRound className="size-3.5" />}
-              </span>
-            )}
-          </Button>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={t.account.label(label)}
+              className="group size-7 overflow-hidden rounded-full p-0 opacity-60 transition-opacity hover:opacity-100 data-popup-open:opacity-100"
+            />
+          }
+        >
+          {user.photoURL && !imgFailed ? (
+            <img
+              src={user.photoURL}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="size-6 rounded-full grayscale transition group-hover:opacity-100 group-hover:grayscale-0 group-data-popup-open:opacity-100 group-data-popup-open:grayscale-0"
+              onError={() => setImgFailed(true)}
+            />
+          ) : (
+            <span className="flex size-6 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-bold text-zinc-300 transition group-hover:bg-zinc-700 group-hover:text-white">
+              {user.email || user.displayName ? initial : <UserRound className="size-3.5" />}
+            </span>
+          )}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-60">
-          <DropdownMenuLabel className="truncate font-normal text-muted-foreground">
-            {label}
-          </DropdownMenuLabel>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel className="truncate font-normal text-muted-foreground">
+              {label}
+            </DropdownMenuLabel>
+          </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => void switchAccount()}>
+          <DropdownMenuItem onClick={() => void switchAccount()}>
             <ArrowLeftRight /> {t.account.switch}
           </DropdownMenuItem>
           <DropdownMenuItem
-            onSelect={() => void signOut().then(() => navigate("/", { replace: true }))}
+            onClick={() => void signOut().then(() => navigate("/", { replace: true }))}
           >
             <LogOut /> {t.account.signOut}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={() => setConfirmDelete(true)}>
+          <DropdownMenuItem variant="destructive" onClick={() => setConfirmDelete(true)}>
             <Trash2 /> {t.account.deleteData}
           </DropdownMenuItem>
         </DropdownMenuContent>

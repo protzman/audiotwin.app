@@ -1,14 +1,13 @@
-import { useEffect, useState } from "react";
-import { Flag, MoreHorizontal, ShieldAlert, ShieldBan, Sparkles, X } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Flag, MoreHorizontal, ShieldBan, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import {
-  blockPair,
-  reportPair,
+  leaveRoom,
+  reportRoom,
   sendMessage,
   subscribeMessages,
   type ChatMessage,
 } from "@/lib/chat";
-import type { PairDoc } from "@/lib/match/types";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -23,22 +22,47 @@ import { TIP_URL } from "@/lib/tip";
 import { Composer } from "./Composer";
 import { MessageList } from "./MessageList";
 import { t } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export type ChatRoomProps = {
-  pairKey: string;
+  /** Document path of the room: `pairs/{pairKey}` or `tasteMatches/{id}` (see lib/chat). */
+  room: string;
+  /** twin (default), Top-5 twin ("one"), or a taste group. */
+  kind?: "twin" | "one" | "group";
   uid: string;
   twinName: string;
   /** Shown under the name, e.g. "Falls Church ⟷ Gent". */
   subtitle?: string;
-  status: PairDoc["status"];
+  /** "blocked" also covers leaving a taste match; "ended" = closed by the server. */
+  status: "waiting" | "active" | "blocked" | "ended";
+  /** Groups: anonymous names per member uid, shown above their messages. */
+  names?: Record<string, string>;
+  /** Taste matches: the artists they share, for the empty state. */
+  shared?: string[];
+  /** Inbox owns the outer pane and supplies navigation/settings beside the room controls. */
+  embedded?: boolean;
+  headerStart?: ReactNode;
+  headerActions?: ReactNode;
 };
 
 // Keyed state prevents a previous room's messages or drafts appearing in another room.
 export default function ChatRoom(props: ChatRoomProps) {
-  return <Room key={`${props.pairKey}:${props.uid}`} {...props} />;
+  return <Room key={`${props.room}:${props.uid}`} {...props} />;
 }
 
-function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
+function Room({
+  room,
+  kind = "twin",
+  names,
+  shared = [],
+  uid,
+  twinName,
+  subtitle,
+  status,
+  embedded,
+  headerStart,
+  headerActions,
+}: ChatRoomProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [loaded, setLoaded] = useState(false);
@@ -47,12 +71,15 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
   const [dialog, setDialog] = useState<"menu" | "block" | "report" | null>(null);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
+  const isGroup = kind === "group";
+  // Old twin chats keep their per-chat "seen" flags, which were keyed by the bare pairKey.
+  const noteKey = room.startsWith("pairs/") ? room.slice(6) : room;
   const blocked = status === "blocked" || locallyBlocked;
   const disabled = blocked || status !== "active";
   useEffect(
     () =>
       subscribeMessages(
-        pairKey,
+        room,
         (next) => {
           setMessages(next);
           setLoaded(true);
@@ -63,12 +90,12 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
           setLoaded(true);
         },
       ),
-    [pairKey],
+    [room],
   );
   async function send() {
     const body = draft;
     try {
-      await sendMessage(pairKey, uid, body);
+      await sendMessage(room, uid, body);
       setDraft((current) => (current === body ? "" : current));
     } catch (error) {
       const code =
@@ -81,11 +108,11 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
     setBusy(true);
     try {
       if (dialog === "block") {
-        await blockPair(pairKey, uid);
+        await leaveRoom(room, uid);
         setLocallyBlocked(true);
-        toast.success(t.chat.blockedToast);
+        toast.success(isGroup ? t.chat.leftNote : t.chat.blockedToast);
       } else {
-        await reportPair(pairKey, uid, reason);
+        await reportRoom(room, uid, reason);
         setReason("");
         toast.success(t.chat.reported);
       }
@@ -99,13 +126,18 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
   return (
     <section
       aria-label={t.chat.with(twinName)}
-      className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-1 flex-col overflow-hidden border-t border-white/10 bg-zinc-950/80 text-zinc-100 backdrop-blur-md md:rounded-2xl md:border"
+      className={cn(
+        "flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-zinc-950/80 text-zinc-100 backdrop-blur-md",
+        !embedded && "mx-auto max-w-3xl border-t border-white/10 md:rounded-2xl md:border",
+      )}
     >
-      <header className="flex shrink-0 items-center gap-2 border-b border-white/10 py-1.5 pr-1.5 pl-4">
+      <header className="flex h-16 shrink-0 items-center gap-2 border-b border-border pr-3 pl-4">
+        {headerStart}
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-base font-semibold">{twinName}</h1>
           {subtitle && <p className="truncate text-sm text-lime-300">{subtitle}</p>}
         </div>
+        {headerActions}
         <Button
           variant="ghost"
           className="size-10"
@@ -115,13 +147,18 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
           <MoreHorizontal />
         </Button>
       </header>
-      <SafetyNote pairKey={pairKey} />
       {disabled && (
         <p
           role="status"
           className="border-b border-white/10 bg-zinc-900 px-4 py-3 text-sm text-zinc-300"
         >
-          {blocked ? t.chat.blockedNote : t.chat.notJoined}
+          {blocked
+            ? isGroup
+              ? t.chat.leftNote
+              : t.chat.blockedNote
+            : status === "ended"
+              ? t.chat.endedNote
+              : t.chat.notJoined}
         </p>
       )}
       {failed ? (
@@ -136,29 +173,40 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
           {t.chat.tuningIn}
         </p>
       ) : messages.length ? (
-        <MessageList messages={messages} uid={uid} />
+        <MessageList messages={messages} uid={uid} names={names} intro={<SafetyNote />} />
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 overflow-y-auto p-6 text-center">
+        <div className="flex min-h-0 flex-1 flex-col items-center gap-5 overflow-y-auto p-6 pt-5 text-center">
+          <SafetyNote />
+          <div className="flex-1" />
           <Sparkles className="size-10 text-lime-300" />
-          <h2 className="text-2xl font-bold">{t.chat.sayHi}</h2>
-          <p className="max-w-xs text-sm text-zinc-400">{t.chat.sayHiBody}</p>
+          <h2 className="text-2xl font-bold">
+            {isGroup ? t.chat.groupHi : kind === "one" ? t.chat.oneHi : t.chat.sayHi}
+          </h2>
+          <p className="max-w-xs text-sm text-zinc-400">
+            {isGroup
+              ? t.chat.groupHiBody(shared.join(", "))
+              : kind === "one"
+                ? t.chat.oneHiBody
+                : t.chat.sayHiBody}
+          </p>
           <div className="grid w-full max-w-sm gap-2">
             {t.chat.icebreakers.map((text) => (
-              <button
+              <Button
                 key={text}
-                type="button"
+                variant="outline"
                 disabled={disabled}
                 onClick={() => setDraft(text)}
-                className="min-h-12 rounded-xl border border-lime-300/20 px-4 py-3 text-sm text-lime-200 hover:bg-lime-300/10 focus-visible:outline-2 focus-visible:outline-lime-300 disabled:opacity-40"
+                className="h-auto min-h-12 rounded-xl border-lime-300/20 px-4 py-3 whitespace-normal text-lime-200 hover:bg-lime-300/10 hover:text-lime-100"
               >
                 {text}
-              </button>
+              </Button>
             ))}
           </div>
+          <div className="flex-1" />
         </div>
       )}
       <div className="relative shrink-0">
-        <TipNudge pairKey={pairKey} messages={messages} blocked={blocked} />
+        <TipNudge pairKey={noteKey} messages={messages} blocked={blocked} />
         <Composer value={draft} onChange={setDraft} onSend={send} disabled={disabled} />
       </div>
       <Dialog
@@ -173,14 +221,18 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
               {dialog === "menu"
                 ? t.chat.options
                 : dialog === "block"
-                  ? t.chat.blockTitle
+                  ? isGroup
+                    ? t.chat.leaveTitle
+                    : t.chat.blockTitle
                   : t.chat.reportTitle}
             </DialogTitle>
             <DialogDescription className="text-zinc-400">
               {dialog === "menu"
                 ? t.chat.menuBody
                 : dialog === "block"
-                  ? t.chat.blockBody
+                  ? isGroup
+                    ? t.chat.leaveBody
+                    : t.chat.blockBody
                   : t.chat.reportBody}
             </DialogDescription>
           </DialogHeader>
@@ -193,7 +245,7 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
                 onClick={() => setDialog("block")}
               >
                 <ShieldBan />
-                {t.chat.block}
+                {isGroup ? t.chat.leaveGroup : t.chat.block}
               </Button>
               <Button
                 variant="ghost"
@@ -240,7 +292,9 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
                   {busy
                     ? t.common.saving
                     : dialog === "block"
-                      ? t.chat.blockChat
+                      ? isGroup
+                        ? t.chat.leaveGroup
+                        : t.chat.blockChat
                       : t.chat.sendReport}
                 </Button>
               </DialogFooter>
@@ -252,28 +306,9 @@ function Room({ pairKey, uid, twinName, subtitle, status }: ChatRoomProps) {
   );
 }
 
-/** One-line safety reminder at the top of every chat; dismissible per chat. */
-function SafetyNote({ pairKey }: { pairKey: string }) {
-  const key = `audiotwin-safety-seen:${pairKey}`;
-  const [hidden, setHidden] = useState(() => localStorage.getItem(key) === "1");
-  if (hidden) return null;
-  return (
-    <div className="flex shrink-0 items-start gap-2 border-b border-white/10 bg-amber-300/10 px-4 py-2 text-xs text-amber-100">
-      <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden="true" />
-      <p className="flex-1">{t.chat.safety}</p>
-      <button
-        type="button"
-        aria-label={t.chat.dismissSafety}
-        className="-m-1 p-1 text-amber-200/70 hover:text-amber-100"
-        onClick={() => {
-          localStorage.setItem(key, "1");
-          setHidden(true);
-        }}
-      >
-        <X className="size-4" />
-      </button>
-    </div>
-  );
+/** Safety reminder at the top of every conversation, styled like the date lines. */
+function SafetyNote() {
+  return <p className="mx-auto max-w-xs text-center text-xs text-zinc-500">{t.chat.safety}</p>;
 }
 
 /**
@@ -307,14 +342,15 @@ function TipNudge({
         onClick={close}
         className="bg-zinc-900/80 pr-12 backdrop-blur-md"
       />
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="icon"
         aria-label={t.common.close}
         onClick={close}
-        className="absolute top-2 right-2 rounded-full p-1.5 text-muted-foreground hover:text-foreground"
+        className="absolute top-2 right-2 rounded-full text-muted-foreground"
       >
-        <X className="size-4" />
-      </button>
+        <X />
+      </Button>
     </div>
   );
 }

@@ -8,15 +8,41 @@ import type { OcrResult } from "@/lib/match/schema";
 import { runOcr } from "@/lib/ocr/ocr";
 import { t } from "@/lib/i18n";
 
-export type ScreenshotUploadProps = {
+/** How to read the chosen images, and how many fields were found (0 = unreadable). */
+export type ScreenshotReader<T> = {
+  read: (files: Blob[], onProgress: (p: number) => void) => Promise<T>;
+  found: (result: T) => number;
+};
+
+type Copy = Pick<
+  typeof t.upload,
+  "title" | "slide1" | "slide2" | "languages" | "chooseLabel" | "notImages"
+>;
+
+export type ScreenshotUploadProps<T> = {
   /** previewUrls are owned by the caller (revoke when done). */
-  onResult: (r: OcrResult, previewUrls: string[]) => void;
+  onResult: (r: T, previewUrls: string[]) => void;
   onManual: () => void;
+  /** Defaults to the Audio Twin slides reader. */
+  reader?: ScreenshotReader<T>;
+  /** Overrides for the instructions; defaults to the Audio Twin slides. */
+  copy?: Partial<Copy>;
 };
 
 const MAX_FILES = 3;
 
-export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploadProps) {
+const twinReader: ScreenshotReader<OcrResult> = {
+  read: runOcr,
+  found: (r) => Object.keys(r.fields).length,
+};
+
+export default function ScreenshotUpload<T = OcrResult>({
+  onResult,
+  onManual,
+  reader = twinReader as unknown as ScreenshotReader<T>,
+  copy: overrides,
+}: ScreenshotUploadProps<T>) {
+  const copy: Copy = { ...t.upload, ...overrides };
   const input = useRef<HTMLInputElement>(null);
   const mounted = useRef(true);
   const [files, setFiles] = useState<File[]>([]);
@@ -34,7 +60,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
   async function read(chosen: File[]) {
     const images = chosen.filter((f) => f.type.startsWith("image/")).slice(0, MAX_FILES);
     if (!images.length) {
-      setError(t.upload.notImages);
+      setError(copy.notImages);
       return;
     }
     track("upload_screenshot", { count: images.length });
@@ -43,9 +69,9 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
     setError(null);
     setProgress(0);
     try {
-      const result = await runOcr(images, (p) => mounted.current && setProgress(p));
+      const result = await reader.read(images, (p) => mounted.current && setProgress(p));
       if (!mounted.current) return;
-      const found = Object.keys(result.fields).length;
+      const found = reader.found(result);
       track("ocr_done", { fields: found });
       if (!found) {
         setError(t.upload.unreadable);
@@ -67,16 +93,16 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
     <Card className="mx-auto w-full max-w-lg border border-lime-300/30 bg-zinc-950/40 text-white shadow-xl shadow-lime-300/5 backdrop-blur-xl">
       <CardContent className="space-y-5">
         <div>
-          <h2 className="text-xl font-bold">{t.upload.title}</h2>
+          <h2 className="text-xl font-bold">{copy.title}</h2>
           <ol className="mt-3 space-y-3 text-sm text-zinc-300">
             <li>
-              <span className="font-mono text-lime-300">1.</span> {t.upload.slide1}
+              <span className="font-mono text-lime-300">1.</span> {copy.slide1}
             </li>
             <li>
-              <span className="font-mono text-lime-300">2.</span> {t.upload.slide2}
+              <span className="font-mono text-lime-300">2.</span> {copy.slide2}
             </li>
           </ol>
-          <p className="mt-2 text-sm text-zinc-400">{t.upload.languages}</p>
+          <p className="mt-2 text-sm text-zinc-400">{copy.languages}</p>
         </div>
 
         <input
@@ -84,7 +110,7 @@ export default function ScreenshotUpload({ onResult, onManual }: ScreenshotUploa
           type="file"
           accept="image/*"
           multiple
-          aria-label={t.upload.chooseLabel}
+          aria-label={copy.chooseLabel}
           className="sr-only"
           disabled={running}
           onChange={(event) => {

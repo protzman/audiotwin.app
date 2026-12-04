@@ -11,7 +11,7 @@ export default function LanguageButton(props: ComponentProps<"button">) {
     <button
       type="button"
       title={t.header.language}
-      className="inline-flex items-center gap-1 hover:text-foreground data-[state=open]:text-foreground"
+      className="inline-flex items-center gap-1 hover:text-foreground data-popup-open:text-foreground"
       {...props}
     >
       <Globe className="size-3" aria-hidden="true" />

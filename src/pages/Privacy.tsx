@@ -28,7 +28,7 @@ export default function Privacy() {
           {t.legal.englishOnly}
         </p>
       )}
-      <p className="text-sm text-muted-foreground">Dated 2 December 2026</p>
+      <p className="text-sm text-muted-foreground">Dated 4 December 2026</p>
       <p>
         AudioTwin pairs people whose Spotify Wrapped 2026 Audio Twin slides mirror each other and
         lets them chat. This notice explains how we handle personal data under the GDPR, UK GDPR,
@@ -73,6 +73,23 @@ export default function Privacy() {
           If you answer the matching poll, we store your user id, the options you chose, the
           optional idea you type (up to 200 characters), your app language, and the time.
           &ldquo;Delete my data&rdquo; removes it.
+        </li>
+        <li>
+          If you add a taste profile, we store your user id, the five top artists and five top songs
+          you enter (from your Wrapped Top artists and Top songs slides), whether you want a
+          one-on-one match, groups, or both, and the time. It is used only to find people with
+          similar taste. Nobody can browse it; the people you are matched with see only the chat,
+          not your profile. Screenshots are read on your device and never uploaded. You can remove
+          the profile at any time, and &ldquo;Delete my data&rdquo; removes it.
+        </li>
+        <li>
+          When our server matches taste profiles, it creates a match record with the members&apos;
+          user ids, a random anonymous name for each member (like &ldquo;Vinyl Fox&rdquo;), and a
+          few artists they share. Members see only those names, the shared artists, and the messages
+          in the chat, never each other&apos;s full profile. To score matches we keep counts of how
+          many profiles list each artist and song, without saying whose they are. Removing your
+          profile or deleting your data takes you out of your matches and deletes your messages in
+          them.
         </li>
         <li>
           If we send you a one-way message in the app (for example, about your report), we store it
@@ -158,12 +175,12 @@ export default function Privacy() {
       </p>
       <h2 id="retention">Retention</h2>
       <p>
-        Cards, pairs, and messages are deleted when you use “Delete my data”. All remaining seasonal
-        account and matching data is deleted by 31 March 2027, when the Wrapped season ends. Reports
-        are an exception: we keep them for up to 12 months to investigate abuse and protect users,
-        then delete them. Google's infrastructure logs and consented analytics or advertising
-        records follow the applicable service retention settings and provider policies; contact us
-        about deletion requests for those records.
+        Cards, pairs, taste profiles, and messages are deleted when you use “Delete my data”. All
+        remaining seasonal account and matching data is deleted by 31 March 2027, when the Wrapped
+        season ends. Reports are an exception: we keep them for up to 12 months to investigate abuse
+        and protect users, then delete them. Google's infrastructure logs and consented analytics or
+        advertising records follow the applicable service retention settings and provider policies;
+        contact us about deletion requests for those records.
       </p>
       <h2 id="rights">Your rights</h2>
       <p>

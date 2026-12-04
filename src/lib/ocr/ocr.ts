@@ -9,8 +9,16 @@ import { locale, type Locale } from "@/lib/i18n";
  */
 const OCR_LANGS: Record<Locale, string> = { en: "eng", es: "eng+spa", de: "eng+deu" };
 
-/** Read one or more screenshots on-device with a single Tesseract worker and merge the results. */
+/** Read one or more Audio Twin screenshots on-device and merge the parsed fields. */
 export async function runOcr(files: Blob[], onProgress?: (p: number) => void): Promise<OcrResult> {
+  return mergeOcr((await readTexts(files, onProgress)).map(parseWrappedText));
+}
+
+/** Read screenshots on-device with a single Tesseract worker; one raw text per file. */
+export async function readTexts(
+  files: Blob[],
+  onProgress?: (p: number) => void,
+): Promise<string[]> {
   onProgress?.(0);
   let current = 0;
   const { createWorker } = await import("tesseract.js");
@@ -29,15 +37,15 @@ export async function runOcr(files: Blob[], onProgress?: (p: number) => void): P
     },
   });
   try {
-    const results: OcrResult[] = [];
+    const texts: string[] = [];
     for (const [i, file] of files.entries()) {
       current = i;
       const canvas = await preprocessImage(file);
       const { data } = await worker.recognize(canvas);
-      results.push(parseWrappedText(data.text));
+      texts.push(data.text);
     }
     onProgress?.(1);
-    return mergeOcr(results);
+    return texts;
   } finally {
     await worker.terminate();
   }

@@ -5,6 +5,7 @@ import TipLink from "@/components/TipLink";
 import AccountButton from "@/components/AccountButton";
 import Logo from "@/components/Logo";
 import LanguagePicker from "@/components/LanguagePicker";
+import NewsBanner from "@/components/NewsBanner";
 import { cn } from "@/lib/utils";
 import { openConsentSettings } from "@/lib/consent";
 import { useAppHeight } from "@/lib/useAppHeight";
@@ -37,6 +38,8 @@ export default function Page({
           : "min-h-dvh",
       )}
     >
+      {/* Chat pages are pinned to the viewport, so the announcement skips them. */}
+      {!bare && <NewsBanner />}
       {/* The glass bar spans the screen; its contents line up with the page content below. */}
       <header className="sticky top-0 z-40 bg-transparent pt-[max(1rem,env(safe-area-inset-top))] pb-2 backdrop-blur-md">
         <div

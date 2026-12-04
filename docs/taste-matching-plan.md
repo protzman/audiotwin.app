@@ -1,30 +1,41 @@
 # Taste matching — plan
 
-**Status:** planned, not built. Waiting on more poll responses before starting (Dec 3, 2026).
+**Status:** approved, building (Dec 4, 2026). Collection ships first; matching after a dry run.
 
 AudioTwin today matches you with exactly one person: your Spotify Audio Twin, by exact hash.
 Taste matching is a **second, separate feature**: upload your _Top artists_ and _Top songs_
-Wrapped slides, and get matched with someone (or a small group) whose taste is genuinely close —
-not just "also likes Taylor Swift."
+Wrapped slides, and get matched with someone who has your exact top 5 artists, and with small
+groups whose taste is genuinely close — not just "also likes Taylor Swift."
+
+Each person can have **up to 5 chats**:
+
+| Chat             | How you get it                                                            | Max |
+| ---------------- | ------------------------------------------------------------------------- | --- |
+| Twin             | As today (exact hash of the Audio Twin slides)                            | 1   |
+| Top-5 twin (1:1) | Someone with the **same 5 top artists**, any order (keys via `artistKey`) | 1   |
+| Taste groups     | 3–5 people where **every pair** qualifies under the scoring below         | 3   |
 
 Twin matching does not change. Taste matching sits next to it.
 
 ## Why — the poll
 
-Waiting-page poll (`matchPoll/{uid}`, tally with `node scripts/poll-results.mjs`). Snapshot at 37 votes:
+Waiting-page poll (`matchPoll/{uid}`, tally with `node scripts/poll-results.mjs`). Snapshot at 473
+votes (Dec 4; it was 37 on Dec 3):
 
 | How to match                     | Votes |     | Group size     | Votes |
 | -------------------------------- | ----- | --- | -------------- | ----- |
-| 3 of top 5 artists + songs (mix) | 51%   |     | 1 (one-on-one) | 49%   |
-| Exact top 5 artists (100%)       | 43%   |     | 3–5            | 38%   |
-| 3 of top 5 songs                 | 5%    |     | 6–10           | 8%    |
-|                                  |       |     | 10+            | 5%    |
+| 3 of top 5 artists + songs (mix) | 54%   |     | 3–5            | 49%   |
+| Exact top 5 artists (100%)       | 39%   |     | 1 (one-on-one) | 34%   |
+| 3 of top 5 songs                 | 8%    |     | 6–10           | 10%   |
+|                                  |       |     | 10+            | 8%    |
 
-Ideas so far: "let me join one-on-one _and_ a group", a Discord channel, advertise in Paris / Kent.
+Recurring ideas: join one-on-one _and_ several groups, stay anonymous until both are comfortable,
+Discord / Instagram / WhatsApp, genre matching, a shared playlist, advertise internationally.
 
-**Reading:** songs-only is out. "Exact top 5" and "mix" both say the same thing: _a close match,
-not a generic one_. A literal exact-top-5 rule would almost never fire, so the scoring below
-delivers "close" instead. One-on-one leads; small groups have real support; big groups don't.
+**Reading:** songs-only is out. Both leading answers say _a close match, not a generic one_. So:
+the one-on-one is the literal **exact top 5** (rare, special — like the twin match), and the
+scored "mix" rule drives **groups of 3–5**, which now lead the group-size question. Big groups
+don't have support. People can be in up to 3 groups.
 
 ## Principles
 
@@ -55,7 +66,7 @@ delivers "close" instead. One-on-one leads; small groups have real support; big 
 
    - Missed fields are left **empty and highlighted**; everything stays editable.
    - Artist inputs reuse the "Did you mean…?" suggestions (`topArtists.json`).
-   - Preference: one-on-one, small group, or both (from the poll idea).
+   - Preference: exact top-5 one-on-one, groups, or both (from the poll idea).
    - Consent line on the submit button (profile stored for matching, deletable).
 
 4. **Waiting state:** "Looking for your people…" Rare taste gets an honest, positive message:
@@ -138,27 +149,54 @@ Example — profile with 3 niche artists + Bad Bunny + Taylor Swift:
 
 ## One-on-one vs. groups
 
-- **One-on-one (default):** your best qualifying candidate, and only if it's mutual (you're among
-  their best too).
-- **Group of 3–5:** forms only when every pair in the group qualifies on its own — in practice a
-  cluster around the same niche artists. Four people who each share something different with you
-  is not a group. Hard cap 5; closed when full.
-- People choose one-on-one, group, or both; at most one of each at a time.
+- **One-on-one = exact top 5:** the same 5 top artists, any order, compared by `artistKey` (spaces,
+  case, accents ignored). `exactKey` = the 5 sorted keys joined. It still needs **at least one
+  non-mainstream artist** among the 5 — five chart-toppers in common is not a match. No fallback:
+  it is rare, and "still looking" is the honest state. At most one at a time.
+- **Groups of 3–5 (scored):** form only when every pair in the group qualifies on its own — in
+  practice a cluster around the same niche artists. Four people who each share something
+  different with you is not a group. You join an open group (under 5) where you qualify with
+  every member; otherwise a new group of 3 forms from you + 2 people who qualify with you and
+  with each other. Hard cap 5; closed when full.
+- **Up to 3 groups per person.** Two of your groups may not share 2+ of the same other people, so
+  each group is genuinely different.
+- People choose one-on-one, groups, or both.
+- Contact is **in-app chat only**, anonymous, with the twin chat's report and block.
 
 ## Waiting and fallback
 
 - Matching is on arrival, like twins: your profile waits until someone close shows up.
-- After N days (start with 3) the distinctive bar loosens from niche to mid-size. It **never**
-  loosens to mainstream-only.
+- Groups: after N days (start with 3) the distinctive bar loosens from niche to mid-size. It
+  **never** loosens to mainstream-only. The exact top-5 one-on-one never loosens.
 - Later: co-occurrence ("people with X often have Y") as a weaker similarity signal for niche taste.
+
+### Leaving the pool once matched
+
+Matched people stop being candidates. This is mainly for correctness (no second one-on-one, no
+6th group member); it also keeps each upload's scoring work proportional to the people _still
+waiting_, not everyone who ever uploaded.
+
+- Each profile has server-set `oneMatchId` (null while seeking) and `groupIds[]`. The function only
+  queries profiles that want one and have `oneMatchId == null`, or want groups and have fewer than
+  3 groups (keep a `groupCount` field for the index).
+- "Both" users leave only the pool they were matched in; they stay searchable for the other.
+- A group with open seats stays findable until it has 5 members, then closes.
+- **Back into the pool** when a match ends: block, leaving a group, or the other person deleting
+  their data. Re-set the flag; their profile is scored again like a new arrival.
+- **Rarity counts (`tasteCounts`) still include everyone**, matched or not. Rarity describes the
+  whole audience; dropping matched people would make popular artists look rarer over time.
 
 ## Architecture
 
 This is the app's **first server code** — twin matching has none (the rules are the engine).
 Comparing people needs a server because no client may read other people's profiles.
 
-- **Cloud Functions** (Node, Blaze plan is already on). One Firestore-triggered function on
-  profile create: update counters, score against waiting profiles, create matches.
+- **Cloud Functions** (Node 22, `firebase-functions` v2, Blaze plan is already on) in `functions/`,
+  bundled with tsdown so they share the pure scorer in `src/lib/taste/score.ts`. Add `functions`
+  to `firebase.json` and the deploy script's `--only`.
+  - `onTasteProfileCreated`: update counters, find the exact top-5 match, fill up to 3 groups.
+  - `onTasteProfileDeleted`: leave groups, end the one-on-one (the other person re-enters the
+    pool), delete the person's messages — server-side, so cleanup can't stop halfway.
 - **Collections** (names provisional):
   - `tasteProfiles/{uid}` — the profile. Rules: owner can create/delete their own; **no client
     reads of others**; owner may read their own.
@@ -173,10 +211,19 @@ Comparing people needs a server because no client may read other people's profil
 
 ## UI
 
-- Home page keeps the globe. After any match it shows "Connected" with a **Chats** list below:
-  twin chat pinned first, taste chats under it. (Today matched users jump straight to the twin
-  chat; that redirect goes away.)
-- Chats are full-page with a **back arrow** to home.
+Mobile-first throughout; the chat inbox works like Instagram DMs.
+
+- **Chats list = all 5 slots, always shown:** Twin, Top-5 twin, Group 1–3. A slot with no match
+  yet shows its state ("Waiting for your twin", "Coming soon", "Looking for your people…") and
+  is **not clickable**. Matched slots open the conversation.
+- **Desktop (`/chat`, `/chat/:id`):** two panes — the chats list on the left, the selected
+  conversation highlighted on the right. With nothing selected, the right pane shows a short
+  empty state.
+- **Mobile:** one pane at a time. `/chat` shows the list; tapping a chat slides to the
+  conversation (`/chat/:id`) with a back arrow; back slides to the list. URLs drive it, so the
+  browser/OS back gesture works.
+- **`/me`** keeps the globe on desktop and links to the chats. The auto-redirect into the twin
+  chat goes away; `/twin/:pairKey` redirects to the twin chat inside the new inbox.
 - The team-message popup (`Notices`) stays separate from chats.
 
 ## Privacy and cost
@@ -189,14 +236,20 @@ Comparing people needs a server because no client may read other people's profil
 
 ## Rollout
 
-1. **OCR spike** — collect real slide pairs, build the two parsers, measure accuracy. (2–3 days)
-2. **Upload + review form + profile storage**, with consent and deletion. Start collecting profiles
-   _before_ matching exists ("we'll match you as soon as we launch"). (1–2 days)
-3. **Dry run** — run the scorer offline over collected profiles; review who would match whom; tune
-   the mainstream cutoff and threshold T. No one is matched yet. (1 day)
-4. **Matching function + taste chats** (one-on-one first). (2–3 days)
-5. **Groups (3–5)** if the poll and dry run support it. (1–2 days)
-6. Chats list on the home page with back navigation. (about 1 day)
+1. **OCR** — a new parser (`src/lib/ocr/parseTopLists.ts`; today's OCR only reads the Audio Twin
+   slides). Needs ~10 real slide pairs (EN/ES/DE, story exports and raw screenshots); commit only
+   the OCR text as fixtures. (2–3 days)
+2. **Upload + review form + profile storage** (`/taste`), with consent and deletion. Ship this
+   first while Wrapped is fresh: collect profiles _before_ matching exists ("we'll match you as
+   soon as we launch"). (1–2 days)
+3. **Dry run** — `scripts/taste-dryrun.mjs` runs the scorer over collected profiles and prints
+   totals only (exact 1:1s, groups formed, score distribution); tune the mainstream cutoff and
+   T. No one is matched yet. (1 day)
+4. **Matching functions** — exact top-5 one-on-one and groups (up to 3), same release; backfill
+   everyone already collected. (3–4 days)
+5. **Chats** — generalize `ChatRoom` to any chat path, `/chat/:matchId`, and a Chats list on
+   `/me` (twin pinned, then 1:1, then groups) with back navigation; drop the auto-redirect into
+   the twin chat. (1–2 days)
 
 Total: about 1½–2 weeks.
 
@@ -204,7 +257,6 @@ Total: about 1½–2 weeks.
 
 - Mainstream cutoff (2% of profiles? top 50–100 artists?) and threshold T — decide from the dry run.
 - Fallback timing (3 days?) and whether to tell people when the bar loosens.
-- Group and one-on-one at the same time, or one at a time?
 - Should twins see each other's taste overlap? (Probably a nice touch: "you both have Siamese.")
 - Do we use the "Top fan %" / "Global fan #" numbers?
 - Discord channel idea from the poll — separate from this, maybe a cheap first step for community.

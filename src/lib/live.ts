@@ -7,7 +7,7 @@ import type { PairDoc, UserDoc } from "./match/types";
 type Live<T> = { data: T | null; loading: boolean; error: Error | null };
 
 /** Subscribe to a single Firestore document. `path` null = idle. */
-function useLiveDoc<T>(path: string | null): Live<T> {
+export function useLiveDoc<T>(path: string | null): Live<T> {
   const [state, setState] = useState<Live<T> & { path: string | null }>({
     data: null,
     loading: !!path,

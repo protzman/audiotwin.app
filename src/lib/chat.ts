@@ -1,5 +1,6 @@
 import {
   addDoc,
+  arrayUnion,
   collection,
   doc,
   limit,
@@ -15,19 +16,28 @@ import {
 import { track } from "@/lib/analytics";
 import { db } from "@/lib/db";
 import type { MessageDoc } from "@/lib/match/types";
-import { PREVIEW, onPreviewMessages, previewSend, previewUpdate } from "@/lib/preview";
+import { PREVIEW, onPreviewMessages, previewLeave, previewSend } from "@/lib/preview";
 import { messageBodySchema, reportReasonSchema } from "./chat-validation";
 
 export type ChatMessage = MessageDoc & { id: string; pending: boolean };
 
+/**
+ * A chat room is a document path: `pairs/{pairKey}` (twin) or `tasteMatches/{id}` (taste match).
+ * Messages live in its `messages` subcollection either way.
+ */
+export const pairRoom = (pairKey: string) => `pairs/${pairKey}`;
+export const tasteRoom = (matchId: string) => `tasteMatches/${matchId}`;
+const isTasteRoom = (room: string) => room.startsWith("tasteMatches/");
+const roomId = (room: string) => room.slice(room.indexOf("/") + 1);
+
 export function subscribeMessages(
-  pairKey: string,
+  room: string,
   onChange: (msgs: ChatMessage[]) => void,
   onError?: (error: FirestoreError) => void,
 ) {
-  if (PREVIEW) return onPreviewMessages(pairKey, onChange);
+  if (PREVIEW) return onPreviewMessages(room, onChange);
   return onSnapshot(
-    query(collection(db, "pairs", pairKey, "messages"), orderBy("createdAt", "desc"), limit(100)),
+    query(collection(db, room, "messages"), orderBy("createdAt", "desc"), limit(100)),
     { includeMetadataChanges: true },
     (snapshot) =>
       onChange(
@@ -50,11 +60,11 @@ export function subscribeMessages(
   );
 }
 
-export async function sendMessage(pairKey: string, uid: string, body: string) {
+export async function sendMessage(room: string, uid: string, body: string) {
   const validated = messageBodySchema.parse(body);
-  if (PREVIEW) return previewSend(pairKey, validated);
+  if (PREVIEW) return previewSend(room, validated);
   const batch = writeBatch(db);
-  batch.set(doc(collection(db, "pairs", pairKey, "messages")), {
+  batch.set(doc(collection(db, room, "messages")), {
     senderId: uid,
     body: validated,
     createdAt: serverTimestamp(),
@@ -64,18 +74,17 @@ export async function sendMessage(pairKey: string, uid: string, body: string) {
   track("message_sent");
 }
 
-export function blockPair(pairKey: string, uid: string) {
-  if (PREVIEW)
-    return Promise.resolve(
-      previewUpdate(`pairs/${pairKey}`, { status: "blocked", blockedBy: uid }),
-    );
-  return updateDoc(doc(db, "pairs", pairKey), { status: "blocked", blockedBy: uid });
+/** Twin: block the pair. Taste match: leave it (block for a Top-5 twin, leave for a group). */
+export function leaveRoom(room: string, uid: string) {
+  if (PREVIEW) return Promise.resolve(previewLeave(room, uid));
+  if (isTasteRoom(room)) return updateDoc(doc(db, room), { left: arrayUnion(uid) });
+  return updateDoc(doc(db, room), { status: "blocked", blockedBy: uid });
 }
 
-export function reportPair(pairKey: string, uid: string, reason: string) {
+export function reportRoom(room: string, uid: string, reason: string) {
   if (PREVIEW) return Promise.resolve();
   return addDoc(collection(db, "reports"), {
-    pairKey,
+    ...(isTasteRoom(room) ? { matchId: roomId(room) } : { pairKey: roomId(room) }),
     reporterId: uid,
     reason: reportReasonSchema.parse(reason),
     createdAt: serverTimestamp(),

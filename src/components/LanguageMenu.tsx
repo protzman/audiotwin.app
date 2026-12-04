@@ -12,9 +12,7 @@ import { LOCALES, LOCALE_NAMES, locale, setLocale, type Locale } from "@/lib/i18
 export default function LanguageMenu({ defaultOpen }: { defaultOpen?: boolean }) {
   return (
     <DropdownMenu defaultOpen={defaultOpen}>
-      <DropdownMenuTrigger asChild>
-        <LanguageButton />
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<LanguageButton />} />
       {/* Frosted glass over the page behind it. */}
       <DropdownMenuContent
         side="top"

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
 import Connecting from "@/components/Connecting";
 import { ArrowRight, Lock } from "lucide-react";
@@ -24,7 +24,7 @@ import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/db";
 import { restBatch } from "@/lib/match/restBatch";
 import { useUserCard } from "@/lib/live";
-import { suggestArtist } from "@/lib/match/suggest";
+import ArtistSuggestions from "@/components/ArtistSuggestions";
 import { LISTENING_DECADES, ZODIAC_SYMBOL, minimumAge } from "@/lib/match/fields";
 import { loadChunkFor, searchCities } from "@/lib/cities";
 import {
@@ -245,7 +245,13 @@ export default function Submit() {
               onChange={(e) => set("artistB", e.target.value)}
             />
           </div>
-          <ArtistSuggestions draft={draft} onPick={set} />
+          <ArtistSuggestions
+            artists={[
+              { id: "artistA", value: draft.artistA },
+              { id: "artistB", value: draft.artistB },
+            ]}
+            onPick={set}
+          />
           <p className="text-sm text-muted-foreground">{t.submit.artistsHint}</p>
         </div>
 
@@ -470,46 +476,6 @@ export default function Submit() {
         </DialogContent>
       </Dialog>
     </Page>
-  );
-}
-
-/** "Did you mean …?" buttons for artist names one typo away from a popular spelling. */
-function ArtistSuggestions({
-  draft,
-  onPick,
-}: {
-  draft: { artistA: string; artistB: string };
-  onPick: (field: "artistA" | "artistB", value: string) => void;
-}) {
-  const a = useMemo(() => suggestArtist(draft.artistA), [draft.artistA]);
-  const b = useMemo(() => suggestArtist(draft.artistB), [draft.artistB]);
-  if (!a && !b) return null;
-  return (
-    <div className="flex flex-wrap gap-2">
-      {(
-        [
-          ["artistA", a],
-          ["artistB", b],
-        ] as const
-      ).map(
-        ([field, name]) =>
-          name && (
-            <Button
-              key={field}
-              type="button"
-              variant="outline"
-              size="sm"
-              className="rounded-full border-primary text-primary"
-              onClick={() => {
-                onPick(field, name);
-                track("artist_suggestion");
-              }}
-            >
-              {t.submit.didYouMean(name)}
-            </Button>
-          ),
-      )}
-    </div>
   );
 }
 

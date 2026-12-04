@@ -39,20 +39,21 @@ export default function TipLink({
       // A thin green light travels clockwise around the border (see .glow-ring in index.css).
       <span className={cn("glow-ring rounded-full", className)}>
         <Button
-          asChild
           variant="ghost"
           size="sm"
           // 25px inside the 1.5px glow ring = 28px, like the globe and avatar buttons.
           className="relative h-[25px] gap-1 rounded-full bg-background px-2.5 text-xs hover:bg-background hover:text-primary"
+          nativeButton={false}
+          render={
+            <a
+              href={TIP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("tip_click", { placement: variant })}
+            />
+          }
         >
-          <a
-            href={TIP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("tip_click", { placement: variant })}
-          >
-            <Coffee className="size-3" /> {t.header.tip}
-          </a>
+          <Coffee className="size-3" /> {t.header.tip}
         </Button>
       </span>
     );

@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { Navigate, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
+import { MessageCircle, Sparkles } from "lucide-react";
 import Connecting from "@/components/Connecting";
 import { toast } from "sonner";
 import Page from "@/components/Page";
 import NameSettings from "@/components/NameSettings";
 import TipLink from "@/components/TipLink";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
@@ -18,12 +19,13 @@ import {
 } from "@/components/ui/dialog";
 import { AlreadyMatchedError, startOver } from "@/lib/deleteData";
 import { useAuth } from "@/lib/auth";
-import { reportPair } from "@/lib/chat";
+import { pairRoom, reportRoom } from "@/lib/chat";
 import { track } from "@/lib/analytics";
 import { usePair, useUserCard } from "@/lib/live";
 import TellFriends from "@/components/TellFriends";
-import MatchingPoll from "@/components/MatchingPoll";
+import { useTasteMatches } from "@/lib/taste/matches";
 import { t } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export default function Me() {
   const { user } = useAuth();
@@ -31,7 +33,8 @@ export default function Me() {
   const card = useUserCard(uid);
   const isMember = card.data && card.data.role !== "conflict";
   const pair = usePair(isMember ? card.data!.pairKey : null);
-  const navigate = useNavigate();
+  const taste = useTasteMatches(isMember ? uid : null);
+  const hasTasteMatch = !!taste.one || taste.groups.length > 0;
 
   const pairKey = card.data?.pairKey;
   const twinUid = pair.data
@@ -50,38 +53,29 @@ export default function Me() {
     !!pairKey &&
     !needsReentry(card.data?.createdAt) &&
     !localStorage.getItem(sharePromptKey);
-  // The matching poll opens by itself, but never on the same visit as the share prompt.
-  const [sharePromptedNow, setSharePromptedNow] = useState(false);
   useEffect(() => {
     if (!canPrompt) return;
     const t = setTimeout(() => {
       localStorage.setItem(sharePromptKey, "1");
-      setSharePromptedNow(true);
       setSharing(true);
     }, 1200);
     return () => clearTimeout(t);
   }, [canPrompt, sharePromptKey]);
   const seenKey = `audiotwin-match-seen:${pairKey}`;
-  // First visit after a match shows the reveal screen; after that, go straight to the chat.
-  const alreadySeen = connected && !!pairKey && localStorage.getItem(seenKey) === "1";
   useEffect(() => {
-    if (alreadySeen) void navigate(`/twin/${pairKey}`, { replace: true });
-  }, [alreadySeen, pairKey, navigate]);
-  useEffect(() => {
-    if (connected && !alreadySeen) track("matched");
-  }, [connected, alreadySeen]);
+    if (connected && pairKey && localStorage.getItem(seenKey) !== "1") {
+      track("matched");
+      localStorage.setItem(seenKey, "1");
+    }
+  }, [connected, pairKey, seenKey]);
 
-  if (card.loading) return <Connecting />;
+  // Wait for the pair (and the twin's card once matched): otherwise the waiting screen flashes
+  // for a moment before "your twin is here".
+  if (card.loading || pair.loading || twin.loading) return <Connecting />;
   if (!card.data) return <Navigate to="/submit" replace />;
 
   const c = card.data;
   if (c.role === "conflict") return <Conflict uid={uid} pairKey={c.pairKey} />;
-  if (alreadySeen)
-    return (
-      <Page center map="keep">
-        {t.me.opening}
-      </Page>
-    );
 
   if (connected) {
     const revealed = twin.data?.revealName ? twin.data.displayName : undefined;
@@ -95,17 +89,15 @@ export default function Me() {
             {revealed ? t.me.namedHere(revealed) : t.me.twinHere(c.twinGeo.name)}
           </h1>
           <p className="mt-3 text-muted-foreground">{t.me.matchedBody}</p>
-          <Button
-            size="lg"
-            className="mt-6 h-12 rounded-full font-bold"
-            onClick={() => {
-              localStorage.setItem(seenKey, "1");
-              void navigate(`/twin/${c.pairKey}`);
-            }}
+          <Link
+            to="/chat/twin"
+            className={cn(buttonVariants({ size: "lg" }), "mt-6 h-12 rounded-full font-bold")}
           >
             {t.me.viewChat}
-          </Button>
+          </Link>
+          {hasTasteMatch && <TasteMatchesNote count={(taste.one ? 1 : 0) + taste.groups.length} />}
         </section>
+        {!taste.loading && !taste.profile && <TasteLink />}
         <NameSettings uid={uid} card={c} />
       </Page>
     );
@@ -140,13 +132,11 @@ export default function Me() {
             }}
           />
         )}
+        {hasTasteMatch && <ChatsLink />}
       </section>
 
       <div className="grid gap-4">
-        <MatchingPoll
-          uid={uid}
-          autoOpen={!!pair.data && !canPrompt && !sharing && !sharePromptedNow}
-        />
+        {!taste.loading && !taste.profile && <TasteLink />}
         {pair.data && predatesSpellingFix(c.createdAt) && (
           <SpellingCheck
             pairKey={c.pairKey}
@@ -159,6 +149,43 @@ export default function Me() {
         <TipLink variant="card" />
       </div>
     </Page>
+  );
+}
+
+/** Highlighted until the user saves a taste profile (then it's hidden). */
+function TasteLink() {
+  return (
+    <Link
+      to="/taste"
+      className="mb-4 block rounded-2xl border border-primary bg-card/70 p-4 text-sm shadow-[0_0_24px_-6px] shadow-primary/60 backdrop-blur focus-visible:outline-2 focus-visible:outline-primary"
+    >
+      <span className="flex items-center gap-2 font-semibold">
+        <Badge className="rounded-full">
+          <Sparkles /> {t.taste.badge}
+        </Badge>
+        {t.taste.entry}
+      </span>
+      <span className="mt-1 block text-muted-foreground">{t.taste.entryBody}</span>
+      <span className="mt-3 inline-flex h-8 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground">
+        {t.taste.entryCta}
+      </span>
+    </Link>
+  );
+}
+
+/** Shown once there is at least one match to open. */
+function ChatsLink() {
+  return (
+    <Link
+      to="/chat"
+      className={cn(
+        buttonVariants({ variant: "outline", size: "lg" }),
+        "mt-3 h-12 w-full rounded-full font-bold",
+      )}
+    >
+      <MessageCircle />
+      {t.inbox.title}
+    </Link>
   );
 }
 
@@ -182,7 +209,7 @@ function Conflict({ uid, pairKey }: { uid: string; pairKey: string }) {
           <Button
             onClick={async () => {
               try {
-                await reportPair(pairKey, uid, reason || "conflict: seat taken");
+                await reportRoom(pairRoom(pairKey), uid, reason || "conflict: seat taken");
                 setSent(true);
               } catch {
                 toast.error(t.me.sendFailed);
@@ -332,5 +359,18 @@ function StartOverDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** On the matched screen: the twin is the headline, taste chats a second, quieter line. */
+function TasteMatchesNote({ count }: { count: number }) {
+  return (
+    <Link
+      to="/chat"
+      className="mt-3 flex items-center justify-center gap-2 rounded-full border border-primary/40 px-4 py-3 text-sm font-semibold hover:border-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary"
+    >
+      <Sparkles className="size-4 text-primary" aria-hidden="true" />
+      {t.me.tasteMatches(count)}
+    </Link>
   );
 }

@@ -1,102 +1,143 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import type { ChatMessage } from "@/lib/chat";
-import { cn } from "@/lib/utils";
-import { formatMessageTime, startsTimeGroup } from "./message-helpers";
+import { Bubble, BubbleContent } from "@/components/ui/bubble";
+import { Message, MessageContent, MessageFooter, MessageHeader } from "@/components/ui/message";
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller";
+import { formatClock, formatMessageTime, startsTimeGroup } from "./message-helpers";
 import { t } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
-export type MessageListProps = { messages: ChatMessage[]; uid: string };
+export type MessageListProps = {
+  messages: ChatMessage[];
+  uid: string;
+  /** Group chats: sender names, shown above each run of someone else's messages. */
+  names?: Record<string, string>;
+  /** Shown above the first message (the safety reminder). */
+  intro?: ReactNode;
+};
 
-export function MessageList({ messages, uid }: MessageListProps) {
-  const viewport = useRef<HTMLDivElement>(null);
-  const atBottom = useRef(true);
-  const previousIds = useRef(new Set<string>());
-  const [unread, setUnread] = useState(false);
-  useLayoutEffect(() => {
-    const element = viewport.current;
-    if (!element) return;
-    const hasNew = messages.some((message) => !previousIds.current.has(message.id));
-    previousIds.current = new Set(messages.map((message) => message.id));
-    if (atBottom.current) element.scrollTop = element.scrollHeight;
-    else if (hasNew) setUnread(true);
-  }, [messages]);
-  // Keyboard open/close (or rotation) resizes the list: stay pinned to the newest message.
-  useEffect(() => {
-    const element = viewport.current;
-    if (!element) return;
-    const observer = new ResizeObserver(() => {
-      if (atBottom.current) element.scrollTop = element.scrollHeight;
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+/**
+ * One color per group member (sorted uid order). OKLCH with equal lightness (0.82) and chroma
+ * (0.09), hues 60° apart and skipping the primary lime (128°), so no one looks louder or like
+ * "you". Near-black text on these is ~11:1 contrast (WCAG AAA). Full class strings for Tailwind.
+ */
+const MEMBER_COLORS = [
+  "text-[oklch(0.82_0.09_190)]", // teal
+  "text-[oklch(0.82_0.09_250)]", // sky
+  "text-[oklch(0.82_0.09_310)]", // lilac
+  "text-[oklch(0.82_0.09_10)]", // rose
+  "text-[oklch(0.82_0.09_70)]", // sand
+];
+const MEMBER_BUBBLES = [
+  "*:data-[slot=bubble-content]:bg-[oklch(0.82_0.09_190)]",
+  "*:data-[slot=bubble-content]:bg-[oklch(0.82_0.09_250)]",
+  "*:data-[slot=bubble-content]:bg-[oklch(0.82_0.09_310)]",
+  "*:data-[slot=bubble-content]:bg-[oklch(0.82_0.09_10)]",
+  "*:data-[slot=bubble-content]:bg-[oklch(0.82_0.09_70)]",
+].map((bg) => `${bg} *:data-[slot=bubble-content]:text-zinc-950`);
+
+const RUN_GAP = 2 * 60 * 1000;
+const millis = (m: ChatMessage | undefined) => (m && !m.pending ? m.createdAt.toMillis() : 0);
+
+/** Messages in runs per sender: name on top (groups), time under the last bubble of the run. */
+export function MessageList({ messages, uid, names, intro }: MessageListProps) {
+  const order = names ? Object.keys(names).sort() : [];
   return (
-    <div className="relative min-h-0 flex-1">
-      <div
-        ref={viewport}
-        role="log"
-        aria-label={t.chat.conversation}
-        aria-live="polite"
-        className="h-full overflow-y-auto overscroll-contain px-4 py-5"
-        onScroll={() => {
-          const element = viewport.current;
-          if (!element) return;
-          atBottom.current = element.scrollHeight - element.scrollTop - element.clientHeight < 64;
-          if (atBottom.current) setUnread(false);
-        }}
-      >
-        {messages.map((message, index) => {
-          const mine = message.senderId === uid;
-          const previous = messages[index - 1];
-          const timestamp = message.createdAt.toMillis();
-          const grouped =
-            !message.pending &&
-            timestamp > 0 &&
-            startsTimeGroup(
-              previous && !previous.pending ? previous.createdAt.toMillis() : undefined,
-              timestamp,
-            );
-          return (
-            <div key={message.id}>
-              {grouped && (
-                <p className="my-5 text-center text-xs text-zinc-500">
-                  <time dateTime={message.createdAt.toDate().toISOString()}>
-                    {formatMessageTime(timestamp)}
-                  </time>
-                </p>
-              )}
-              <div className={cn("mb-2 flex flex-col", mine ? "items-end" : "items-start")}>
-                <span className="sr-only">{mine ? t.chat.you : t.chat.twin}: </span>
-                <p
-                  className={cn(
-                    "max-w-[85%] rounded-3xl px-4 py-3 whitespace-pre-wrap wrap-anywhere text-[15px] leading-relaxed",
-                    mine
-                      ? "rounded-br-md bg-lime-300 text-zinc-950"
-                      : "rounded-bl-md bg-zinc-800 text-zinc-100",
-                  )}
-                >
-                  {message.body}
-                </p>
-                {message.pending && (
-                  <span className="mt-1 text-xs text-zinc-500">{t.chat.sending}</span>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      {unread && (
-        <button
-          type="button"
-          className="absolute bottom-4 left-1/2 min-h-11 -translate-x-1/2 rounded-full bg-lime-300 px-5 text-sm font-medium text-black shadow-lg"
-          onClick={() => {
-            if (viewport.current) viewport.current.scrollTop = viewport.current.scrollHeight;
-            atBottom.current = true;
-            setUnread(false);
-          }}
+    <MessageScrollerProvider autoScroll defaultScrollPosition="end">
+      <MessageScroller className="flex-1">
+        <MessageScrollerViewport
+          role="log"
+          aria-label={t.chat.conversation}
+          aria-live="polite"
+          className="px-4 py-5"
         >
-          {t.chat.newMessages}
-        </button>
-      )}
-    </div>
+          <MessageScrollerContent className="gap-0">
+            {intro && <div className="pb-1">{intro}</div>}
+            {messages.map((message, index) => {
+              const mine = message.senderId === uid;
+              const previous = messages[index - 1];
+              const next = messages[index + 1];
+              const time = millis(message);
+              const dayBreak =
+                time > 0 &&
+                startsTimeGroup(previous && !previous.pending ? millis(previous) : undefined, time);
+              const firstOfRun =
+                dayBreak ||
+                previous?.senderId !== message.senderId ||
+                time - millis(previous) > RUN_GAP;
+              const lastOfRun =
+                !next ||
+                next.senderId !== message.senderId ||
+                millis(next) - time > RUN_GAP ||
+                startsTimeGroup(time, millis(next));
+              const color = order.indexOf(message.senderId) % MEMBER_COLORS.length;
+              const inGroup = !!names && !mine;
+              const name = mine ? t.chat.you : (names?.[message.senderId] ?? t.chat.twin);
+              return (
+                <MessageScrollerItem
+                  key={message.id}
+                  messageId={message.id}
+                  className={lastOfRun ? "pb-3" : "pb-1"}
+                >
+                  {dayBreak && (
+                    <p className="my-4 text-center text-xs text-zinc-500">
+                      <time dateTime={message.createdAt.toDate().toISOString()}>
+                        {formatMessageTime(time)}
+                      </time>
+                    </p>
+                  )}
+                  <Message align={mine ? "end" : "start"}>
+                    <MessageContent className="gap-1">
+                      {inGroup && firstOfRun && (
+                        <MessageHeader aria-hidden="true" className="gap-1.5">
+                          <span className={cn("font-semibold", MEMBER_COLORS[color])}>{name}</span>
+                          {time > 0 && (
+                            <time
+                              dateTime={message.createdAt.toDate().toISOString()}
+                              className="font-normal text-zinc-500"
+                            >
+                              {formatClock(time)}
+                            </time>
+                          )}
+                        </MessageHeader>
+                      )}
+                      <span className="sr-only">{name}: </span>
+                      <Bubble
+                        variant={mine ? "default" : "muted"}
+                        align={mine ? "end" : "start"}
+                        className={cn(inGroup && MEMBER_BUBBLES[color])}
+                      >
+                        <BubbleContent className="rounded-2xl px-4 py-2.5 text-[15px] whitespace-pre-wrap wrap-anywhere">
+                          {message.body}
+                        </BubbleContent>
+                      </Bubble>
+                      {(message.pending || (lastOfRun && time > 0 && !(inGroup && firstOfRun))) && (
+                        <MessageFooter className="text-[11px] font-normal text-zinc-500">
+                          {message.pending ? (
+                            t.chat.sending
+                          ) : (
+                            <time dateTime={message.createdAt.toDate().toISOString()}>
+                              {formatClock(time)}
+                            </time>
+                          )}
+                        </MessageFooter>
+                      )}
+                    </MessageContent>
+                  </Message>
+                </MessageScrollerItem>
+              );
+            })}
+          </MessageScrollerContent>
+        </MessageScrollerViewport>
+        <MessageScrollerButton aria-label={t.chat.newMessages} />
+      </MessageScroller>
+    </MessageScrollerProvider>
   );
 }

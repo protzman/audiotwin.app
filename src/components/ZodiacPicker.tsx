@@ -28,27 +28,29 @@ export default function ZodiacPicker({
         {label}
       </Label>
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            id={id}
-            type="button"
-            role="combobox"
-            aria-expanded={open}
-            aria-controls={`${id}-list`}
-            aria-labelledby={`${id}-label ${id}`}
-            aria-invalid={invalid || undefined}
-            variant="outline"
-            className="min-h-12 w-full justify-between text-left"
-          >
-            <span className={current ? "truncate" : "truncate text-muted-foreground"}>
-              {current ? `${ZODIAC_SYMBOL[current]} ${t.zodiac[current]}` : t.zodiacPicker.pick}
-            </span>
-            <ChevronsUpDown className="shrink-0 opacity-50" aria-hidden="true" />
-          </Button>
+        <PopoverTrigger
+          render={
+            <Button
+              id={id}
+              type="button"
+              role="combobox"
+              aria-expanded={open}
+              aria-controls={`${id}-list`}
+              aria-labelledby={`${id}-label ${id}`}
+              aria-invalid={invalid || undefined}
+              variant="outline"
+              className="min-h-12 w-full justify-between text-left"
+            />
+          }
+        >
+          <span className={current ? "truncate" : "truncate text-muted-foreground"}>
+            {current ? `${ZODIAC_SYMBOL[current]} ${t.zodiac[current]}` : t.zodiacPicker.pick}
+          </span>
+          <ChevronsUpDown className="shrink-0 opacity-50" aria-hidden="true" />
         </PopoverTrigger>
         <PopoverContent
           align="start"
-          className="w-(--radix-popover-trigger-width) min-w-48 max-w-[calc(100vw-2rem)] p-0"
+          className="w-(--anchor-width) min-w-48 max-w-[calc(100vw-2rem)] p-0"
         >
           <Command>
             <CommandList id={`${id}-list`} className="max-h-72">

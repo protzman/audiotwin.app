@@ -1,0 +1,42 @@
+/* Both panes stay mounted so URL navigation, including browser back, reverses the slide. */
+.chat-inbox {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (width < 48rem) {
+  .chat-inbox-list,
+  .chat-inbox-conversation {
+    position: absolute;
+    inset: 0;
+    transition:
+      transform 240ms ease,
+      visibility 240ms;
+  }
+  .chat-inbox-conversation {
+    transform: translateX(100%);
+    visibility: hidden;
+  }
+  .chat-inbox[data-selected="true"] .chat-inbox-list {
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+  .chat-inbox[data-selected="true"] .chat-inbox-conversation {
+    transform: translateX(0);
+    visibility: visible;
+  }
+}
+
+@media (width >= 48rem) {
+  .chat-inbox {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-inbox-list,
+  .chat-inbox-conversation {
+    transition: none;
+  }
+}

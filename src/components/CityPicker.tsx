@@ -89,27 +89,26 @@ export default function CityPicker({
         {label}
       </label>
       <Popover open={open} onOpenChange={changeOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            id={id}
-            type="button"
-            role="combobox"
-            aria-expanded={open}
-            aria-controls={`${id}-list`}
-            aria-labelledby={`${id}-label ${id}`}
-            variant="outline"
-            className="min-h-12 w-full justify-between text-left"
-          >
-            <span className="truncate">
-              {value ? `${value.name} ${flag(value.cc)} ${value.cc}` : placeholder}
-            </span>
-            <ChevronsUpDown className="shrink-0 opacity-50" aria-hidden="true" />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent
-          align="start"
-          className="w-(--radix-popover-trigger-width) max-w-[calc(100vw-2rem)] p-0"
+        <PopoverTrigger
+          render={
+            <Button
+              id={id}
+              type="button"
+              role="combobox"
+              aria-expanded={open}
+              aria-controls={`${id}-list`}
+              aria-labelledby={`${id}-label ${id}`}
+              variant="outline"
+              className="min-h-12 w-full justify-between text-left"
+            />
+          }
         >
+          <span className="truncate">
+            {value ? `${value.name} ${flag(value.cc)} ${value.cc}` : placeholder}
+          </span>
+          <ChevronsUpDown className="shrink-0 opacity-50" aria-hidden="true" />
+        </PopoverTrigger>
+        <PopoverContent align="start" className="w-(--anchor-width) max-w-[calc(100vw-2rem)] p-0">
           <Command shouldFilter={false}>
             <CommandInput
               aria-label={t.cityPicker.search(label)}

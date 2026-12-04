@@ -42,4 +42,16 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],
   },
+  // `vp pack` builds only the Cloud Functions (functions/lib), bundling the shared scorer from
+  // src/lib/taste. Firebase packages stay external: Cloud Functions installs them from
+  // functions/package.json.
+  pack: {
+    entry: ["functions/src/index.ts"],
+    outDir: "functions/lib",
+    platform: "node",
+    target: "node22",
+    format: "esm",
+    clean: true,
+    deps: { neverBundle: [/^firebase-admin(\/.*)?$/, /^firebase-functions(\/.*)?$/] },
+  },
 });

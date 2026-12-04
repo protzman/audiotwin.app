@@ -22,7 +22,15 @@ export const routes: RouteObject[] = [
             path: "/submit",
             lazy: async () => ({ Component: (await import("@/pages/Submit")).default }),
           },
+          {
+            path: "/taste",
+            lazy: async () => ({ Component: (await import("@/pages/Taste")).default }),
+          },
           { path: "/me", lazy: async () => ({ Component: (await import("@/pages/Me")).default }) },
+          {
+            path: "/chat/:chatId?",
+            lazy: async () => ({ Component: (await import("@/pages/Chats")).default }),
+          },
           {
             path: "/twin/:pairKey",
             lazy: async () => ({ Component: (await import("@/pages/Twin")).default }),

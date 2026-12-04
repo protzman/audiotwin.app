@@ -91,6 +91,18 @@ export function previewUpdate(path: string, patch: Record<string, unknown>) {
   commit({ docs: { ...state.docs, [path]: { ...(state.docs[path] as object), ...patch } } });
 }
 
+/** Create/delete document helpers for opt-in preview flows, with no Firestore writes. */
+export function previewCreateDoc(path: string, data: Record<string, unknown>) {
+  if (state.docs[path]) throw new Error("already-exists");
+  commit({ docs: { ...state.docs, [path]: data } });
+}
+
+export function previewDeleteDoc(path: string) {
+  const docs = { ...state.docs };
+  delete docs[path];
+  commit({ docs });
+}
+
 let joinTimer: ReturnType<typeof setTimeout> | undefined;
 
 export async function previewSubmit(input: CardInput) {
@@ -127,6 +139,11 @@ export async function previewSubmit(input: CardInput) {
   clearTimeout(joinTimer);
   joinTimer = setTimeout(previewTwinJoins, 8000);
   return { role: "A" as const, pairKey };
+}
+
+/** Keep a freshly submitted preview card waiting (no simulated twin). */
+export function previewHoldJoin() {
+  clearTimeout(joinTimer);
 }
 
 /** Simulate the twin locking in a mirrored card. */
@@ -185,49 +202,56 @@ const replies = [
   "this app is so cursed and I love it",
 ];
 
-export function onPreviewMessages(pairKey: string, cb: (msgs: Msg[]) => void) {
-  const emit = () => cb(state.messages[pairKey] ?? []);
+export function onPreviewMessages(room: string, cb: (msgs: Msg[]) => void) {
+  const emit = () => cb(state.messages[room] ?? []);
   setTimeout(emit, 150);
   return subscribe(emit);
 }
 
+type RoomDoc = { status: string; members?: string[]; left?: string[]; memberB?: string | null };
+const roomOpen = (room: string) => {
+  const r = state.docs[room] as RoomDoc | undefined;
+  return r?.status === "active" && !r.left?.includes(ME);
+};
+
 let lastSent = 0;
-export async function previewSend(pairKey: string, body: string) {
+export async function previewSend(room: string, body: string) {
   if (Date.now() - lastSent < 1000)
     throw Object.assign(new Error("rate"), { code: "permission-denied" });
   lastSent = Date.now();
-  const pair = state.docs[`pairs/${pairKey}`] as PairDoc;
-  if (pair?.status !== "active")
-    throw Object.assign(new Error("blocked"), { code: "permission-denied" });
+  if (!roomOpen(room)) throw Object.assign(new Error("blocked"), { code: "permission-denied" });
   const id = crypto.randomUUID();
-  const list = state.messages[pairKey] ?? [];
+  const list = state.messages[room] ?? [];
   commit({
     messages: {
       ...state.messages,
-      [pairKey]: [...list, { id, senderId: ME, body, createdAt: Timestamp.now(), pending: true }],
+      [room]: [...list, { id, senderId: ME, body, createdAt: Timestamp.now(), pending: true }],
     },
   });
   await new Promise((r) => setTimeout(r, 300));
   commit({
     messages: {
       ...state.messages,
-      [pairKey]: (state.messages[pairKey] ?? []).map((m) =>
-        m.id === id ? { ...m, pending: false } : m,
-      ),
+      [room]: (state.messages[room] ?? []).map((m) => (m.id === id ? { ...m, pending: false } : m)),
     },
   });
-  const theirs = (state.messages[pairKey] ?? []).filter((m) => m.senderId === TWIN).length;
+  // Someone else answers: the twin, or a random other member of a taste match.
+  const doc = state.docs[room] as RoomDoc;
+  const others = doc.members
+    ? doc.members.filter((u) => u !== ME && !doc.left?.includes(u))
+    : [TWIN];
+  const sender = others[Math.floor(Math.random() * others.length)];
+  const theirs = (state.messages[room] ?? []).filter((m) => m.senderId !== ME).length;
   setTimeout(() => {
-    const p = state.docs[`pairs/${pairKey}`] as PairDoc;
-    if (p?.status !== "active") return;
+    if (!sender || !roomOpen(room)) return;
     commit({
       messages: {
         ...state.messages,
-        [pairKey]: [
-          ...(state.messages[pairKey] ?? []),
+        [room]: [
+          ...(state.messages[room] ?? []),
           {
             id: crypto.randomUUID(),
-            senderId: TWIN,
+            senderId: sender,
             body: replies[theirs % replies.length],
             createdAt: Timestamp.now(),
             pending: false,
@@ -236,6 +260,14 @@ export async function previewSend(pairKey: string, body: string) {
       },
     });
   }, 1500);
+}
+
+/** Block the twin pair, or leave a taste match. */
+export function previewLeave(room: string, uid: string) {
+  const r = state.docs[room] as RoomDoc | undefined;
+  if (!r) return;
+  if (r.members) previewUpdate(room, { left: [...(r.left ?? []), uid] });
+  else previewUpdate(room, { status: "blocked", blockedBy: uid });
 }
 
 /** DEV: skip the form — seed the real Falls Church ↔ Ghent card, match instantly, open the chat. */
@@ -257,4 +289,9 @@ export async function previewDemoMatch() {
   clearTimeout(joinTimer);
   previewTwinJoins();
   return pairKey;
+}
+
+/** DEV: merge fake documents and chat messages into the preview database (scenarios). */
+export function previewSeed(docs: Record<string, unknown>, messages: Record<string, Msg[]> = {}) {
+  commit({ docs: { ...state.docs, ...docs }, messages: { ...state.messages, ...messages } });
 }

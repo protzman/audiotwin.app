@@ -6,6 +6,15 @@ import {
   previewSignOut,
   previewTwinJoins,
 } from "@/lib/preview";
+import { SCENARIOS, previewScenario, type Scenario } from "@/lib/previewScenarios";
+
+// `?state=full` (or any scenario id) loads that scenario and opens the given path, e.g.
+// /chat?preview&state=full — a direct link to a filled-out inbox.
+if (PREVIEW) {
+  const params = new URLSearchParams(location.search);
+  const s = params.get("state") as Scenario | null;
+  if (s && s in SCENARIOS) void previewScenario(s).then(() => location.replace(location.pathname));
+}
 
 /** DEV-only floating controls for preview mode. */
 export default function PreviewBar() {
@@ -20,6 +29,22 @@ export default function PreviewBar() {
       >
         demo match
       </button>
+      <select
+        aria-label="Preview scenario"
+        className="max-w-28 rounded-full bg-transparent px-1.5 py-1 hover:bg-white/10"
+        value=""
+        onChange={(e) => {
+          const s = e.target.value as Scenario;
+          if (s) void previewScenario(s).then(() => location.assign("/me"));
+        }}
+      >
+        <option value="">states…</option>
+        {Object.entries(SCENARIOS).map(([id, label]) => (
+          <option key={id} value={id} className="bg-zinc-900">
+            {label}
+          </option>
+        ))}
+      </select>
       <button className={btn} onClick={previewTwinJoins}>
         twin joins
       </button>

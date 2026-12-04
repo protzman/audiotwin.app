@@ -131,6 +131,8 @@
   }
   html {
     @apply font-sans;
+    /* Reserve the scrollbar's space so pages don't shift sideways when it comes and goes. */
+    scrollbar-gutter: stable;
   }
 }
 

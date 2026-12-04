@@ -18,18 +18,19 @@ describe("chat validation", () => {
   });
 });
 describe("message time groups", () => {
-  it("starts the first group and separates messages five minutes apart", () => {
-    expect(startsTimeGroup(undefined, 100)).toBe(true);
-    expect(startsTimeGroup(100, 300099)).toBe(false);
-    expect(startsTimeGroup(100, 300100)).toBe(true);
+  it("starts the first group and each new day", () => {
+    const noon = new Date(2026, 11, 4, 12, 0).getTime();
+    expect(startsTimeGroup(undefined, noon)).toBe(true);
+    expect(startsTimeGroup(noon, noon + 5 * 60 * 60 * 1000)).toBe(false);
+    const late = new Date(2026, 11, 4, 23, 50).getTime();
+    expect(startsTimeGroup(late, late + 20 * 60 * 1000)).toBe(true);
   });
   it("formats a timestamp in the user's locale", () => {
     expect(formatMessageTime(1700000000000)).toBe(
       new Intl.DateTimeFormat("en", {
+        weekday: "short",
         month: "short",
         day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
       }).format(1700000000000),
     );
   });

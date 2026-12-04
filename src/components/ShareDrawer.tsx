@@ -135,15 +135,16 @@ export default function ShareDrawer({
                   size="sm"
                   className="w-fit rounded-full"
                   disabled={!preview}
-                  asChild
+                  nativeButton={false}
+                  render={
+                    <a
+                      href={preview}
+                      download={FILE_NAME}
+                      onClick={() => track("share", { method: "poster_download" })}
+                    />
+                  }
                 >
-                  <a
-                    href={preview}
-                    download={FILE_NAME}
-                    onClick={() => track("share", { method: "poster_download" })}
-                  >
-                    <Download /> {t.share.savePoster}
-                  </a>
+                  <Download /> {t.share.savePoster}
                 </Button>
               )}
             </div>

@@ -31,6 +31,9 @@ const de: Messages = {
     body: "Es ist kostenlos und von einer einzigen Person gemacht. Ein Kaffee hält die Server am Laufen.",
   },
   landing: {
+    tasteTitle: "Geschmacks-Matching",
+    tasteBody:
+      "Trag deine Top 5 Artists und Songs ein, triff deinen Top-5-Twin und komm in kleine Gruppenchats mit Leuten, die deine Nischen-Favoriten teilen.",
     title: "Irgendwo da draußen ist dein Audio Twin.",
     subtitle: "Spotify hat dir verraten, dass es ihn gibt. Jetzt helfen wir dir, ihn zu finden.",
     cta: "Meinen Twin finden",
@@ -248,6 +251,8 @@ const de: Messages = {
     twinHere: (city: string) => `Dein Audio Twin aus ${city} ist da.`,
     matchedBody:
       "Dein Twin hat eine passende Karte festgelegt. Sag Hallo! Du kannst anonym bleiben, so lange du willst.",
+    tasteMatches: (n: number) =>
+      `Du hast außerdem ${n} Geschmacks-${n === 1 ? "Match" : "Matches"} →`,
     viewChat: "Zum Chat",
     cardLocked: "Karte festgelegt",
     waiting: "wartet",
@@ -287,46 +292,6 @@ const de: Messages = {
     title: "Nachricht vom AudioTwin-Team",
     gotIt: "Alles klar",
   },
-  poll: {
-    badge: "Neu",
-    cardTitle: "Hilf uns zu entscheiden, was als Nächstes kommt",
-    cardBody:
-      "Tausende von euch warten auf ihren Twin. Wir planen neue Wege, dich mit Leuten zu matchen, die so hören wie du. Sag uns, wie das funktionieren soll.",
-    cardCta: "Abstimmen, dauert 30 Sekunden",
-    votedTitle: "Danke fürs Abstimmen!",
-    votedBody: "Mit deinen Antworten entscheiden wir, was wir zuerst bauen.",
-    changeVote: "Meine Stimme ändern",
-    title: "Wie sollen wir dich matchen?",
-    intro:
-      "Wir bekommen Tausende Anmeldungen und planen deshalb ein paar neue Wege, Leute mit deinem Geschmack zu treffen – anhand deiner Top-5-Künstler- und Top-5-Songs-Slides. Deine Stimme entscheidet, was wir zuerst bauen.",
-    matchQ: "Matche mich mit Leuten, die … teilen",
-    match: {
-      artists5: {
-        label: "Genau meine Top-5-Künstler",
-        hint: "Ein 100-%-Match: seltener, aber am engsten",
-      },
-      mix: {
-        label: "3 meiner Top-5-Künstler und -Songs",
-        hint: "Eine Mischung aus gemeinsamen Künstlern und Songs",
-      },
-      songs3: { label: "3 meiner Top-5-Songs", hint: "Die Songs, die du am meisten gehört hast" },
-    },
-    groupQ: "Wenn du in einer Gruppe chatten würdest: Wie viele Leute sollten drin sein?",
-    group: {
-      one: "Nur 1 (zu zweit)",
-      small: "3–5 Leute",
-      medium: "6–10 Leute",
-      large: "Mehr als 10",
-    },
-    ideaLabel: "Noch andere Ideen? (optional)",
-    ideaPlaceholder: "Wie würdest du gern Leute treffen, die so hören wie du?",
-    later: "Vielleicht später",
-    send: "Stimme abschicken",
-    sending: "Wird gesendet…",
-    thanks: "Danke! Deine Stimme ist angekommen.",
-    failed:
-      "Deine Stimme konnte nicht gesendet werden. Prüf deine Verbindung und versuch es nochmal.",
-  },
   name: {
     show: "Meinem Twin meinen Namen zeigen",
     label: "Anzeigename",
@@ -334,7 +299,94 @@ const de: Messages = {
     saveFailed: "Dein Name konnte nicht gespeichert werden. Prüf deine Verbindung.",
     toggleFailed: "Speichern hat nicht geklappt. Versuch es nochmal.",
   },
+  banner: {
+    taste:
+      "Ihr habt gesprochen, wir haben zugehört: Geschmacks-Matching ist da. Es ist ganz neu, also habt etwas Geduld mit uns.",
+    try: "Ausprobieren →",
+    dismiss: "Hinweis schließen",
+  },
+  taste: {
+    badge: "Neu",
+    entryCta: "Meine Top 5 eintragen",
+    uploadTitle: "Füg Screenshots deiner Top-Artists und Top-Songs hinzu",
+    uploadSlide1: `„Meine Top-Artists“ (die nummerierte Liste)`,
+    uploadSlide2: `„Deine Top-Songs“`,
+    uploadChoose: "Screenshots von Top-Artists und Top-Songs auswählen",
+    uploadNotImages: "Wähl Screenshots deiner Folien „Top-Artists“ und „Top-Songs“ aus.",
+    prefilled:
+      "Wir haben eingetragen, was wir lesen konnten. Prüf jeden Namen und ergänz, was fehlt.",
+    entry: "Finde Leute mit deinem Geschmack",
+    entryBody:
+      "Trag deine Wrapped Top-5-Artists und -Songs ein und finde deinen Top-5-Twin und Geschmacksgruppen.",
+    profileSaved:
+      "Geschmacksprofil gespeichert. Wir matchen dich, sobald das Geschmacks-Matching startet.",
+    label: "Geschmacks-Matching",
+    title: "Dein Wrapped-Geschmack",
+    intro:
+      "Übertrag deine Folien „Top-Artists“ und „Top-Songs“ aus Spotify Wrapped, in der richtigen Reihenfolge.",
+    artistsTitle: "Deine Top-Artists",
+    artist: (n: number) => `Artist #${n}`,
+    songsTitle: "Deine Top-Songs",
+    song: (n: number) => `Song #${n}`,
+    by: "von",
+    songArtists: "Artist(s), durch Kommas getrennt",
+    wantTitle: "Wie möchtest du gematcht werden?",
+    wantOne: "Top-5-Twin",
+    wantOneBody: "Eins zu eins mit jemandem, der genau dieselben 5 Top-Artists hat.",
+    wantGroups: "Gruppen",
+    wantGroupsBody:
+      "Gruppen aus 3–5 Leuten, die deine selteneren Artists teilen. Bis zu 3 Gruppen.",
+    wantBoth: "Beides",
+    wantBothBody: "Dein Top-5-Twin und bis zu 3 Gruppen.",
+    consent:
+      "Dein Profil wird nur gespeichert, um Matches zu finden. Niemand kann es durchsuchen, und du kannst es jederzeit entfernen.",
+    save: "Geschmack speichern",
+    saving: "Wird gespeichert…",
+    missing: "Füll alle 5 Artists und alle 5 Songs mit ihren Artists aus.",
+    distinct: "Deine 5 Top-Artists müssen 5 verschiedene Artists sein.",
+    saveFailed: "Speichern hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
+    savedTitle: "Du bist dabei.",
+    savedBody:
+      "Wir matchen dich, sobald das Geschmacks-Matching startet. Deine Matches erscheinen unter Chats.",
+    remove: "Mein Geschmacksprofil entfernen",
+    removing: "Wird entfernt…",
+    removeFailed: "Entfernen hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
+    back: "Zurück zu meiner Karte",
+  },
+  inbox: {
+    addTaste: "Trag auf deiner Kartenseite deine Top 5 ein, um mitzumachen",
+    notChosen: "Nicht ausgewählt",
+    lookingOne: "Wir suchen jemanden mit genau deinen Top 5…",
+    lookingGroup: "Wir suchen deine Leute…",
+    leftGroup: "Du hast diese Gruppe verlassen",
+    people: (n: number) => `${n} Personen`,
+    title: "Chats",
+    twin: "Twin",
+    topFive: "Top-5-Twin",
+    group: (number: number) => `Gruppe ${number}`,
+    waitingTwin: "Warten auf deinen Twin",
+    soon: "Demnächst verfügbar",
+    openConversation: "Deinen Chat öffnen",
+    emptyTitle: "Deine Unterhaltungen",
+    emptyBody: "Wähle einen Chat, um dich auszutauschen. Deine Matches erscheinen hier.",
+    back: "Zurück zu den Chats",
+    myCard: "Meine Karte",
+    createCard: "Deine Karte erstellen",
+    settings: "Name und Chat-Einstellungen",
+    loadFailed:
+      "Deine Chats konnten nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.",
+  },
   chat: {
+    leaveGroup: "Gruppe verlassen",
+    leaveTitle: "Diese Gruppe verlassen?",
+    leaveBody:
+      "Du bekommst keine neuen Nachrichten mehr, und wir suchen eine neue Gruppe für dich.",
+    leftNote: "Du hast diese Gruppe verlassen.",
+    endedNote: "Dieser Chat ist beendet.",
+    groupHi: "Sag Hallo zu deiner Gruppe 👋",
+    groupHiBody: (shared: string) => `Ihr habt alle ${shared} in euren Top-Artists.`,
+    oneHi: "Sag Hallo zu deinem Top-5-Twin 👋",
+    oneHiBody: "Genau dieselben fünf Top-Artists. Das passiert fast nie.",
     yourTwin: "Dein Audio Twin",
     icebreakers: [
       "Was ist dein Song Nr. 1 dieses Jahr?",
@@ -366,8 +418,7 @@ const de: Messages = {
     blockChat: "Chat blockieren",
     sendReport: "Meldung senden",
     safety:
-      "Pass auf dich auf: Klick keine Links an und teile keine persönlichen Daten wie Telefonnummer, Adresse oder Passwörter. Melde Verdächtiges über das ⋯-Menü.",
-    dismissSafety: "Sicherheitshinweis ausblenden",
+      "Pass auf dich auf: Teile keine persönlichen Daten, öffne keine fremden Links. Melde Verdächtiges.",
     messageLabel: "Schreib deinem Audio Twin",
     unavailable: "Chat ist nicht verfügbar",
     placeholder: "Finde eure Frequenz…",

@@ -1,1 +1,51 @@
-{ "indexes": [], "fieldOverrides": [] }
+{
+  "indexes": [
+    {
+      "collectionGroup": "tasteProfiles",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "artistKeys",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "wantGroups",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "tasteProfiles",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "exactKey",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "wantOne",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "oneMatchId",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "tasteMatches",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "artistKeys",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "open",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

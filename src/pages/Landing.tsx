@@ -1,12 +1,13 @@
 import { Link } from "react-router";
-import { ArrowRight, CloudUpload, MessageCircle, Radar } from "lucide-react";
+import { ArrowRight, CloudUpload, MessageCircle, Radar, Sparkles } from "lucide-react";
 import Page from "@/components/Page";
 import TellFriends from "@/components/TellFriends";
 import TipLink from "@/components/TipLink";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { t } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 const STEP_ICONS = [CloudUpload, Radar, MessageCircle];
 
@@ -28,11 +29,12 @@ export default function Landing() {
           {t.landing.title}
         </h1>
         <p className="mt-4 text-lg text-muted-foreground text-pretty">{t.landing.subtitle}</p>
-        <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full font-bold">
-          <Link to={start}>
-            {t.landing.cta} <ArrowRight />
-          </Link>
-        </Button>
+        <Link
+          to={start}
+          className={cn(buttonVariants({ size: "lg" }), "mt-8 h-12 w-full rounded-full font-bold")}
+        >
+          {t.landing.cta} <ArrowRight />
+        </Link>
       </section>
 
       <section className="grid gap-3 pb-8">
@@ -53,6 +55,19 @@ export default function Landing() {
             </div>
           );
         })}
+        {/* New: taste matching, highlighted like the /me card. */}
+        <div className="flex items-center gap-4 rounded-2xl border border-primary bg-card/70 p-4 shadow-[0_0_24px_-6px] shadow-primary/60 backdrop-blur">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+            <Sparkles className="size-5" />
+          </div>
+          <div>
+            <p className="flex items-center gap-2 font-semibold">
+              <Badge className="rounded-full">{t.taste.badge}</Badge>
+              {t.landing.tasteTitle}
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">{t.landing.tasteBody}</p>
+          </div>
+        </div>
       </section>
 
       <TellFriends className="mb-8" />
