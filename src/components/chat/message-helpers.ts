@@ -21,3 +21,19 @@ export function formatClock(milliseconds: number) {
     milliseconds,
   );
 }
+
+/** Messages closer together than this, from the same person, share one timestamp (like Slack). */
+export const RUN_GAP = 5 * 60 * 1000;
+
+/**
+ * Whether `next` continues `prev`'s run: same sender, same day, at most RUN_GAP apart. A message
+ * still sending has no time yet (0) and stays in the run, so the time doesn't jump around.
+ */
+export function continuesRun(
+  prev: { senderId: string; at: number },
+  next: { senderId: string; at: number },
+) {
+  if (prev.senderId !== next.senderId) return false;
+  if (!prev.at || !next.at) return true;
+  return next.at - prev.at <= RUN_GAP && !startsTimeGroup(prev.at, next.at);
+}

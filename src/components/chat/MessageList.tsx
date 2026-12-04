@@ -10,7 +10,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
-import { formatClock, formatMessageTime, startsTimeGroup } from "./message-helpers";
+import { continuesRun, formatClock, formatMessageTime, startsTimeGroup } from "./message-helpers";
 import { lastRead } from "@/lib/chat-read";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -46,8 +46,9 @@ const MEMBER_BUBBLES = [
   "*:data-[slot=bubble-content]:bg-[oklch(0.82_0.09_70)]",
 ].map((bg) => `${bg} *:data-[slot=bubble-content]:text-zinc-950`);
 
-const RUN_GAP = 2 * 60 * 1000;
 const millis = (m: ChatMessage | undefined) => (m && !m.pending ? m.createdAt.toMillis() : 0);
+
+const point = (m: ChatMessage) => ({ senderId: m.senderId, at: millis(m) });
 
 /** Messages in runs per sender: name on top (groups), time under the last bubble of the run. */
 export function MessageList({ messages, uid, names, intro, room }: MessageListProps) {
@@ -78,14 +79,8 @@ export function MessageList({ messages, uid, names, intro, room }: MessageListPr
                 time > 0 &&
                 startsTimeGroup(previous && !previous.pending ? millis(previous) : undefined, time);
               const firstOfRun =
-                dayBreak ||
-                previous?.senderId !== message.senderId ||
-                time - millis(previous) > RUN_GAP;
-              const lastOfRun =
-                !next ||
-                next.senderId !== message.senderId ||
-                millis(next) - time > RUN_GAP ||
-                startsTimeGroup(time, millis(next));
+                dayBreak || !previous || !continuesRun(point(previous), point(message));
+              const lastOfRun = !next || !continuesRun(point(message), point(next));
               const color = order.indexOf(message.senderId) % MEMBER_COLORS.length;
               const inGroup = !!names && !mine;
               const name = mine ? t.chat.you : (names?.[message.senderId] ?? t.chat.twin);

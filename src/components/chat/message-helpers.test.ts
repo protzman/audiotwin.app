@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vite-plus/test";
-import { startsTimeGroup, formatMessageTime } from "./message-helpers";
+import { continuesRun, formatMessageTime, RUN_GAP, startsTimeGroup } from "./message-helpers";
 import { messageBodySchema, reportReasonSchema } from "@/lib/chat-validation";
 
 describe("chat validation", () => {
@@ -33,5 +33,29 @@ describe("message time groups", () => {
         day: "numeric",
       }).format(1700000000000),
     );
+  });
+});
+
+describe("continuesRun", () => {
+  const at = Date.UTC(2026, 11, 4, 15, 0);
+  const a = (offset: number, senderId = "a") => ({ senderId, at: offset < 0 ? 0 : at + offset });
+
+  it("groups one person's messages within five minutes", () => {
+    expect(continuesRun(a(0), a(60_000))).toBe(true);
+    expect(continuesRun(a(0), a(RUN_GAP))).toBe(true);
+    expect(continuesRun(a(0), a(RUN_GAP + 1))).toBe(false);
+  });
+
+  it("starts a new run for another sender or a new day", () => {
+    expect(continuesRun(a(0), a(1000, "b"))).toBe(false);
+    const late = { senderId: "a", at: Date.UTC(2026, 11, 4, 23, 58) };
+    const early = { senderId: "a", at: Date.UTC(2026, 11, 5, 0, 1) };
+    expect(continuesRun(late, early)).toBe(
+      new Date(late.at).toDateString() === new Date(early.at).toDateString(),
+    );
+  });
+
+  it("keeps a message that is still sending in the run", () => {
+    expect(continuesRun(a(0), a(-1))).toBe(true);
   });
 });
