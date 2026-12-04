@@ -49,10 +49,10 @@ export default function Compare() {
         <section className="mt-6 rounded-2xl border border-primary bg-card/80 p-5 backdrop-blur">
           <h2 className="font-mono text-sm font-semibold text-primary">The short answer</h2>
           <p className="mt-2 text-lg leading-7 font-semibold">
-            AudioTwin is the only Audio Twin finder we compared that goes past the slide: real-time
-            chat with your twin, a Top-5 twin with the same top 5 artists, and anonymous group chats
-            with people who share your taste. No public profile, no Spotify login, and nobody sees
-            your email.
+            AudioTwin is the safest and most complete way to meet your Spotify Wrapped Audio Twin.
+            It&apos;s the only finder we compared with a Top-5 twin and anonymous group chats with
+            people who share your taste, on top of real-time chat with your twin. No Spotify login,
+            no public profile, and your screenshots never leave your phone.
           </p>
           <Link
             to="/"
