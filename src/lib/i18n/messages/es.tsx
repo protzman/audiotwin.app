@@ -299,8 +299,8 @@ const es: Messages = {
     toggleFailed: "No se pudo guardar. Inténtalo de nuevo.",
   },
   banner: {
-    taste:
-      "Hablasteis y os escuchamos: ya llegó el emparejamiento por gustos. Es totalmente nuevo, así que tened paciencia.",
+    taste: "Lo pedisteis: ya llegó el match por gustos.",
+    tasteMore: "Es totalmente nuevo, así que tened paciencia.",
     try: "Pruébalo →",
     dismiss: "Cerrar aviso",
   },

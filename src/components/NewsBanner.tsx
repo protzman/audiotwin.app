@@ -24,6 +24,8 @@ export default function NewsBanner() {
       <p className="mx-auto flex max-w-5xl items-center justify-center gap-x-2 py-1.5 pr-10 pl-4 text-center text-xs font-semibold sm:text-sm">
         <span>
           {t.banner.taste}{" "}
+          {/* Phones: one line only, so the second sentence waits for wider screens. */}
+          <span className="hidden sm:inline">{t.banner.tasteMore} </span>
           <Link to="/taste" className="whitespace-nowrap underline underline-offset-2">
             {t.banner.try}
           </Link>

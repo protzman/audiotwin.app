@@ -300,8 +300,8 @@ const de: Messages = {
     toggleFailed: "Speichern hat nicht geklappt. Versuch es nochmal.",
   },
   banner: {
-    taste:
-      "Ihr habt gesprochen, wir haben zugehört: Geschmacks-Matching ist da. Es ist ganz neu, also habt etwas Geduld mit uns.",
+    taste: "Ihr wolltet es: Geschmacks-Matching ist da.",
+    tasteMore: "Es ist ganz neu, also habt etwas Geduld mit uns.",
     try: "Ausprobieren →",
     dismiss: "Hinweis schließen",
   },

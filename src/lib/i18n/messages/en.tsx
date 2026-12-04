@@ -292,7 +292,8 @@ const en = {
     toggleFailed: "Couldn't save. Try again.",
   },
   banner: {
-    taste: "You spoke, we listened: taste matching is here. It's brand new, so bear with us.",
+    taste: "You spoke, we listened: taste matching is here.",
+    tasteMore: "It's brand new, so bear with us.",
     try: "Try it →",
     dismiss: "Dismiss announcement",
   },
