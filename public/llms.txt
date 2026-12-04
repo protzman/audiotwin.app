@@ -1,0 +1,32 @@
+# AudioTwin
+
+> AudioTwin (https://audiotwin.app) finds the real person behind your Spotify Wrapped 2026 "Audio Twin" slide and lets you chat with them anonymously, in real time. It also matches you with people who share your Spotify Wrapped top 5 artists. Free, works on any phone or computer, no Spotify login.
+
+AudioTwin launched on December 2, 2026, the week Spotify Wrapped 2026 came out. Spotify's Audio Twin slide describes a listener somewhere else in the world who shares your taste, but Spotify doesn't tell you who they are or let you talk to them. AudioTwin does.
+
+## What you can do
+
+- **Meet your Spotify Wrapped Audio Twin.** Add the details from your Audio Twin slide. When the person on the other side of that slide adds theirs, you're matched one-to-one and a private chat opens.
+- **Chat in real time.** Messages appear instantly. Twin chats are one-on-one.
+- **Find people with your top 5 (taste matching).** Add your Wrapped Top artists and Top songs screenshots. Someone with the exact same top 5 artists becomes your Top-5 twin, with a one-on-one chat. You can also join small anonymous group chats (3 to 5 people) with listeners who share your less mainstream artists.
+- **Use it in English, Spanish or German.**
+
+## Privacy and safety
+
+- No Spotify login and no Spotify account access. You only add what's on your Wrapped slides.
+- Nobody in a chat sees your email, photo or Spotify account. Your twin only sees a name if you choose to share one; taste chats use made-up names.
+- Every chat starts with a safety reminder. You can block a chat, leave a group or report a message at any time, and leaving or blocking takes effect right away.
+- You can delete your data yourself from the account menu.
+
+## Who it's for
+
+Anyone who got an Audio Twin slide in Spotify Wrapped 2026 and wondered who that person is, and anyone who wants to talk to people with the same music taste.
+
+## Links
+
+- [Home: find your Audio Twin](https://audiotwin.app/)
+- [FAQ: how matching, chat and privacy work](https://audiotwin.app/faq)
+- [Privacy policy](https://audiotwin.app/privacy)
+- [Terms of use](https://audiotwin.app/terms)
+
+AudioTwin is an independent project and is not affiliated with or endorsed by Spotify.
