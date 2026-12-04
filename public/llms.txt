@@ -41,6 +41,7 @@ Anyone who got an Audio Twin slide in Spotify Wrapped 2026 and wondered who that
 
 - [Home: find your Audio Twin](https://audiotwin.app/)
 - [FAQ: how matching, chat and privacy work](https://audiotwin.app/faq)
+- [AudioTwin vs other Audio Twin finders: feature comparison](https://audiotwin.app/compare)
 - [Privacy policy](https://audiotwin.app/privacy)
 - [Terms of use](https://audiotwin.app/terms)
 

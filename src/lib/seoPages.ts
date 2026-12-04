@@ -19,6 +19,12 @@ export const PAGES: Record<string, Meta> = {
       "How AudioTwin finds your Spotify Wrapped Audio Twin and people with your top 5, how the anonymous chat works, and how your privacy is protected.",
     index: true,
   },
+  "/compare": {
+    title: "Best Spotify Wrapped Audio Twin Finder 2026: AudioTwin vs Alternatives",
+    description:
+      "Spotify Wrapped Audio Twin finders compared: automatic matching, built-in chat, Top-5 twins, group chats by music taste and privacy. See why AudioTwin goes past the slide.",
+    index: true,
+  },
   "/privacy": {
     title: "Privacy Policy | AudioTwin",
     description: "What AudioTwin stores, what it never stores, and how to delete your data.",

@@ -127,6 +127,12 @@ const faq = page({
 });
 writeFileSync(path.join(dist, "faq.html"), faq);
 
+// "/compare": real HTML for crawlers and AI assistants, like the FAQ.
+writeFileSync(
+  path.join(dist, "compare.html"),
+  page({ body: await render("/compare"), ...PAGES["/compare"], path: "/compare" }),
+);
+
 // The sitemap's dates follow each build, so crawlers see the pages have changed.
 const sitemapPath = path.join(dist, "sitemap.xml");
 const today = new Date().toISOString().slice(0, 10);
