@@ -316,8 +316,7 @@ const es: Messages = {
     entry: "Encuentra gente con tus gustos",
     entryBody:
       "Añade tus 5 artistas y canciones top de Wrapped para conseguir tu Top-5 twin y grupos de gustos.",
-    profileSaved:
-      "Perfil de gustos guardado. Te emparejaremos en cuanto lancemos el emparejamiento por gustos.",
+    profileSaved: "Perfil de gustos guardado. Ya estamos buscando a tu gente.",
     label: "Emparejamiento por gustos",
     title: "Tus gustos de Wrapped",
     intro: "Copia tus diapositivas de Artistas top y Canciones top de Spotify Wrapped, en orden.",
@@ -344,7 +343,7 @@ const es: Messages = {
     saveFailed: "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.",
     savedTitle: "Ya estás dentro.",
     savedBody:
-      "Te emparejaremos en cuanto lancemos el emparejamiento por gustos. Tus coincidencias aparecerán en Chats.",
+      "Estamos buscando a tu gente. Cada vez que alguien nuevo añade su top 5, lo comparamos contigo, así que los gustos poco comunes pueden tardar. Tus coincidencias aparecerán en Chats.",
     remove: "Cambiar o eliminar mis gustos",
     removeTitle: "¿Cambiar tus gustos?",
     removeBody:

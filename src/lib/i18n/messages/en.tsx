@@ -308,7 +308,7 @@ const en = {
     prefilled: "We filled in what we could read. Check every name and fill in anything missing.",
     entry: "Find people with your taste",
     entryBody: "Add your Wrapped top 5 artists and songs to get your Top-5 twin and taste groups.",
-    profileSaved: "Taste profile saved. We'll match you as soon as taste matching launches.",
+    profileSaved: "Taste profile saved. We're looking for your people now.",
     label: "Taste matching",
     title: "Your Wrapped taste",
     intro: "Copy your Top artists and Top songs slides from Spotify Wrapped, in order.",
@@ -334,7 +334,7 @@ const en = {
     saveFailed: "Couldn't save. Check your connection and try again.",
     savedTitle: "You're in.",
     savedBody:
-      "We'll match you as soon as taste matching launches. Your matches will show up in Chats.",
+      "We're looking for your people. Each time someone new adds their top 5, we check them against you, so rare taste can take a while. Your matches will show up in Chats.",
     remove: "Change or remove my taste",
     removeTitle: "Change your taste?",
     removeBody:

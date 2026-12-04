@@ -318,8 +318,7 @@ const de: Messages = {
     entry: "Finde Leute mit deinem Geschmack",
     entryBody:
       "Trag deine Wrapped Top-5-Artists und -Songs ein und finde deinen Top-5-Twin und Geschmacksgruppen.",
-    profileSaved:
-      "Geschmacksprofil gespeichert. Wir matchen dich, sobald das Geschmacks-Matching startet.",
+    profileSaved: "Geschmacksprofil gespeichert. Wir suchen jetzt nach deinen Leuten.",
     label: "Geschmacks-Matching",
     title: "Dein Wrapped-Geschmack",
     intro:
@@ -347,7 +346,7 @@ const de: Messages = {
     saveFailed: "Speichern hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
     savedTitle: "Du bist dabei.",
     savedBody:
-      "Wir matchen dich, sobald das Geschmacks-Matching startet. Deine Matches erscheinen unter Chats.",
+      "Wir suchen nach deinen Leuten. Jedes Mal, wenn jemand Neues seine Top 5 einträgt, gleichen wir sie mit deinen ab – bei seltenem Geschmack kann das dauern. Deine Matches erscheinen unter Chats.",
     remove: "Meinen Geschmack ändern oder entfernen",
     removeTitle: "Geschmack ändern?",
     removeBody:
