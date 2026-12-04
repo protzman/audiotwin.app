@@ -8,8 +8,10 @@ import { router } from "./router";
 import PreviewBar from "@/components/PreviewBarLazy";
 import ConsentBanner from "@/components/ConsentBanner";
 import { detectLocale, loadLocale, locale } from "@/lib/i18n";
+import { watchForNewBuild } from "@/lib/staleBuild";
 
 document.documentElement.classList.add("dark");
+watchForNewBuild();
 
 const app = (
   <StrictMode>

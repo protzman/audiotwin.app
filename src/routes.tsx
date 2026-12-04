@@ -4,6 +4,7 @@ import Login from "@/pages/Login";
 import NotFound from "@/pages/NotFound";
 import RequireAuth from "@/components/RequireAuth";
 import { MapStageLayout } from "@/components/map/MapStage";
+import { page } from "@/lib/staleBuild";
 
 // Heavier pages are code-split so the landing page stays tiny.
 /** Route table, shared with the build-time prerender of "/" (src/prerender/entry.tsx). */
@@ -20,40 +21,40 @@ export const routes: RouteObject[] = [
         children: [
           {
             path: "/submit",
-            lazy: async () => ({ Component: (await import("@/pages/Submit")).default }),
+            lazy: () => page(() => import("@/pages/Submit")),
           },
           {
             path: "/taste",
-            lazy: async () => ({ Component: (await import("@/pages/Taste")).default }),
+            lazy: () => page(() => import("@/pages/Taste")),
           },
-          { path: "/me", lazy: async () => ({ Component: (await import("@/pages/Me")).default }) },
+          { path: "/me", lazy: () => page(() => import("@/pages/Me")) },
           {
             path: "/chat/:chatId?",
-            lazy: async () => ({ Component: (await import("@/pages/Chats")).default }),
+            lazy: () => page(() => import("@/pages/Chats")),
           },
           {
             path: "/twin/:pairKey",
-            lazy: async () => ({ Component: (await import("@/pages/Twin")).default }),
+            lazy: () => page(() => import("@/pages/Twin")),
           },
         ],
       },
       {
         path: "/privacy",
-        lazy: async () => ({ Component: (await import("@/pages/Privacy")).default }),
+        lazy: () => page(() => import("@/pages/Privacy")),
       },
       {
         path: "/faq",
-        lazy: async () => ({ Component: (await import("@/pages/Faq")).default }),
+        lazy: () => page(() => import("@/pages/Faq")),
       },
       {
         path: "/terms",
-        lazy: async () => ({ Component: (await import("@/pages/Terms")).default }),
+        lazy: () => page(() => import("@/pages/Terms")),
       },
       ...(import.meta.env.DEV
         ? [
             {
               path: "/map-demo",
-              lazy: async () => ({ Component: (await import("@/pages/MapDemo")).default }),
+              lazy: () => page(() => import("@/pages/MapDemo")),
             },
           ]
         : []),
