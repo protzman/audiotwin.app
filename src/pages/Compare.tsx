@@ -26,7 +26,15 @@ const SITES = [
 const ROWS: { feature: string; cells: Cell[] }[] = [
   {
     feature: "Matches you with your twin automatically",
-    cells: [yes(), yes(), yes(), yes(), yes(), yes(), yes()],
+    cells: [
+      yes("Yes, nothing to browse"),
+      yes("Yes, nothing to browse"),
+      yes("Yes, plus a poster wall"),
+      yes("Yes, plus profiles to browse"),
+      yes(),
+      yes("Yes, plus cards to browse"),
+      yes("Yes, plus profiles to browse"),
+    ],
   },
   {
     feature: "Built-in chat with your twin",
