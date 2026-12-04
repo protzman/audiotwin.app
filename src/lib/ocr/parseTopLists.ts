@@ -5,6 +5,7 @@
  * - Top songs: title line + artist line pairs (rank and album art turn into junk on the left).
  * Anything missed stays empty in the review form.
  */
+import { splitArtists } from "@/lib/taste/draft";
 
 export type TopListsResult = {
   artists?: string[];
@@ -21,7 +22,8 @@ const SONGS_HEADING = /\b(top songs|canciones|songs)\b/i;
 /** "ForeverisNotThatLong" → "Foreveris Not That Long"; matching ignores spaces anyway. */
 const unglue = (s: string) => s.replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2");
 
-const isWordToken = (tok: string) => /^[\p{L}'’&.-]+$/u.test(tok) && /\p{L}{3}/u.test(tok);
+/** A real word, possibly ending a credit ("Siamese," in "Siamese, Alice Boman"). */
+const isWordToken = (tok: string) => /^[\p{L}'’&.-]+,?$/u.test(tok) && /\p{L}{3}/u.test(tok);
 
 /**
  * Drop leading junk tokens (rank digits, album-art noise like `7 Yd`, `1: |`, `TR >)`) until the
@@ -63,8 +65,8 @@ function parseSongs(lines: string[]): TopListsResult["songs"] {
   if (body.length < 2) return undefined;
   const songs: { title: string; artists: string[] }[] = [];
   for (let i = 0; i + 1 < body.length && songs.length < 5; i += 2) {
-    const artists = body[i + 1]
-      .split(/\s*,\s*|\s+(?:feat\.?|ft\.?|&)\s+/i)
+    // Spotify credits collaborators with commas; "&" is part of names like "Simon & Garfunkel".
+    const artists = splitArtists(body[i + 1].replace(/\s+(?:feat\.?|ft\.?)\s+/gi, ", "))
       .map(cleanName)
       .filter(Boolean);
     songs.push({ title: cleanName(body[i]), artists });

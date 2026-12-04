@@ -31,7 +31,8 @@ export class AlreadyMatchedError extends Error {
 }
 
 /**
- * "Start over": while still waiting, remove my card and my waiting pair (one atomic batch) so I
+ * "Start over": while still waiting, remove my card, my waiting pair and my taste profile (one
+ * atomic batch) so I
  * can submit a fresh card — e.g. to fix a typo, or to move an old-format card onto the current
  * match key. The sign-in account stays. If my twin joins in the meantime, the rules reject the
  * pair delete, the whole batch fails, and nothing is removed.
@@ -61,6 +62,9 @@ export async function startOver() {
     throw new AlreadyMatchedError();
   }
   batch.delete(userRef);
+  // Taste matching needs a card: without one the person could neither see nor post in their
+  // taste chats. Removing the profile takes them out of those chats (the server cleans up).
+  batch.delete(doc(db, "tasteProfiles", uid));
   try {
     await batch.commit();
   } catch (e) {

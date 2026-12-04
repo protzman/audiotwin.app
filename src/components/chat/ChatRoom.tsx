@@ -43,6 +43,8 @@ export type ChatRoomProps = {
   embedded?: boolean;
   headerStart?: ReactNode;
   headerActions?: ReactNode;
+  /** Called once I've left or blocked this room. */
+  onLeft?: () => void;
 };
 
 // Keyed state prevents a previous room's messages or drafts appearing in another room.
@@ -62,6 +64,7 @@ function Room({
   embedded,
   headerStart,
   headerActions,
+  onLeft,
 }: ChatRoomProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
@@ -70,6 +73,14 @@ function Room({
   const [locallyBlocked, setLocallyBlocked] = useState(false);
   const [dialog, setDialog] = useState<"menu" | "block" | "report" | null>(null);
   const [reason, setReason] = useState("");
+  /** Groups: the alias of the member a report is about, if the reporter picks one. */
+  const [reportedAlias, setReportedAlias] = useState("");
+  const others = names
+    ? Object.entries(names)
+        .filter(([member]) => member !== uid)
+        .map(([, alias]) => alias)
+        .sort()
+    : [];
   const [busy, setBusy] = useState(false);
   const isGroup = kind === "group";
   // Old twin chats keep their per-chat "seen" flags, which were keyed by the bare pairKey.
@@ -108,12 +119,14 @@ function Room({
     setBusy(true);
     try {
       if (dialog === "block") {
+        onLeft?.();
         await leaveRoom(room, uid);
         setLocallyBlocked(true);
         toast.success(isGroup ? t.chat.leftNote : t.chat.blockedToast);
       } else {
-        await reportRoom(room, uid, reason);
+        await reportRoom(room, uid, reason, reportedAlias || undefined);
         setReason("");
+        setReportedAlias("");
         toast.success(t.chat.reported);
       }
       setDialog(null);
@@ -258,6 +271,30 @@ function Room({
             </div>
           ) : (
             <>
+              {dialog === "report" && others.length > 0 && (
+                <fieldset className="grid gap-2">
+                  <legend className="mb-2 text-sm">{t.chat.reportWho}</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {others.map((alias) => (
+                      <Button
+                        key={alias}
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        aria-pressed={reportedAlias === alias}
+                        disabled={busy}
+                        onClick={() => setReportedAlias((a) => (a === alias ? "" : alias))}
+                        className={cn(
+                          "min-h-11 rounded-full",
+                          reportedAlias === alias && "border-lime-300 bg-lime-300/10 text-lime-200",
+                        )}
+                      >
+                        {alias}
+                      </Button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
               {dialog === "report" && (
                 <div>
                   <label htmlFor="report-reason" className="mb-2 block text-sm">

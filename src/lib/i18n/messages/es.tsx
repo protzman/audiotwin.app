@@ -345,7 +345,11 @@ const es: Messages = {
     savedTitle: "Ya estás dentro.",
     savedBody:
       "Te emparejaremos en cuanto lancemos el emparejamiento por gustos. Tus coincidencias aparecerán en Chats.",
-    remove: "Eliminar mi perfil de gustos",
+    remove: "Cambiar o eliminar mis gustos",
+    removeTitle: "¿Cambiar tus gustos?",
+    removeBody:
+      "Esto elimina tu perfil de gustos, te saca del chat con tu gemelo de top 5 y de tus grupos, y borra todos los mensajes que enviaste en ellos. El chat con tu gemelo musical se queda. Puedes volver a añadir tu top 5 justo después.",
+    removeConfirm: "Eliminar y empezar de nuevo",
     removing: "Eliminando…",
     removeFailed: "No se pudo eliminar. Revisa tu conexión e inténtalo de nuevo.",
     back: "Volver a mi tarjeta",
@@ -392,6 +396,7 @@ const es: Messages = {
     sendFailed: "No se pudo enviar el mensaje. Inténtalo de nuevo.",
     blockedToast: "Chat bloqueado",
     reported: "Reporte recibido. Gracias.",
+    reportWho: "¿De quién se trata? (opcional)",
     actionFailed: "No se pudo guardar. Inténtalo de nuevo.",
     with: (name: string) => `Chat con ${name}`,
     options: "Opciones del chat",

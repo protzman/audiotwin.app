@@ -33,7 +33,8 @@ export default function Me() {
   const card = useUserCard(uid);
   const isMember = card.data && card.data.role !== "conflict";
   const pair = usePair(isMember ? card.data!.pairKey : null);
-  const taste = useTasteMatches(isMember ? uid : null);
+  // Taste matching is for anyone with a card, "conflict" cards included (same rule as /chat).
+  const taste = useTasteMatches(card.data ? uid : null);
   const hasTasteMatch = !!taste.one || taste.groups.length > 0;
 
   const pairKey = card.data?.pairKey;

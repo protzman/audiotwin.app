@@ -1,12 +1,10 @@
 /**
- * AudioTwin's first server code: taste matching. Firestore triggers only; no HTTP endpoints.
- * Shared, unit-tested logic lives in ../src/lib/taste (bundled in by `vp pack`).
+ * AudioTwin's first server code: taste matching. Firestore triggers and one daily schedule; no
+ * HTTP endpoints. Shared, unit-tested logic lives in ../src/lib/taste (bundled in by `vp pack`).
  *
- * Several events can run at once. Every write that claims a slot (a Top-5 twin, a seat in a group,
- * one of someone's three groups) happens in a transaction that re-checks it, so concurrent
- * arrivals can't double-book; at worst two arrivals form two groups instead of one. Instances are
- * capped to keep costs bounded, with room for launch-day bursts (events over the cap are refused
- * and may not be retried, so the cap must not be 1).
+ * Several events can run at once, and each may be delivered more than once (retries are on). Every
+ * write that claims a slot happens in a transaction that re-checks it, and every handler is safe to
+ * repeat (see matching.ts). Anything an event misses, the daily sweep picks up.
  */
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
@@ -16,23 +14,40 @@ import {
   onDocumentDeleted,
   onDocumentUpdated,
 } from "firebase-functions/v2/firestore";
-import { handleLeaves, handleProfileCreated, handleProfileDeleted } from "./matching";
+import { onSchedule } from "firebase-functions/v2/scheduler";
+import { handleLeaves, handleProfileCreated, handleProfileDeleted, sweep } from "./matching";
 
 initializeApp();
 setGlobalOptions({ region: "us-central1", maxInstances: 10, concurrency: 1, memory: "256MiB" });
 const db = () => getFirestore();
 
-export const tasteProfileCreated = onDocumentCreated("tasteProfiles/{uid}", (event) =>
-  event.data ? handleProfileCreated(db(), event.params.uid, event.data.data()) : undefined,
+export const tasteProfileCreated = onDocumentCreated(
+  { document: "tasteProfiles/{uid}", retry: true },
+  (event) =>
+    event.data ? handleProfileCreated(db(), event.params.uid, event.data.createTime) : undefined,
 );
 
-export const tasteProfileDeleted = onDocumentDeleted("tasteProfiles/{uid}", (event) =>
-  event.data ? handleProfileDeleted(db(), event.params.uid, event.data.data()) : undefined,
+export const tasteProfileDeleted = onDocumentDeleted(
+  { document: "tasteProfiles/{uid}", retry: true },
+  (event) =>
+    event.data
+      ? handleProfileDeleted(db(), event.params.uid, event.data.data(), event.id)
+      : undefined,
 );
 
-export const tasteMatchUpdated = onDocumentUpdated("tasteMatches/{id}", (event) => {
-  const before = event.data?.before.data();
-  const after = event.data?.after.data();
-  if (!before || !after) return;
-  return handleLeaves(db(), event.params.id, before, after);
-});
+export const tasteMatchUpdated = onDocumentUpdated(
+  { document: "tasteMatches/{id}", retry: true },
+  (event) => {
+    const before = event.data?.before.data();
+    const after = event.data?.after.data();
+    if (!before || !after) return;
+    return handleLeaves(db(), event.params.id, before, after);
+  },
+);
+
+export const tasteSweep = onSchedule(
+  { schedule: "every day 09:00", timeZone: "UTC", timeoutSeconds: 540, memory: "512MiB" },
+  async () => {
+    await sweep(db());
+  },
+);

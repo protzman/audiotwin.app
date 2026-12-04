@@ -52,6 +52,24 @@ service cloud.firestore {
     }
     function validPairId(k) { return k is string && k.matches('^[0-9a-f]{64}-[0-4]$'); }
 
+    // A chat message: my own, plain text, server time, and the rate limit. The batch must tick my
+    // card's lastMsgAt (at most one message per second) and raise msgSeq by one, and the message id
+    // must be "{uid}-{msgSeq}", so one batch can't carry a pile of messages into one room.
+    function validChatMessage(messageId) {
+      let d = request.resource.data;
+      let before = get(userPath(me())).data;
+      let after = getAfter(userPath(me())).data;
+      return d.keys().hasAll(['senderId', 'body', 'createdAt'])
+        && d.keys().hasOnly(['senderId', 'body', 'createdAt'])
+        && d.senderId == me()
+        && validText(d.body, 1000)
+        && d.createdAt == request.time
+        && after.lastMsgAt == request.time
+        && (!('lastMsgAt' in before) || request.time > before.lastMsgAt + duration.value(1, 's'))
+        && after.get('msgSeq', 0) == before.get('msgSeq', 0) + 1
+        && messageId == me() + '-' + string(after.get('msgSeq', 0));
+    }
+
     // A display name may only be stored while it's revealed, so a twin can never read a hidden name.
     function validName(d) {
       return !('displayName' in d)
@@ -105,13 +123,14 @@ service cloud.firestore {
 
       allow create: if signedIn() && userId == me() && validCardShape() && roleIsBacked();
 
-      // Only the name/reveal toggle, or the chat rate-limit tick.
+      // Only the name/reveal toggle, or the chat rate-limit tick (time + message counter +1).
       allow update: if signedIn() && userId == me() && (
         (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'revealName'])
           && request.resource.data.revealName is bool
           && validName(request.resource.data))
-        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMsgAt'])
-          && request.resource.data.lastMsgAt == request.time)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMsgAt', 'msgSeq'])
+          && request.resource.data.lastMsgAt == request.time
+          && request.resource.data.get('msgSeq', 0) == resource.data.get('msgSeq', 0) + 1)
       );
 
       // "Delete my data" (the sign-in account is deleted right after, client-side).
@@ -193,22 +212,8 @@ service cloud.firestore {
       match /messages/{messageId} {
         function pair() { return get(pairPath(pairKey)).data; }
 
-        function validMessage() {
-          let d = request.resource.data;
-          let before = get(userPath(me())).data;
-          let after = getAfter(userPath(me())).data;
-          return d.keys().hasAll(['senderId', 'body', 'createdAt'])
-            && d.keys().hasOnly(['senderId', 'body', 'createdAt'])
-            && d.senderId == me()
-            && validText(d.body, 1000)
-            && d.createdAt == request.time
-            // rate limit: the batch must tick lastMsgAt, at most one message per second
-            && after.lastMsgAt == request.time
-            && (!('lastMsgAt' in before) || request.time > before.lastMsgAt + duration.value(1, 's'));
-        }
-
         allow read: if isMember(pair());
-        allow create: if isMember(pair()) && pair().status == 'active' && validMessage();
+        allow create: if isMember(pair()) && pair().status == 'active' && validChatMessage(messageId);
         allow update: if false;
         // Members can erase their own messages ("Delete my data").
         allow delete: if isMember(pair()) && resource.data.senderId == me();
@@ -265,19 +270,24 @@ service cloud.firestore {
       }
       allow get: if signedIn() && userId == me();
       allow list: if false;
-      allow create: if signedIn() && userId == me() && validProfile();
+      // Taste matching is for people with a twin card (also "conflict" cards).
+      allow create: if signedIn() && userId == me() && validProfile() && exists(userPath(me()));
       allow update: if false;
       allow delete: if signedIn() && userId == me();
     }
 
     // ---------- tasteMatches/{id}: Top-5 twin and taste group chats ----------
     // Created and maintained only by the matching function (admin SDK). Members can read their
-    // match and leave it by adding themselves to `left`; the function does the rest.
+    // match and leave it by adding themselves to `left`; the function does the rest. Leaving ends
+    // all access: you can't read the room or its messages any more.
+    // Server-only, no rules needed (nothing matches them, so clients are refused): tasteCounts,
+    // tasteMatchPrivate, tasteAvoid, tasteEvents.
     match /tasteMatches/{matchId} {
       function inMatch(m) { return signedIn() && me() in m.members; }
-      function activeIn(m) { return inMatch(m) && !(me() in m.left) && m.status == 'active'; }
+      function stillIn(m) { return inMatch(m) && !(me() in m.left); }
+      function activeIn(m) { return stillIn(m) && m.status == 'active'; }
 
-      allow get: if inMatch(resource.data);
+      allow get: if stillIn(resource.data);
       allow list, create, delete: if false;
       allow update: if inMatch(resource.data)
         && !(me() in resource.data.left)
@@ -286,21 +296,9 @@ service cloud.firestore {
 
       match /messages/{messageId} {
         function room() { return get(/databases/$(db)/documents/tasteMatches/$(matchId)).data; }
-        // Same shape and 1 message/second limit as twin chat messages.
-        function validMessage() {
-          let d = request.resource.data;
-          let before = get(userPath(me())).data;
-          let after = getAfter(userPath(me())).data;
-          return d.keys().hasAll(['senderId', 'body', 'createdAt'])
-            && d.keys().hasOnly(['senderId', 'body', 'createdAt'])
-            && d.senderId == me()
-            && validText(d.body, 1000)
-            && d.createdAt == request.time
-            && after.lastMsgAt == request.time
-            && (!('lastMsgAt' in before) || request.time > before.lastMsgAt + duration.value(1, 's'));
-        }
-        allow read: if inMatch(room());
-        allow create: if activeIn(room()) && validMessage();
+        allow read: if stillIn(room());
+        // Same shape and rate limit as twin chat messages.
+        allow create: if activeIn(room()) && validChatMessage(messageId);
         allow update: if false;
         allow delete: if inMatch(room()) && resource.data.senderId == me();
       }
@@ -320,15 +318,25 @@ service cloud.firestore {
 
     // ---------- reports ----------
     match /reports/{reportId} {
-      // About a twin chat (pairKey) or a taste match (matchId), never both.
+      function r() { return request.resource.data; }
+      function aboutPair() {
+        return r().keys().hasOnly(['pairKey', 'reporterId', 'reason', 'createdAt'])
+          && validPairId(r().pairKey);
+      }
+      // A taste match: only someone who is or was in it, one report per person per room
+      // (id "{matchId}_{uid}"), optionally naming the member by their alias.
+      function aboutMatch() {
+        return r().keys().hasOnly(['matchId', 'reporterId', 'reason', 'createdAt', 'reportedAlias'])
+          && r().matchId is string && r().matchId.matches('^[A-Za-z0-9]{1,40}$')
+          && reportId == r().matchId + '_' + me()
+          && me() in get(/databases/$(db)/documents/tasteMatches/$(r().matchId)).data.members
+          && (!('reportedAlias' in r()) || validText(r().reportedAlias, 60));
+      }
       allow create: if signedIn()
-        && (request.resource.data.keys().hasOnly(['pairKey', 'reporterId', 'reason', 'createdAt'])
-          && validPairId(request.resource.data.pairKey)
-          || request.resource.data.keys().hasOnly(['matchId', 'reporterId', 'reason', 'createdAt'])
-          && validText(request.resource.data.matchId, 64))
-        && request.resource.data.reporterId == me()
-        && request.resource.data.reason is string && request.resource.data.reason.size() <= 500
-        && request.resource.data.createdAt == request.time;
+        && (aboutPair() || aboutMatch())
+        && r().reporterId == me()
+        && r().reason is string && r().reason.size() <= 500
+        && r().createdAt == request.time;
       allow read, update, delete: if false;
     }
   }

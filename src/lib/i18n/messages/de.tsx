@@ -348,7 +348,11 @@ const de: Messages = {
     savedTitle: "Du bist dabei.",
     savedBody:
       "Wir matchen dich, sobald das Geschmacks-Matching startet. Deine Matches erscheinen unter Chats.",
-    remove: "Mein Geschmacksprofil entfernen",
+    remove: "Meinen Geschmack ändern oder entfernen",
+    removeTitle: "Geschmack ändern?",
+    removeBody:
+      "Dein Geschmacksprofil wird entfernt, du verlässt den Chat mit deinem Top-5-Twin und deine Gruppenchats, und alle Nachrichten, die du dort geschrieben hast, werden gelöscht. Der Chat mit deinem Twin bleibt. Du kannst deine Top 5 gleich danach neu eintragen.",
+    removeConfirm: "Entfernen und neu anfangen",
     removing: "Wird entfernt…",
     removeFailed: "Entfernen hat nicht geklappt. Prüf deine Verbindung und versuch es noch einmal.",
     back: "Zurück zu meiner Karte",
@@ -397,6 +401,7 @@ const de: Messages = {
     sendFailed: "Nachricht konnte nicht gesendet werden. Versuch es nochmal.",
     blockedToast: "Chat blockiert",
     reported: "Meldung erhalten. Danke.",
+    reportWho: "Um wen geht es? (optional)",
     actionFailed: "Speichern hat nicht geklappt. Bitte versuch es nochmal.",
     with: (name: string) => `Chat mit ${name}`,
     options: "Chat-Optionen",

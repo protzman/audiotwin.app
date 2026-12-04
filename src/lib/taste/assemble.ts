@@ -2,7 +2,7 @@
  * Pure helpers the matching function uses to build match documents. No Firestore here, so they
  * are unit-tested alongside the scorer and bundled into functions/.
  */
-import { artistKey } from "../match/pairKey";
+import { tasteKey } from "./key";
 import { artistSet, isMainstream, songKey, weight, type Counts, type TasteProfile } from "./score";
 
 /** Artist keys (top artists ∪ song artists) and song keys a profile contributes to the counts. */
@@ -25,7 +25,7 @@ export function sharedArtists(members: readonly TasteProfile[], counts: Counts, 
     const names = [...p.topArtists, ...p.songs.flatMap((s) => s.artists)];
     const mine = new Set<string>();
     for (const name of names) {
-      const key = artistKey(name);
+      const key = tasteKey(name);
       if (!key || mine.has(key)) continue;
       mine.add(key);
       const e = seen.get(key) ?? { name: name.trim(), members: 0 };

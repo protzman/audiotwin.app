@@ -59,7 +59,6 @@ function match(
     aliases,
     shared,
     status: "active",
-    open: kind === "group" && members.length < 5,
     createdAt: minutesAgo(ago),
   };
 }

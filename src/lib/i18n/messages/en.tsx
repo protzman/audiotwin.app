@@ -335,7 +335,11 @@ const en = {
     savedTitle: "You're in.",
     savedBody:
       "We'll match you as soon as taste matching launches. Your matches will show up in Chats.",
-    remove: "Remove my taste profile",
+    remove: "Change or remove my taste",
+    removeTitle: "Change your taste?",
+    removeBody:
+      "This removes your taste profile, takes you out of your Top-5 twin and group chats, and deletes every message you sent in them. Your twin chat stays. You can add your top 5 again right after.",
+    removeConfirm: "Remove and start over",
     removing: "Removing…",
     removeFailed: "Couldn't remove it. Check your connection and try again.",
     back: "Back to my card",
@@ -382,6 +386,7 @@ const en = {
     sendFailed: "Message couldn't send. Try again.",
     blockedToast: "Chat blocked",
     reported: "Report received. Thank you.",
+    reportWho: "Who is this about? (optional)",
     actionFailed: "Couldn't save that. Please try again.",
     with: (name: string) => `Chat with ${name}`,
     options: "Chat options",

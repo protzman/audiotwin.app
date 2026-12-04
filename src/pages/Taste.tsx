@@ -7,6 +7,14 @@ import ArtistSuggestions from "@/components/ArtistSuggestions";
 import ScreenshotUpload from "@/components/submit/ScreenshotUpload";
 import { topListsReader, topListsToDraft } from "@/lib/taste/ocr";
 import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -71,8 +79,13 @@ function NewProfile({ uid }: { uid: string }) {
   );
 }
 
+/**
+ * Changing taste means removing the profile (the server takes the person out of every taste chat
+ * and deletes their messages there), then adding a new one. Always confirmed first.
+ */
 function Saved({ uid, artists }: { uid: string; artists: string[] }) {
   const [removing, setRemoving] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   return (
     <section className="mt-3">
       <h1 className="text-3xl font-black">{t.taste.savedTitle}</h1>
@@ -89,19 +102,46 @@ function Saved({ uid, artists }: { uid: string; artists: string[] }) {
         variant="outline"
         className="mt-5 min-h-11"
         disabled={removing}
-        onClick={async () => {
-          setRemoving(true);
-          try {
-            await deleteTasteProfile(db, uid);
-          } catch {
-            toast.error(t.taste.removeFailed);
-          } finally {
-            setRemoving(false);
-          }
-        }}
+        onClick={() => setConfirming(true)}
       >
         {removing ? t.taste.removing : t.taste.remove}
       </Button>
+      <Dialog open={confirming} onOpenChange={(open) => !removing && setConfirming(open)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t.taste.removeTitle}</DialogTitle>
+            <DialogDescription>{t.taste.removeBody}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              className="min-h-11"
+              disabled={removing}
+              onClick={() => setConfirming(false)}
+            >
+              {t.common.cancel}
+            </Button>
+            <Button
+              variant="destructive"
+              className="min-h-11"
+              disabled={removing}
+              onClick={async () => {
+                setRemoving(true);
+                try {
+                  await deleteTasteProfile(db, uid);
+                  setConfirming(false);
+                } catch {
+                  toast.error(t.taste.removeFailed);
+                } finally {
+                  setRemoving(false);
+                }
+              }}
+            >
+              {removing ? t.taste.removing : t.taste.removeConfirm}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

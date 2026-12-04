@@ -3,11 +3,14 @@ import {
   arrayUnion,
   collection,
   doc,
+  getDoc,
+  getDocFromCache,
   limit,
   onSnapshot,
   orderBy,
   query,
   serverTimestamp,
+  setDoc,
   Timestamp,
   updateDoc,
   writeBatch,
@@ -63,13 +66,18 @@ export function subscribeMessages(
 export async function sendMessage(room: string, uid: string, body: string) {
   const validated = messageBodySchema.parse(body);
   if (PREVIEW) return previewSend(room, validated);
+  // The rules want one message per batch, numbered by my card's msgSeq. The card is usually in
+  // the local cache already (the inbox listens to it), and includes my own unsent ticks.
+  const cardRef = doc(db, "users", uid);
+  const card = await getDocFromCache(cardRef).catch(() => getDoc(cardRef));
+  const seq = ((card.get("msgSeq") as number | undefined) ?? 0) + 1;
   const batch = writeBatch(db);
-  batch.set(doc(collection(db, room, "messages")), {
+  batch.set(doc(db, room, "messages", `${uid}-${seq}`), {
     senderId: uid,
     body: validated,
     createdAt: serverTimestamp(),
   });
-  batch.update(doc(db, "users", uid), { lastMsgAt: serverTimestamp() });
+  batch.update(cardRef, { lastMsgAt: serverTimestamp(), msgSeq: seq });
   await batch.commit();
   track("message_sent");
 }
@@ -81,12 +89,35 @@ export function leaveRoom(room: string, uid: string) {
   return updateDoc(doc(db, room), { status: "blocked", blockedBy: uid });
 }
 
-export function reportRoom(room: string, uid: string, reason: string) {
-  if (PREVIEW) return Promise.resolve();
-  return addDoc(collection(db, "reports"), {
-    ...(isTasteRoom(room) ? { matchId: roomId(room) } : { pairKey: roomId(room) }),
+/**
+ * A taste-match report has a fixed id, one per person per room; `reportedAlias` names the group
+ * member it's about. Reporting the same room again keeps the first report.
+ */
+export async function reportRoom(
+  room: string,
+  uid: string,
+  reason: string,
+  reportedAlias?: string,
+) {
+  if (PREVIEW) return;
+  const base = {
     reporterId: uid,
     reason: reportReasonSchema.parse(reason),
     createdAt: serverTimestamp(),
-  });
+  };
+  if (!isTasteRoom(room)) {
+    await addDoc(collection(db, "reports"), { pairKey: roomId(room), ...base });
+    return;
+  }
+  const matchId = roomId(room);
+  try {
+    await setDoc(doc(db, "reports", `${matchId}_${uid}`), {
+      matchId,
+      ...base,
+      ...(reportedAlias ? { reportedAlias } : {}),
+    });
+  } catch (e) {
+    // Already reported: the rules refuse a second report, and the first one stands.
+    if ((e as { code?: string }).code !== "permission-denied") throw e;
+  }
 }

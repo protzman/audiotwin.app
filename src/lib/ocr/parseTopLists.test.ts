@@ -26,13 +26,15 @@ describe("parseTopListsText", () => {
     expect(parseTopListsText(de).artists).toHaveLength(5);
   });
 
-  it("splits feat. and & credits", () => {
+  it("splits commas and feat., but keeps & and known comma names whole", () => {
     const r = parseTopListsText(
-      "Tus canciones top\nDespechá\nRosalía feat. Bad Bunny\nMonaco\nBad Bunny & Ozuna",
+      "Tus canciones top\nDespechá\nRosalía feat. Bad Bunny\nThe Boxer\nSimon & Garfunkel\n" +
+        "EARFQUAKE\nTyler, The Creator, Playboi Carti",
     );
     expect(r.songs).toEqual([
       { title: "Despechá", artists: ["Rosalía", "Bad Bunny"] },
-      { title: "Monaco", artists: ["Bad Bunny", "Ozuna"] },
+      { title: "The Boxer", artists: ["Simon & Garfunkel"] },
+      { title: "EARFQUAKE", artists: ["Tyler, The Creator", "Playboi Carti"] },
     ]);
   });
 

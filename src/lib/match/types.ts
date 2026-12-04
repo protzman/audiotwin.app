@@ -14,6 +14,8 @@ export type UserDoc = {
   revealName: boolean;
   createdAt: Timestamp;
   lastMsgAt?: Timestamp;
+  /** Messages sent so far; each message's id is "{uid}-{msgSeq}" (the rules' rate limit). */
+  msgSeq?: number;
 };
 
 /** pairs/{pairKey}: the twin pair and chat room. Readable only by its two members. */

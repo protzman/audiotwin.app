@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { artistKey } from "../match/pairKey";
+import { tasteKey } from "./key";
 import {
   artistSet,
   DEFAULT_T,
@@ -24,7 +24,7 @@ const profile = (
 function countsFor(artists: Record<string, number>, songs: Record<string, number> = {}): Counts {
   return {
     profiles: 10_000,
-    artists: Object.fromEntries(Object.entries(artists).map(([name, n]) => [artistKey(name), n])),
+    artists: Object.fromEntries(Object.entries(artists).map(([name, n]) => [tasteKey(name), n])),
     songs,
   };
 }
@@ -451,5 +451,64 @@ describe("groups", () => {
   it("does not form a group with fewer than three people", () => {
     expect(findGroupFor(me, [a], [], [], counts)).toBeNull();
     expect(findGroupFor(me, [], [{ id: "one", members: [a] }], [], counts)).toBeNull();
+  });
+});
+
+describe("avoid", () => {
+  const counts = countsFor({ Niche: 20 });
+  const me = profile("me", ["Niche"]);
+  const a = profile("a", ["Niche"]);
+  const b = profile("b", ["Niche"]);
+  const c = profile("c", ["Niche"]);
+  const pairs = (list: [string, string][]) => (x: string, y: string) =>
+    list.some(([p, q]) => (p === x && q === y) || (p === y && q === x));
+
+  it("never puts two candidates who avoid each other in a new trio", () => {
+    expect(findGroupFor(me, [a, b], [], [], counts, DEFAULT_T, pairs([["a", "b"]]))).toBeNull();
+    expect(findGroupFor(me, [a, b, c], [], [], counts, DEFAULT_T, pairs([["a", "b"]]))).toEqual({
+      create: ["a", "c"],
+    });
+  });
+
+  it("skips candidates and open groups with someone I avoid", () => {
+    expect(findGroupFor(me, [a, b], [], [], counts, DEFAULT_T, pairs([["me", "a"]]))).toBeNull();
+    const group = { id: "g", members: [a, b] };
+    expect(findGroupFor(me, [], [group], [], counts, DEFAULT_T, pairs([["me", "b"]]))).toBeNull();
+    expect(findGroupFor(me, [], [group], [], counts)).toEqual({ join: "g" });
+  });
+});
+
+describe("cold-start prior from twin pairs", () => {
+  const top = ["Taylor Swift", "Drake", "Bad Bunny", "The Weeknd", "SZA"];
+  const small: Counts = {
+    profiles: 40,
+    artists: Object.fromEntries(top.map((name) => [tasteKey(name), 9])),
+    songs: {},
+  };
+
+  it("without a prior, five chart-toppers pass in a small pool", () => {
+    expect(exactOneQualifies(profile("a", top), profile("b", top), small)).toBe(true);
+  });
+
+  it("with a prior, artists popular on twin pairs are mainstream from day one", () => {
+    const prior = {
+      pairs: 5000,
+      artists: Object.fromEntries(top.map((name) => [tasteKey(name), 400])),
+    };
+    const counts = { ...small, prior };
+    expect(isMainstream(tasteKey("Drake"), counts)).toBe(true);
+    expect(exactOneQualifies(profile("a", top), profile("b", top), counts)).toBe(false);
+    // A rare artist stays distinctive.
+    const mixed = [...top.slice(0, 4), "Sarah Klang"];
+    const withRare = {
+      ...counts,
+      artists: { ...(counts.artists as Record<string, number>), [tasteKey("Sarah Klang")]: 2 },
+    };
+    expect(exactOneQualifies(profile("a", mixed), profile("b", mixed), withRare)).toBe(true);
+  });
+
+  it("a prior below the floor or share never makes an artist mainstream", () => {
+    const counts = { ...small, prior: { pairs: 5000, artists: { [tasteKey("Drake")]: 9 } } };
+    expect(isMainstream(tasteKey("Drake"), counts)).toBe(false);
   });
 });

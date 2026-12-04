@@ -9,5 +9,10 @@
     "types": ["node"],
     "typeRoots": ["./node_modules/@types", "../node_modules/@types"]
   },
-  "include": ["src", "../src/lib/taste/score.ts", "../src/lib/taste/assemble.ts"]
+  "include": [
+    "src",
+    "../src/lib/taste/score.ts",
+    "../src/lib/taste/assemble.ts",
+    "../src/lib/taste/key.ts"
+  ]
 }

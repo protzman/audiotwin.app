@@ -45,6 +45,38 @@
           "order": "ASCENDING"
         }
       ]
+    },
+    {
+      "collectionGroup": "tasteProfiles",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "artistKeys",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "wantGroups",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "groupCount",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "tasteMatchPrivate",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "artistKeys",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "open",
+          "order": "ASCENDING"
+        }
+      ]
     }
   ],
   "fieldOverrides": []

@@ -87,9 +87,14 @@ export default function Privacy() {
           user ids, a random anonymous name for each member (like &ldquo;Vinyl Fox&rdquo;), and a
           few artists they share. Members see only those names, the shared artists, and the messages
           in the chat, never each other&apos;s full profile. To score matches we keep counts of how
-          many profiles list each artist and song, without saying whose they are. Removing your
-          profile or deleting your data takes you out of your matches and deletes your messages in
-          them.
+          many profiles list each artist and song, without saying whose they are. When you leave a
+          chat, your messages stay for the others and you can no longer read it; a chat is deleted
+          once it ends, unless someone reported it. Removing or changing your profile, or deleting
+          your data, takes you out of all your matches and deletes every message you sent in them,
+          including chats you had already left. So that leaving or blocking someone still holds if
+          either of you deletes their data and signs up again, we keep a one-way hash of each
+          sign-in account (not the account itself) with the hashes of the people it left or blocked,
+          and nothing else, until the season&apos;s data is deleted.
         </li>
         <li>
           If we send you a one-way message in the app (for example, about your report), we store it
@@ -97,8 +102,9 @@ export default function Privacy() {
           data. We can see whether you've opened it.
         </li>
         <li>
-          Reports contain your user id, pair id, and the free-text reason you submit. Please avoid
-          including unnecessary sensitive information.
+          Reports contain your user id, the pair or match id, the anonymous name of the group member
+          you report if you pick one, and the free-text reason you submit. Please avoid including
+          unnecessary sensitive information.
         </li>
         <li>
           Firebase Authentication holds your Google sign-in identity, including your Google account

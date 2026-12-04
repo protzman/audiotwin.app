@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ChevronRight, MessageCircle, Settings2, Sparkles, Users } from "lucide-react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
+import { toast } from "sonner";
 import Page from "@/components/Page";
 import ChatRoom from "@/components/chat/ChatRoom";
 import NameSettings from "@/components/NameSettings";
@@ -37,6 +38,23 @@ export default function Chats() {
   const twin = useUserCard(twinUid);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const loading = card.loading || pair.loading || taste.loading;
+
+  // A taste chat that was open can disappear: I left it, the other person blocked, the group
+  // ended. Leaving ends access, so go back to the list instead of showing "not found".
+  const navigate = useNavigate();
+  const shown = useRef<string | null>(null);
+  const leftByMe = useRef<string | null>(null);
+  useEffect(() => {
+    if (openTaste) {
+      shown.current = openTaste.id;
+      return;
+    }
+    if (taste.loading || !chatId || shown.current !== chatId) return;
+    shown.current = null;
+    if (leftByMe.current !== chatId) toast(t.chat.endedNote);
+    leftByMe.current = null;
+    void navigate("/chat", { replace: true });
+  }, [openTaste, taste.loading, chatId, navigate]);
   const failed = card.error || pair.error;
 
   return (
@@ -103,6 +121,7 @@ export default function Chats() {
               }
               names={openTaste.doc.kind === "group" ? openTaste.doc.aliases : undefined}
               shared={openTaste.doc.shared}
+              onLeft={() => (leftByMe.current = openTaste.id)}
               embedded
               headerStart={<BackToChats />}
             />
@@ -158,7 +177,7 @@ export default function Chats() {
         </div>
       </div>
       <Dialog open={settingsOpen && openTwin} onOpenChange={setSettingsOpen}>
-        <DialogContent aria-describedby={undefined}>
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>{t.inbox.settings}</DialogTitle>
           </DialogHeader>

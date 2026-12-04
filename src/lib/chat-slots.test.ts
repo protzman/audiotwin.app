@@ -48,7 +48,6 @@ describe("inbox slots", () => {
       aliases: {},
       shared: ["Siamese"],
       status: "active" as const,
-      open: true,
       createdAt: null as never,
     });
     const slots = buildChatSlots({

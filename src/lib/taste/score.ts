@@ -1,4 +1,4 @@
-import { artistKey } from "../match/pairKey";
+import { tasteKey } from "./key";
 
 export type TasteProfile = {
   uid: string;
@@ -12,6 +12,11 @@ export type Counts = {
   profiles: number;
   artists: ItemCounts;
   songs: ItemCounts;
+  /**
+   * Cold start: how often each artist appears on twin pairs (artistA/artistB, keyed by tasteKey).
+   * Thousands of pairs say what's popular long before there are enough taste profiles to.
+   */
+  prior?: { pairs: number; artists: ItemCounts };
 };
 
 export type ArtistPresence = {
@@ -24,6 +29,9 @@ export type OpenGroup = { id: string; members: readonly TasteProfile[] };
 /** Existing memberships need only IDs; no additional profiles have to be loaded. */
 export type GroupMembership = { id: string; members: readonly string[] };
 export type GroupResult = { join: string } | { create: [string, string] } | null;
+/** True when two people must never share a chat (one left or blocked the other). */
+export type Avoids = (a: string, b: string) => boolean;
+const noAvoids: Avoids = () => false;
 
 /** Provisional: tune this threshold with the dry run before enabling matching. */
 export const DEFAULT_T = 5;
@@ -58,32 +66,39 @@ function mainstreamShare(count: number, n: number, cutoff = MAINSTREAM_CUTOFF): 
   return count >= MAINSTREAM_MIN_COUNT && count / n > cutoff;
 }
 
-/** Keys are artistKey values; exactly 2% is outside the mainstream tier (strictly >2%). */
+/**
+ * Keys are tasteKey values; exactly 2% is outside the mainstream tier (strictly >2%). Mainstream
+ * among taste profiles, or among twin pairs (the cold-start prior) when that is known.
+ */
 export function isMainstream(key: string, counts: Counts, cutoff = MAINSTREAM_CUTOFF): boolean {
-  return mainstreamShare(itemCount(counts.artists, key), counts.profiles, cutoff);
+  if (mainstreamShare(itemCount(counts.artists, key), counts.profiles, cutoff)) return true;
+  const prior = counts.prior;
+  if (!prior || !(prior.pairs > 0)) return false;
+  const n = itemCount(prior.artists, key);
+  return n >= MAINSTREAM_MIN_COUNT && n / prior.pairs > cutoff;
 }
 
 /** Only a complete set of five distinct, nonempty artists can make an exact match. */
 export function exactKey(topArtists: readonly string[]): string | null {
-  const keys = [...new Set(topArtists.map(artistKey).filter(Boolean))].sort();
+  const keys = [...new Set(topArtists.map(tasteKey).filter(Boolean))].sort();
   return keys.length === 5 ? keys.join("|") : null;
 }
 
 /** Ignore title spacing like artist spacing; keep the primary artist to disambiguate titles. */
 export function songKey(title: string, artists: readonly string[]): string {
-  return `${artistKey(title)}|${artistKey(artists[0] ?? "")}`;
+  return `${tasteKey(title)}|${tasteKey(artists[0] ?? "")}`;
 }
 
 /** A topRank plus inSongs records reinforcement from both lists, without counting duplicates. */
 export function artistSet(profile: TasteProfile): Map<string, ArtistPresence> {
   const artists = new Map<string, ArtistPresence>();
   profile.topArtists.forEach((name, index) => {
-    const key = artistKey(name);
+    const key = tasteKey(name);
     if (key && !artists.has(key)) artists.set(key, { topRank: index + 1, inSongs: false });
   });
   for (const song of profile.songs) {
     for (const name of song.artists) {
-      const key = artistKey(name);
+      const key = tasteKey(name);
       if (!key) continue;
       const presence = artists.get(key);
       if (presence) presence.inSongs = true;
@@ -98,16 +113,16 @@ export function exactOneQualifies(a: TasteProfile, b: TasteProfile, counts: Coun
   return (
     key !== null &&
     key === exactKey(b.topArtists) &&
-    a.topArtists.some((name) => !isMainstream(artistKey(name), counts))
+    a.topArtists.some((name) => !isMainstream(tasteKey(name), counts))
   );
 }
 
 function songSet(profile: TasteProfile): Map<string, string> {
   const songs = new Map<string, string>();
   for (const song of profile.songs) {
-    const primaryArtist = artistKey(song.artists[0] ?? "");
+    const primaryArtist = tasteKey(song.artists[0] ?? "");
     // Incomplete OCR/review fields are never evidence of a shared song.
-    if (primaryArtist && artistKey(song.title)) {
+    if (primaryArtist && tasteKey(song.title)) {
       songs.set(songKey(song.title, song.artists), primaryArtist);
     }
   }
@@ -198,6 +213,7 @@ export function findGroupFor(
   myGroups: readonly GroupMembership[],
   counts: Counts,
   threshold = DEFAULT_T,
+  avoids: Avoids = noAvoids,
 ): GroupResult {
   if (myGroups.length >= 3) return null;
 
@@ -215,6 +231,7 @@ export function findGroupFor(
     if (myGroups.some((mine) => mine.id === group.id)) continue;
     const uids = group.members.map((member) => member.uid);
     if (uids.includes(me.uid) || new Set(uids).size !== uids.length || overlaps(uids)) continue;
+    if (uids.some((uid) => avoids(me.uid, uid))) continue;
     const score = groupScore([me, ...group.members], counts, threshold);
     if (score === null) continue;
     if (
@@ -230,7 +247,7 @@ export function findGroupFor(
   const seen = new Set([me.uid]);
   const eligible = candidates
     .filter((candidate) => {
-      if (seen.has(candidate.uid)) return false;
+      if (seen.has(candidate.uid) || avoids(me.uid, candidate.uid)) return false;
       seen.add(candidate.uid);
       return true;
     })
@@ -244,7 +261,7 @@ export function findGroupFor(
       const left = eligible[i];
       const right = eligible[j];
       const uids: [string, string] = [left.profile.uid, right.profile.uid];
-      if (overlaps(uids)) continue;
+      if (overlaps(uids) || avoids(left.profile.uid, right.profile.uid)) continue;
       const pair = pairScore(left.profile, right.profile, counts);
       if (!pair.distinctive || !(pair.score >= threshold)) continue;
       const score = left.score + right.score + pair.score;
@@ -253,4 +270,14 @@ export function findGroupFor(
     }
   }
   return bestCreate ? { create: bestCreate.uids } : null;
+}
+
+/** The candidates who qualify with me on their own: the only ones a group with me can include. */
+export function qualifiers(
+  me: TasteProfile,
+  candidates: readonly TasteProfile[],
+  counts: Counts,
+  threshold = DEFAULT_T,
+): TasteProfile[] {
+  return candidates.filter((c) => c.uid !== me.uid && qualifies(me, c, counts, threshold));
 }
