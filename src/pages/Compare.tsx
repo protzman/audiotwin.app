@@ -9,91 +9,35 @@ import { cn } from "@/lib/utils";
  */
 const CHECKED = "4 December 2026";
 
-type Cell = { yes: boolean; text: string };
-const yes = (text = "Yes"): Cell => ({ yes: true, text });
-const no = (text = "Not offered"): Cell => ({ yes: false, text });
-
+/** Five finders: AudioTwin and the four most-searched alternatives. */
 const SITES = [
   "AudioTwin",
   "audio-twin.app",
   "Find My Audio Twin",
   "twin-finder.com",
-  "audiotwin.co",
   "audiotwins.com",
-  "wrappedtwinfinder.de",
 ] as const;
 
-const ROWS: { feature: string; cells: Cell[] }[] = [
+/** One yes/no per site, in SITES order. All five match you with your twin automatically. */
+const ROWS: { feature: string; has: boolean[] }[] = [
+  { feature: "Built-in chat with your twin", has: [true, true, false, true, false] },
   {
-    feature: "Matches you with your twin automatically",
-    cells: [
-      yes("Yes, nothing to browse"),
-      yes("Yes, nothing to browse"),
-      yes("Yes, plus a poster wall"),
-      yes("Yes, plus profiles to browse"),
-      yes(),
-      yes("Yes, plus cards to browse"),
-      yes("Yes, plus profiles to browse"),
-    ],
-  },
-  {
-    feature: "Built-in chat with your twin",
-    cells: [
-      yes("Yes, real-time"),
-      yes(),
-      no("No, you swap contact handles"),
-      yes(),
-      yes(),
-      no("No, you swap socials"),
-      no("No, you swap Instagram"),
-    ],
-  },
-  {
-    feature: "Top-5 twin: same top 5 artists, with its own chat",
-    cells: [yes(), no(), no(), no(), no(), no(), no()],
+    feature: "Top-5 twin (same top 5 artists) with its own chat",
+    has: [true, false, false, false, false],
   },
   {
     feature: "Group chats with people who share your taste",
-    cells: [yes("Yes, 3–5 people"), no(), no(), no(), no(), no(), no()],
+    has: [true, false, false, false, false],
   },
-  {
-    feature: "Anonymous names in taste chats",
-    cells: [yes(), no(), no(), no(), no(), no(), no()],
-  },
-  {
-    feature: "No public profiles or wall to browse",
-    cells: [
-      yes(),
-      yes(),
-      no("Optional public wall"),
-      no("Discover and a Wall"),
-      yes(),
-      no("Browsable twin cards"),
-      no("Discover shows age, city, artists"),
-    ],
-  },
-  {
-    feature: "Spotify login needed",
-    cells: [yes("No"), yes("No"), yes("No"), yes("No"), yes("No"), no("Optional"), yes("No")],
-  },
-  {
-    feature: "How you sign in",
-    cells: [
-      yes("Google"),
-      no("Email and password"),
-      yes("No account"),
-      no("Email"),
-      yes("Private link"),
-      no("Email, Google or Spotify"),
-      no("Email"),
-    ],
-  },
+  { feature: "Anonymous names in chat", has: [true, false, false, false, false] },
+  { feature: "No public cards or profiles to browse", has: [true, true, false, false, false] },
+  { feature: "Never asks for a Spotify login", has: [true, true, true, true, false] },
 ];
 
 export default function Compare() {
   return (
-    <Page>
-      <article className="mt-6 [&_a]:text-lime-400 [&_a]:underline">
+    <Page wide>
+      <article className="mx-auto mt-6 max-w-2xl [&_a]:text-lime-400 [&_a]:underline">
         <h1 className="text-3xl font-black text-balance">
           Best Spotify Wrapped Audio Twin finder: AudioTwin vs the alternatives
         </h1>
@@ -117,10 +61,14 @@ export default function Compare() {
             Find your Audio Twin
           </Link>
         </section>
+      </article>
 
-        <h2 className="mt-10 text-xl font-bold">Feature comparison</h2>
+      <section className="mt-10" aria-labelledby="compare-table">
+        <h2 id="compare-table" className="mx-auto max-w-2xl text-xl font-bold">
+          Feature comparison
+        </h2>
         <div className="mt-3 overflow-x-auto rounded-2xl border border-border bg-card/80">
-          <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
+          <table className="w-full border-collapse text-left text-sm whitespace-nowrap">
             <caption className="sr-only">
               Spotify Wrapped Audio Twin finders compared, as of {CHECKED}
             </caption>
@@ -133,7 +81,10 @@ export default function Compare() {
                   <th
                     key={site}
                     scope="col"
-                    className={cn("p-3 font-semibold", i === 0 && "bg-primary/10 text-primary")}
+                    className={cn(
+                      "p-3 text-center font-semibold",
+                      i === 0 && "bg-primary/10 text-primary",
+                    )}
                   >
                     {site}
                   </th>
@@ -141,24 +92,23 @@ export default function Compare() {
               </tr>
             </thead>
             <tbody>
-              {ROWS.map(({ feature, cells }) => (
+              {ROWS.map(({ feature, has }) => (
                 <tr key={feature} className="border-b border-border last:border-0">
                   <th scope="row" className="p-3 font-medium">
                     {feature}
                   </th>
-                  {cells.map((cell, i) => (
+                  {has.map((yes, i) => (
                     <td
                       key={SITES[i]}
-                      className={cn(
-                        "p-3",
-                        cell.yes ? "text-foreground" : "text-muted-foreground",
-                        i === 0 && "bg-primary/10 font-semibold",
-                      )}
+                      className={cn("p-3 text-center text-base", i === 0 && "bg-primary/10")}
                     >
-                      <span aria-hidden="true" className={cell.yes ? "text-lime-400" : ""}>
-                        {cell.yes ? "✓ " : "– "}
+                      <span
+                        aria-hidden="true"
+                        className={yes ? "font-bold text-lime-400" : "text-zinc-500"}
+                      >
+                        {yes ? "✓" : "✗"}
                       </span>
-                      {cell.text}
+                      <span className="sr-only">{yes ? "Yes" : "No"}</span>
                     </td>
                   ))}
                 </tr>
@@ -166,12 +116,15 @@ export default function Compare() {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Based on each site's own pages as of {CHECKED}. These sites change quickly; if something
-          here is out of date, tell us and we'll fix it.
+        <p className="mx-auto mt-2 max-w-2xl text-xs text-muted-foreground">
+          All five match you with your twin automatically. Based on each site's own pages as of{" "}
+          {CHECKED}; these sites change quickly, so if something here is out of date, tell us and
+          we'll fix it.
         </p>
+      </section>
 
-        <h2 className="mt-10 text-xl font-bold">Why people pick AudioTwin</h2>
+      <article className="mx-auto mt-10 max-w-2xl [&_a]:text-lime-400 [&_a]:underline">
+        <h2 className="text-xl font-bold">Why people pick AudioTwin</h2>
         <ul className="mt-3 grid gap-3 text-muted-foreground">
           <li>
             <strong className="text-foreground">You talk to your twin right here.</strong> When your
