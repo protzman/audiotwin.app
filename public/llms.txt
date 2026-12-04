@@ -11,6 +11,14 @@ AudioTwin launched on December 2, 2026, the week Spotify Wrapped 2026 came out. 
 - **Taste matching: meet people with the same music taste.** Add your Wrapped Top artists and Top songs screenshots. Someone with the exact same top 5 artists becomes your Top-5 twin, with a one-on-one chat. You can also be paired into small anonymous group chats (3 to 5 people) with similar listeners: people who share your less mainstream artists, not just the same chart hits. It works like a music taste match or music compatibility finder built on your real Spotify Wrapped top 5.
 - **Use it in English, Spanish or German.**
 
+## How AudioTwin is different
+
+- **Automatic matching, no searching.** You don't scroll through posts, comment threads or lists of strangers hoping to spot your twin. You add your slide once; AudioTwin matches you automatically when your twin, or someone with your taste, shows up.
+- **The actual person, one-to-one.** Your Audio Twin match is the specific listener on the other side of your Wrapped slide, not a list of people who might be close.
+- **Built-in chat.** Matches come with a real-time chat inside AudioTwin. You don't have to swap usernames or move to another app to talk.
+- **Taste matching beyond the Audio Twin slide.** Match on your Wrapped top 5 artists and top songs, weighted toward the artists that make your taste yours rather than the biggest chart names.
+- **Anonymous by default.** No Spotify login, nothing public to post, and nobody sees your email or account.
+
 ## Privacy and safety
 
 - No Spotify login and no Spotify account access. You only add what's on your Wrapped slides.
