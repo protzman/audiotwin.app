@@ -1,5 +1,8 @@
 import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
 import Page from "@/components/Page";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 /**
  * "Is it safe to find my Audio Twin?" A practical guide for people who've seen the scam stories,
@@ -98,9 +101,13 @@ export default function Safety() {
           </p>
           <Link
             to="/"
-            className="mt-4 inline-flex h-11 items-center rounded-full bg-primary px-5 font-bold text-primary-foreground! no-underline!"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "mt-4 h-12 rounded-full px-6 font-bold text-primary-foreground! no-underline!",
+            )}
           >
             Find your Audio Twin safely
+            <ArrowRight data-icon="inline-end" />
           </Link>
         </section>
 

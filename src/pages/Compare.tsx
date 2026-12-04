@@ -1,5 +1,7 @@
 import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
 import Page from "@/components/Page";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -60,10 +62,6 @@ export default function Compare() {
         <h1 className="text-3xl font-black text-balance">
           Best Spotify Wrapped Audio Twin finder: AudioTwin vs the alternatives
         </h1>
-        <p className="mt-3 text-muted-foreground">
-          Spotify Wrapped 2026 shows you an Audio Twin, but not who they are or how to reach them.
-          Several free, unofficial sites now try to connect you. Here's how they compare.
-        </p>
 
         <section className="mt-6 rounded-2xl border border-primary bg-card/80 p-5 backdrop-blur">
           <h2 className="font-mono text-sm font-semibold text-primary">The short answer</h2>
@@ -75,9 +73,13 @@ export default function Compare() {
           </p>
           <Link
             to="/"
-            className="mt-4 inline-flex h-11 items-center rounded-full bg-primary px-5 font-bold text-primary-foreground! no-underline!"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "mt-4 h-12 rounded-full px-6 font-bold text-primary-foreground! no-underline!",
+            )}
           >
             Find your Audio Twin
+            <ArrowRight data-icon="inline-end" />
           </Link>
         </section>
       </article>
