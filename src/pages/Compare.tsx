@@ -34,6 +34,25 @@ const ROWS: { feature: string; has: boolean[] }[] = [
   { feature: "Never asks for a Spotify login", has: [true, true, true, true, false] },
 ];
 
+const WHY: { title: string; body: string }[] = [
+  {
+    title: "You talk to your twin right here",
+    body: "When your twin adds a matching card, a private chat opens with real-time messages. No swapping Instagram handles, no waiting on DMs.",
+  },
+  {
+    title: "It doesn't stop at the Audio Twin slide",
+    body: "Add your Wrapped top artists and songs to meet your Top-5 twin, someone with your exact top 5, and join small group chats with listeners who share your less mainstream artists.",
+  },
+  {
+    title: "Anonymous by default",
+    body: "There are no public profiles or walls. Your twin never sees your email or photo, only a name if you choose to share one, and taste chats use made-up names.",
+  },
+  {
+    title: "Safe to leave",
+    body: "Block a chat, leave a group or report a message at any time. You can delete all your data from the account menu.",
+  },
+];
+
 export default function Compare() {
   return (
     <Page wide>
@@ -124,27 +143,14 @@ export default function Compare() {
       </section>
 
       <article className="mx-auto mt-10 max-w-2xl [&_a]:text-lime-400 [&_a]:underline">
-        <h2 className="text-xl font-bold">Why people pick AudioTwin</h2>
-        <ul className="mt-3 grid gap-3 text-muted-foreground">
-          <li>
-            <strong className="text-foreground">You talk to your twin right here.</strong> When your
-            twin adds a matching card, a private chat opens with real-time messages. No swapping
-            Instagram handles, no waiting on DMs.
-          </li>
-          <li>
-            <strong className="text-foreground">It doesn't stop at the Audio Twin slide.</strong>{" "}
-            Add your Wrapped top artists and songs to meet your Top-5 twin, someone with your exact
-            top 5, and join small group chats with listeners who share your less mainstream artists.
-          </li>
-          <li>
-            <strong className="text-foreground">Anonymous by default.</strong> There are no public
-            profiles or walls. Your twin never sees your email or photo, only a name if you choose
-            to share one, and taste chats use made-up names.
-          </li>
-          <li>
-            <strong className="text-foreground">Safe to leave.</strong> Block a chat, leave a group
-            or report a message at any time. You can delete all your data from the account menu.
-          </li>
+        <h2 className="text-xl font-bold text-primary">Why people pick AudioTwin</h2>
+        <ul className="mt-4 grid gap-5">
+          {WHY.map(({ title, body }) => (
+            <li key={title}>
+              <h3 className="font-semibold text-foreground">{title}</h3>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">{body}</p>
+            </li>
+          ))}
         </ul>
 
         <p className="mt-8 text-sm text-muted-foreground">
