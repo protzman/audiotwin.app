@@ -271,7 +271,7 @@ export function previewLeave(room: string, uid: string) {
   else previewUpdate(room, { status: "blocked", blockedBy: uid });
 }
 
-/** DEV: skip the form — seed the real Falls Church ↔ Ghent card, match instantly, open the chat. */
+/** DEV: skip the form — seed the Washington, D.C. ↔ Ghent demo card, match instantly, open the chat. */
 export async function previewDemoMatch() {
   previewReset();
   previewSignIn();
@@ -282,7 +282,7 @@ export async function previewDemoMatch() {
     topGenre: "EDM",
     selfAge: 29,
     selfStarSign: "scorpio",
-    selfCity: { id: 4758390, name: "Falls Church", cc: "US", lat: 38.88, lng: -77.17 },
+    selfCity: { id: 4140963, name: "Washington, D.C.", cc: "US", lat: 38.9, lng: -77.04 },
     twinAge: 34,
     twinStarSign: "capricorn",
     twinCity: { id: 2797656, name: "Gent", cc: "BE", lat: 51.05, lng: 3.72 },

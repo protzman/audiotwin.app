@@ -5,6 +5,7 @@
 import { Timestamp } from "firebase/firestore";
 import {
   ME,
+  TWIN,
   previewDemoMatch,
   previewHoldJoin,
   previewReset,
@@ -73,11 +74,12 @@ const groups: { id: string; doc: TasteMatchDoc; msgs: Msg[] }[] = [
       600,
     ),
     msgs: thread([
-      ["g1-a", "ok a Siamese group chat is the last thing I expected today", 300],
-      ["g1-b", "Chemistry has been on repeat since March honestly", 296],
-      ["g1-c", "has anyone seen them live? thinking about the Copenhagen show", 290],
-      [ME, "not yet but Elements live would be unreal", 285],
-      ["g1-a", "also Sarah Klang fans?? where have you all been", 40],
+      ["g1-a", "a group chat for Siamese fans. all four of us. the entire fanbase", 300],
+      ["g1-b", "my Wrapped said top 0.1% of Siamese listeners. I think that was just us", 297],
+      ["g1-c", "I played Chemistry at a party and someone asked if I made it", 290],
+      [ME, "Sarah Klang being in here too is so specific it feels like a setup", 285],
+      ["g1-a", "Sarah Klang is the soundtrack to every dramatic walk home I had this year", 40],
+      ["g1-b", "nobody at my work has heard of either of them. we're a secret society now", 12],
     ]),
   },
   {
@@ -116,10 +118,32 @@ const one = {
   id: "preview-one",
   doc: match("one", { [ME]: "You", "one-a": "Golden Hare" }, MY_ARTISTS, 90),
   msgs: thread([
-    ["one-a", "the SAME five?? in a different order but still", 80],
-    [ME, "Maja Francis at #4 is criminally underrated", 78],
+    ["one-a", "the SAME five?? different order but still", 80],
+    [ME, "statistically there are two of us and we found each other", 79],
+    ["one-a", "Exit Wounds came out in June and I'm still not okay", 76],
+    [
+      "one-a",
+      "and Spacey Jane is touring Australia this weekend. we're both on the wrong continent",
+      75,
+    ],
+    [ME, "also Maja Francis at #4 is criminally underrated", 74],
   ]),
 };
+
+/** The twin chat (Washington, D.C. ↔ Gent, matched on oskar med k + Groundation). */
+const twinThread = (twin: string) =>
+  thread([
+    [twin, "ok so you're the other person on earth with oskar med k AND Groundation", 240],
+    [ME, "melodic techno and roots reggae. the venn diagram was supposed to be empty", 236],
+    [twin, "my friends genuinely think I made you up", 233],
+    [
+      ME,
+      "Spotify said my top genre is EDM and then showed me a reggae band. it's confused too",
+      230,
+    ],
+    [twin, "also you're 6 hours behind Gent so we're never awake at the same time 😭", 6],
+    [twin, "wait. do you also listen to oskar med k at 2am or is that just me", 3],
+  ]);
 
 const CARD: CardInput = {
   artistA: "oskar med k",
@@ -128,7 +152,7 @@ const CARD: CardInput = {
   topGenre: "EDM",
   selfAge: 29,
   selfStarSign: "scorpio",
-  selfCity: { id: 4758390, name: "Falls Church", cc: "US", lat: 38.88, lng: -77.17 },
+  selfCity: { id: 4140963, name: "Washington, D.C.", cc: "US", lat: 38.9, lng: -77.04 },
   twinAge: 34,
   twinStarSign: "capricorn",
   twinCity: { id: 2797656, name: "Gent", cc: "BE", lat: 51.05, lng: 3.72 },
@@ -141,7 +165,10 @@ export async function previewScenario(s: Scenario) {
     await previewSubmit(CARD);
     previewHoldJoin();
     if (s === "waiting") return;
-  } else await previewDemoMatch();
+  } else {
+    const pairKey = await previewDemoMatch();
+    previewSeed({}, { [`pairs/${pairKey}`]: twinThread(TWIN) });
+  }
   const withOne = s === "full";
   const withGroups = s === "groups" || s === "full" || s === "waitingGroups";
   const groupList = s === "waitingGroups" ? groups.slice(0, 2) : groups;

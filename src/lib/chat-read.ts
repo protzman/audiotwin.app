@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { collection, limit, onSnapshot, orderBy, query, Timestamp } from "firebase/firestore";
 import { db } from "@/lib/db";
-import { PREVIEW } from "@/lib/preview";
+import { PREVIEW, onPreviewMessages } from "@/lib/preview";
 
 /**
  * What I've read in each chat, kept on this device (localStorage): the time of the newest message
@@ -19,7 +19,9 @@ export const READ_TRACKING_SINCE = Date.UTC(2026, 11, 4, 23, 0);
 
 export function lastRead(room: string): number {
   const stored = Number(localStorage.getItem(key(room)) ?? 0);
-  return Math.max(Number.isFinite(stored) ? stored : 0, READ_TRACKING_SINCE);
+  const read = Number.isFinite(stored) ? stored : 0;
+  // Preview chats are seeded "minutes ago", so the cutoff would mark them all read.
+  return PREVIEW ? read : Math.max(read, READ_TRACKING_SINCE);
 }
 
 /** Record that I've seen everything up to `millis` (never moves backwards). */
@@ -65,7 +67,21 @@ export function useUnreadRooms(uid: string | null, rooms: readonly string[]): Se
   const roomsKey = [...rooms].sort().join(",");
 
   useEffect(() => {
-    if (PREVIEW || !uid || !roomsKey) return;
+    if (!uid || !roomsKey) return;
+    if (PREVIEW) {
+      const stops = roomsKey.split(",").map((room) =>
+        onPreviewMessages(room, (msgs) => {
+          const last = msgs.findLast((m) => !m.pending);
+          setLatest((prev) => {
+            const next = { ...prev };
+            if (last) next[room] = { senderId: last.senderId, at: last.createdAt.toMillis() };
+            else delete next[room];
+            return next;
+          });
+        }),
+      );
+      return () => stops.forEach((stop) => stop());
+    }
     const stops = roomsKey.split(",").map((room) =>
       onSnapshot(
         query(collection(db, room, "messages"), orderBy("createdAt", "desc"), limit(1)),
