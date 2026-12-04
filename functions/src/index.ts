@@ -1,10 +1,10 @@
 /**
- * AudioTwin's first server code: taste matching. Firestore triggers and one daily schedule; no
+ * AudioTwin's first server code: taste matching. Firestore triggers and one weekly schedule; no
  * HTTP endpoints. Shared, unit-tested logic lives in ../src/lib/taste (bundled in by `vp pack`).
  *
  * Several events can run at once, and each may be delivered more than once (retries are on). Every
  * write that claims a slot happens in a transaction that re-checks it, and every handler is safe to
- * repeat (see matching.ts). Anything an event misses, the daily sweep picks up.
+ * repeat (see matching.ts). A profile whose create event never ran is picked up by the weekly sweep.
  */
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
@@ -46,7 +46,7 @@ export const tasteMatchUpdated = onDocumentUpdated(
 );
 
 export const tasteSweep = onSchedule(
-  { schedule: "every day 09:00", timeZone: "UTC", timeoutSeconds: 540, memory: "512MiB" },
+  { schedule: "every monday 09:00", timeZone: "UTC", timeoutSeconds: 540, memory: "512MiB" },
   async () => {
     await sweep(db());
   },

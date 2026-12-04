@@ -4,7 +4,7 @@
  * createdAt): nobody has to upload anything again. Block lists (tasteAvoid) are kept.
  *
  * Also writes tasteCounts/_twinPrior, the cold-start popularity of artists on twin pairs.
- * After it runs, the daily sweep (or `gcloud scheduler jobs run` on its job) processes every profile.
+ * After it runs, the weekly sweep (or `gcloud scheduler jobs run` on its job) processes every profile.
  *
  * Uses your gcloud application-default login (`gcloud auth application-default login`).
  *   vp pack functions/src/rebuild.ts -d functions/lib-rebuild && node functions/lib-rebuild/rebuild.mjs [--dry]

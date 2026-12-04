@@ -3,7 +3,7 @@
  *
  * tasteProfiles/{uid}       client-created (topArtists, songs, exactKey, wantOne, wantGroups,
  *                           createdAt; never changed here). Server fields, all optional so old
- *                           documents keep working: processedAt, lastTriedAt, who, exactKey
+ *                           documents keep working: processedAt, who, exactKey
  *                           (recomputed), artistKeys, oneMatchId, groupIds, groupCount, matchIds.
  * tasteMatches/{id}         what members see: kind, members, left, aliases, shared, status.
  * tasteMatchPrivate/{id}    server-only: kind, status, open, active, artistKeys, whoByUid.
@@ -14,7 +14,9 @@
  * tasteEvents/{eventId}     once-only guard for counter changes on delete.
  * tasteSeen/{who}           server-only: { uploads, last }. Only the first upload matches at once.
  *
- * Every handler is safe to run twice: triggers retry, and the daily sweep re-runs matching.
+ * Matching runs only when someone uploads (first upload per account) or leaves a chat: people
+ * still looking stay in the pool and are found by later arrivals, so nobody needs to re-search.
+ * Every handler is safe to run twice (triggers retry, and the weekly sweep catches missed events).
  */
 import { createHash } from "node:crypto";
 import { getAuth } from "firebase-admin/auth";
@@ -222,11 +224,10 @@ export async function handleProfileCreated(
       groupCount: 0,
       matchIds: [],
       processedAt: FieldValue.serverTimestamp(),
-      lastTriedAt: FieldValue.serverTimestamp(),
     });
     countWrites(tx, db, p, 1);
-    // First profile from this account: match now. A re-upload waits for the daily sweep, which
-    // keeps cost down and stops remove-and-re-upload loops from fishing for matches.
+    // First profile from this account: search now. A re-upload joins the pool without searching:
+    // it's found when someone new arrives. Resetting gains nothing, so nobody loops it to fish.
     tx.set(
       seenRef,
       { uploads: FieldValue.increment(1), last: FieldValue.serverTimestamp() },
@@ -235,7 +236,7 @@ export async function handleProfileCreated(
     return { first: !seen.exists };
   });
   if (outcome?.first) await findMatches(db, uid);
-  else if (outcome) logger.info("re-upload; matching waits for the daily sweep");
+  else if (outcome) logger.info("re-upload joined the pool without searching");
 }
 
 /**
@@ -397,7 +398,6 @@ export async function findMatches(db: Firestore, uid: string) {
   const run: Run = { counts: new CountCache(db), avoid: await avoidSet(db, who), who };
   if (me.wantOne && !me.oneMatchId) await findOne(db, uid, me, run);
   if (me.wantGroups) await fillGroups(db, uid, run);
-  await ref.update({ lastTriedAt: FieldValue.serverTimestamp() }).catch(() => undefined);
 }
 
 async function findOne(db: Firestore, uid: string, me: Stored, run: Run) {
@@ -559,7 +559,7 @@ async function fillGroups(db: Firestore, uid: string, run: Run) {
       for (const p of [b, c]) whos.push(whoOf.get(p.uid) ?? (await whoFor(p.uid)));
       done = await createGroup(db, [mine, b, c], whos, counts);
     }
-    if (!done) return; // state changed under us; the next arrival or the daily sweep tries again
+    if (!done) return; // state changed under us; the next arrival finds me
   }
 }
 
@@ -664,14 +664,13 @@ async function createGroup(db: Firestore, members: TasteProfile[], whos: string[
   });
 }
 
-// ---------- daily sweep ----------
+// ---------- weekly catch-up ----------
 
-const SWEEP_NEW = 100;
-const SWEEP_RETRY = 25;
+const SWEEP_NEW = 200;
 
 /**
- * Once a day: process profiles the create trigger missed (dropped events, or a rebuild), then
- * give the people still looking another try, oldest attempt first. Bounded so reads stay small.
+ * Once a week: process profiles whose create event never ran (a dropped event, or after a
+ * rebuild). Reads only the profiles created since the last run; never re-searches anyone.
  */
 export async function sweep(db: Firestore) {
   const cursorRef = db.doc("tasteCounts/_sweep");
@@ -688,32 +687,13 @@ export async function sweep(db: Firestore) {
     }
     last = d.get("createdAt") as Timestamp | undefined;
   }
-  // Move the cursor only past a full page; keep a day of overlap for late-arriving writes.
-  if (last && fresh.size === SWEEP_NEW) await cursorRef.set({ since: last }, { merge: true });
-  else if (last)
+  const more = fresh.size === SWEEP_NEW;
+  // Past a full page, continue from its end; otherwise keep a day of overlap for late writes.
+  if (last)
     await cursorRef.set(
-      { since: new Date(Math.max(0, last.toMillis() - 24 * 3600 * 1000)) },
+      { since: more ? last : new Date(Math.max(0, last.toMillis() - 24 * 3600 * 1000)) },
       { merge: true },
     );
-
-  const stale = await db
-    .collection("tasteProfiles")
-    .orderBy("lastTriedAt")
-    .endAt(new Date(Date.now() - 12 * 3600 * 1000))
-    .limit(SWEEP_RETRY * 2)
-    .get();
-  let retried = 0;
-  for (const d of stale.docs) {
-    const p = d.data() as Stored;
-    const seeking =
-      (p.wantOne && !p.oneMatchId) || (p.wantGroups && (p.groupCount ?? 0) < MAX_GROUPS);
-    if (seeking && retried < SWEEP_RETRY) {
-      await findMatches(db, d.id);
-      retried++;
-    } else {
-      await d.ref.update({ lastTriedAt: FieldValue.serverTimestamp() });
-    }
-  }
-  logger.info("taste sweep", { processed, retried, more: fresh.size === SWEEP_NEW });
-  return { processed, retried, more: fresh.size === SWEEP_NEW };
+  logger.info("taste sweep", { processed, more });
+  return { processed, more };
 }
