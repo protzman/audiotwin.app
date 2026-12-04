@@ -12,6 +12,7 @@
  * tasteCounts/_meta         { profiles }; a:{tasteKey}, s:{songKey}: { n }. Rarity.
  * tasteCounts/_twinPrior    { pairs, artists: { tasteKey: n } }: cold-start popularity.
  * tasteEvents/{eventId}     once-only guard for counter changes on delete.
+ * tasteSeen/{who}           server-only: { uploads, last }. Only the first upload matches at once.
  *
  * Every handler is safe to run twice: triggers retry, and the daily sweep re-runs matching.
  */
@@ -205,11 +206,12 @@ export async function handleProfileCreated(
 ) {
   const who = await whoFor(uid);
   const ref = profileRef(db, uid);
-  const fresh = await db.runTransaction(async (tx) => {
-    const snap = await tx.get(ref);
-    if (!snap.exists || snap.get("processedAt")) return false;
+  const seenRef = db.doc(`tasteSeen/${who}`);
+  const outcome = await db.runTransaction(async (tx) => {
+    const [snap, seen] = await tx.getAll(ref, seenRef);
+    if (!snap.exists || snap.get("processedAt")) return null;
     if (eventCreateTime && snap.createTime && !snap.createTime.isEqual(eventCreateTime))
-      return false;
+      return null;
     const p = asProfile(uid, snap.data()!);
     tx.update(ref, {
       exactKey: exactKey(p.topArtists) ?? "",
@@ -223,9 +225,17 @@ export async function handleProfileCreated(
       lastTriedAt: FieldValue.serverTimestamp(),
     });
     countWrites(tx, db, p, 1);
-    return true;
+    // First profile from this account: match now. A re-upload waits for the daily sweep, which
+    // keeps cost down and stops remove-and-re-upload loops from fishing for matches.
+    tx.set(
+      seenRef,
+      { uploads: FieldValue.increment(1), last: FieldValue.serverTimestamp() },
+      { merge: true },
+    );
+    return { first: !seen.exists };
   });
-  if (fresh) await findMatches(db, uid);
+  if (outcome?.first) await findMatches(db, uid);
+  else if (outcome) logger.info("re-upload; matching waits for the daily sweep");
 }
 
 /**
@@ -689,7 +699,7 @@ export async function sweep(db: Firestore) {
   const stale = await db
     .collection("tasteProfiles")
     .orderBy("lastTriedAt")
-    .endAt(new Date(Date.now() - 20 * 3600 * 1000))
+    .endAt(new Date(Date.now() - 12 * 3600 * 1000))
     .limit(SWEEP_RETRY * 2)
     .get();
   let retried = 0;

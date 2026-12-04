@@ -281,7 +281,7 @@ service cloud.firestore {
     // match and leave it by adding themselves to `left`; the function does the rest. Leaving ends
     // all access: you can't read the room or its messages any more.
     // Server-only, no rules needed (nothing matches them, so clients are refused): tasteCounts,
-    // tasteMatchPrivate, tasteAvoid, tasteEvents.
+    // tasteMatchPrivate, tasteAvoid, tasteEvents, tasteSeen.
     match /tasteMatches/{matchId} {
       function inMatch(m) { return signedIn() && me() in m.members; }
       function stillIn(m) { return inMatch(m) && !(me() in m.left); }

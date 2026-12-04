@@ -27,6 +27,7 @@ console.log({
   tasteCounts: await count("tasteCounts"),
   tasteEvents: await count("tasteEvents"),
   tasteAvoid: await count("tasteAvoid"),
+  tasteSeen: await count("tasteSeen"),
 });
 
 // Twin-pair artist popularity, read before anything is changed.
@@ -58,6 +59,8 @@ await db.recursiveDelete(db.collection("tasteMatches"));
 await db.recursiveDelete(db.collection("tasteMatchPrivate"));
 await db.recursiveDelete(db.collection("tasteCounts"));
 await db.recursiveDelete(db.collection("tasteEvents"));
+// Everyone counts as a first upload again, so the sweep matches them right away.
+await db.recursiveDelete(db.collection("tasteSeen"));
 console.log("cleared matches, counts and event guards");
 
 const SERVER_FIELDS = [
