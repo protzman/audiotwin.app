@@ -469,6 +469,39 @@ const es: Messages = {
         ),
       },
       {
+        q: "¿Puedo chatear con mi Audio Twin?",
+        a: (
+          <>
+            Sí. Cuando tu twin añade una tarjeta que coincide, se abre un chat privado uno a uno,
+            con mensajes en tiempo real. También puedes chatear con tu{" "}
+            <Link to="/taste">gemelo de top 5</Link> (alguien con exactamente tus 5 artistas) y en
+            grupos pequeños de gente que comparte tus gustos.
+          </>
+        ),
+      },
+      {
+        q: "¿AudioTwin es anónimo?",
+        a: (
+          <>
+            Sí. Nadie en un chat ve tu correo, tu foto ni tu cuenta de Spotify, y no hay inicio de
+            sesión con Spotify. Tu twin solo ve un nombre si decides compartirlo, y en los chats de
+            gustos se usan nombres inventados como «Vinyl Fox». Puedes salir de un chat o bloquearlo
+            cuando quieras.
+          </>
+        ),
+      },
+      {
+        q: "¿Es seguro chatear con desconocidos en AudioTwin?",
+        a: (
+          <>
+            Cada chat empieza con un recordatorio de seguridad: no compartas datos personales que no
+            le darías a un desconocido. Desde el menú del chat puedes bloquearlo o denunciar un
+            mensaje, y las denuncias nos llegan directamente. Salir o bloquear tiene efecto de
+            inmediato.
+          </>
+        ),
+      },
+      {
         q: "¿Mi Audio Twin es una persona real?",
         a: (
           <>

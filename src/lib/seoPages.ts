@@ -4,9 +4,9 @@ export const SITE = "https://audiotwin.app";
 export type Meta = { title: string; description: string; index: boolean };
 
 export const HOME: Meta = {
-  title: "Find Your Spotify Wrapped Audio Twin | AudioTwin",
+  title: "Spotify Wrapped Audio Twin Finder & Anonymous Chat | AudioTwin",
   description:
-    "Connect with your Spotify Wrapped 2026 Audio Twin. Add your Audio Twin slide, get matched with the real person, and chat. Free and private, no Spotify login.",
+    "Find the real person behind your Spotify Wrapped 2026 Audio Twin, or people with your same top 5, and chat anonymously in real time. Free, no Spotify login.",
   index: true,
 };
 
@@ -16,7 +16,7 @@ export const PAGES: Record<string, Meta> = {
   "/faq": {
     title: "Spotify Wrapped Audio Twin FAQ: How Matching Works | AudioTwin",
     description:
-      "How AudioTwin finds your Spotify Wrapped Audio Twin: what goes into a match, why we ask for age and star sign, and how your privacy is protected.",
+      "How AudioTwin finds your Spotify Wrapped Audio Twin and people with your top 5, how the anonymous chat works, and how your privacy is protected.",
     index: true,
   },
   "/privacy": {

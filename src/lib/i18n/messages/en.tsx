@@ -460,6 +460,36 @@ const en = {
         ),
       },
       {
+        q: "Can I chat with my Audio Twin?",
+        a: (
+          <>
+            Yes. Once your twin adds a matching card, a private one-on-one chat opens, with messages
+            in real time. You can also chat with your <Link to="/taste">Top-5 twin</Link> (someone
+            with your exact top 5 artists) and in small groups of people who share your taste.
+          </>
+        ),
+      },
+      {
+        q: "Is AudioTwin anonymous?",
+        a: (
+          <>
+            Yes. Nobody in a chat sees your email, photo or Spotify account, and there's no Spotify
+            login. Your twin only sees a name if you choose to share one, and taste chats use
+            made-up names like "Vinyl Fox". You can leave or block a chat at any time.
+          </>
+        ),
+      },
+      {
+        q: "Is it safe to chat with strangers on AudioTwin?",
+        a: (
+          <>
+            Every chat starts with a safety reminder: don't share personal details you wouldn't want
+            a stranger to have. You can block a chat or report a message from the chat menu, and
+            reports come straight to us. Leaving or blocking takes effect right away.
+          </>
+        ),
+      },
+      {
         q: "Is my Audio Twin a real person?",
         a: (
           <>
