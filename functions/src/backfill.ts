@@ -1,22 +1,14 @@
 /**
  * One-time catch-up: runs matching for taste profiles saved while the functions weren't live
- * (the server never filled in their match fields). Borrows your gcloud CLI login.
+ * (the server never filled in their match fields). Uses your gcloud application-default login
+ * (`gcloud auth application-default login`).
  *   vp pack functions/src/backfill.ts -d functions/lib && node functions/lib/backfill.mjs [--dry]
  */
-import { execSync } from "node:child_process";
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 import { handleProfileCreated } from "./matching";
 
-initializeApp({
-  projectId: "audiotwin-app",
-  credential: {
-    getAccessToken: async () => ({
-      access_token: execSync("gcloud auth print-access-token", { encoding: "utf8" }).trim(),
-      expires_in: 3000,
-    }),
-  },
-});
+initializeApp({ projectId: "audiotwin-app" });
 const db = getFirestore();
 const dry = process.argv.includes("--dry");
 
