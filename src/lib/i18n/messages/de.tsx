@@ -583,6 +583,30 @@ const de: Messages = {
         ),
       },
       {
+        q: "Kann ich Leute mit denselben Spotify Wrapped Top 5 finden?",
+        a: (
+          <>
+            Ja. Öffne <Link to="/taste">Finde Leute mit deinem Geschmack</Link> und lade deine
+            Wrapped-Screenshots mit Top-Artists und Top-Songs hoch. Wer genau dieselben 5
+            Top-Artists hat, egal in welcher Reihenfolge, wird dein <strong>Top-5-Twin</strong>, mit
+            einem Chat zu zweit. Außerdem kannst du in kleine Gruppenchats mit 3–5 Leuten kommen,
+            die deine weniger bekannten Artists teilen. Die Chats sind anonym, und neue Matches
+            kommen dazu, sobald mehr Leute ihre Top 5 eintragen.
+          </>
+        ),
+      },
+      {
+        q: "Wie ändere oder entferne ich mein Geschmacksprofil?",
+        a: (
+          <>
+            Öffne <Link to="/taste">Finde Leute mit deinem Geschmack</Link> und wähl{" "}
+            <strong>Meinen Geschmack ändern oder entfernen</strong>. Du verlässt damit den Chat mit
+            deinem Top-5-Twin und deine Gruppenchats, und deine Nachrichten dort werden gelöscht.
+            Der Chat mit deinem Twin bleibt.
+          </>
+        ),
+      },
+      {
         q: "Wie lösche ich meine Daten?",
         a: (
           <>

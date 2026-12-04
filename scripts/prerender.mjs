@@ -127,6 +127,17 @@ const faq = page({
 });
 writeFileSync(path.join(dist, "faq.html"), faq);
 
+// The sitemap's dates follow each build, so crawlers see the pages have changed.
+const sitemapPath = path.join(dist, "sitemap.xml");
+const today = new Date().toISOString().slice(0, 10);
+writeFileSync(
+  sitemapPath,
+  readFileSync(sitemapPath, "utf8").replace(
+    /<lastmod>[^<]*<\/lastmod>/g,
+    `<lastmod>${today}</lastmod>`,
+  ),
+);
+
 console.log(
   `prerender: landing ${Math.round(home.length / 1024)} KB, faq ${Math.round(faq.length / 1024)} KB (${qa.length} Q&As), font preload ${font ? "on" : "off"}`,
 );

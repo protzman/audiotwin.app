@@ -563,6 +563,28 @@ const en = {
         ),
       },
       {
+        q: "Can I find people with the same Spotify Wrapped top 5?",
+        a: (
+          <>
+            Yes. Open <Link to="/taste">Find people with your taste</Link> and add your Wrapped Top
+            artists and Top songs screenshots. Someone with the exact same top 5 artists, in any
+            order, becomes your <strong>Top-5 twin</strong>, with a one-on-one chat. You can also
+            join small group chats of 3–5 people who share your less mainstream artists. Chats are
+            anonymous, and new matches come in as more people add their top 5.
+          </>
+        ),
+      },
+      {
+        q: "How do I change or remove my taste profile?",
+        a: (
+          <>
+            Open <Link to="/taste">Find people with your taste</Link> and choose{" "}
+            <strong>Change or remove my taste</strong>. It takes you out of your Top-5 twin and
+            group chats and deletes your messages there. Your twin chat stays.
+          </>
+        ),
+      },
+      {
         q: "How do I delete my data?",
         a: (
           <>

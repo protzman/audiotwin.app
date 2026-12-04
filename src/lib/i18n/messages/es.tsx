@@ -573,6 +573,29 @@ const es: Messages = {
         ),
       },
       {
+        q: "¿Puedo encontrar gente con el mismo top 5 de Spotify Wrapped?",
+        a: (
+          <>
+            Sí. Abre <Link to="/taste">Encuentra gente con tus gustos</Link> y sube tus capturas de
+            Wrapped con tus artistas y canciones más escuchados. Quien tenga exactamente los mismos
+            5 artistas, en cualquier orden, será tu <strong>gemelo de top 5</strong>, con un chat
+            uno a uno. También puedes entrar en grupos pequeños de 3 a 5 personas que comparten tus
+            artistas menos conocidos. Los chats son anónimos y llegan nuevas coincidencias a medida
+            que más gente añade su top 5.
+          </>
+        ),
+      },
+      {
+        q: "¿Cómo cambio o elimino mi perfil de gustos?",
+        a: (
+          <>
+            Abre <Link to="/taste">Encuentra gente con tus gustos</Link> y elige{" "}
+            <strong>Cambiar o eliminar mis gustos</strong>. Sales del chat con tu gemelo de top 5 y
+            de tus grupos, y se borran tus mensajes allí. El chat con tu gemelo musical se queda.
+          </>
+        ),
+      },
+      {
         q: "¿Cómo borro mis datos?",
         a: (
           <>
