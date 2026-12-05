@@ -264,10 +264,10 @@ const en = {
     sendFailed: "Couldn't send. Try again.",
     reportIt: "Report it",
     updateLabel: "Matching update",
-    reenterTitle: "Please enter your card again.",
+    reenterTitle: "Please update your card.",
     reenterBody:
-      "We made matching simpler and more exact, so your twin can find you right away. Re-enter your card once to keep waiting for them. Use your age on Dec 2, even if you've had a birthday since.",
-    reenter: "Re-enter my card",
+      "We changed how matching works to find your twin faster, and we added taste matching: meet your Top-5 twin and people with your taste. Re-upload your Audio Twin slides once to keep your place. Your card and chats stay as they are.",
+    reenter: "Update my card",
     spellingCheckBody:
       "We don't keep your personal details, like your age or star sign, so we can't fix your card for you. Your twin can only find you if your artists are spelled exactly like theirs. If anything looks off, re-enter your card.",
     youEntered: "You entered",

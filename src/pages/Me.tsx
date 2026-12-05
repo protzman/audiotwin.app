@@ -82,11 +82,15 @@ export default function Me() {
 
   // Wait for the pair (and the twin's card once matched): otherwise the waiting screen flashes
   // for a moment before "your twin is here".
-  if (card.loading || pair.loading || twin.loading) return <Connecting />;
+  if (card.loading || pair.loading || twin.loading || twinProfile.loading) return <Connecting />;
   if (!card.data) return <Navigate to="/submit" replace />;
 
   const c = card.data;
   if (c.role === "conflict") return <Conflict uid={uid} pairKey={c.pairKey} />;
+
+  // Waiting cards from before the one-row change can't be found by new twins: these have to
+  // update once. It's the re-upload page, so the card, its place and any top 5 are kept.
+  if (!connected && needsReentry(c.createdAt) && !twinProfile.data) return <MustUpdate />;
 
   if (connected) {
     const revealed = twin.data?.revealName ? twin.data.displayName : undefined;
@@ -239,11 +243,31 @@ function Conflict({ uid, pairKey }: { uid: string; pairKey: string }) {
 }
 
 /** Matching moved to one exact row per twin pair at this time. Older waiting cards aren't found
- *  by new twins' cards, so they skip the share prompt; the lime re-upload card (a twin profile,
- *  matched by the server) is how they become findable again. Nobody is forced to re-enter. */
+ *  by new twins' cards: they must update once (MustUpdate), which saves a twin profile the
+ *  server can match. */
 const ONE_ROW_LIVE_MS = Date.parse("2026-12-02T22:18:00Z");
 const needsReentry = (createdAt?: { toMillis(): number } | null) =>
   !!createdAt && createdAt.toMillis() < ONE_ROW_LIVE_MS;
+
+/** Blocks the waiting screen for cards from before the one-row change until they're updated. */
+function MustUpdate() {
+  return (
+    <Page center>
+      <div className="w-full rounded-3xl border-2 border-lime-300 bg-card/80 p-6 shadow-[0_0_32px_-6px] shadow-lime-300/60 backdrop-blur">
+        <p className="font-mono text-sm font-semibold text-lime-300">{t.me.updateLabel}</p>
+        <h1 className="mt-3 text-3xl font-black text-balance">{t.me.reenterTitle}</h1>
+        <p className="mt-3 text-muted-foreground">{t.me.reenterBody}</p>
+        <Link
+          to="/submit?upgrade"
+          onClick={() => track("reupload_opened", { forced: true })}
+          className={cn(buttonVariants({ size: "lg" }), "mt-6 h-12 w-full rounded-full font-bold")}
+        >
+          {t.me.reenter}
+        </Link>
+      </div>
+    </Page>
+  );
+}
 
 /**
  * Cards from before server-side matching: re-adding the slides saves them to twinProfiles, where

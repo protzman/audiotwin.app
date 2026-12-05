@@ -269,10 +269,10 @@ const de: Messages = {
     sendFailed: "Senden hat nicht geklappt. Versuch es nochmal.",
     reportIt: "Melden",
     updateLabel: "Matching-Update",
-    reenterTitle: "Bitte gib deine Karte nochmal ein.",
+    reenterTitle: "Bitte aktualisiere deine Karte.",
     reenterBody:
-      "Wir haben das Matching einfacher und genauer gemacht, damit dein Twin dich sofort findet. Gib deine Karte einmal neu ein, um weiter auf ihn zu warten. Nimm dein Alter am 2. Dezember, auch wenn du seitdem Geburtstag hattest.",
-    reenter: "Karte neu eingeben",
+      "Wir haben das Matching umgebaut, damit wir deinen Twin schneller finden, und Geschmacks-Matching hinzugefügt: Triff deinen Top-5-Twin und Leute mit deinem Geschmack. Lade deine Audio-Twin-Seiten einmal neu hoch, um deinen Platz zu behalten. Deine Karte und Chats bleiben, wie sie sind.",
+    reenter: "Karte aktualisieren",
     spellingCheckBody:
       "Wir speichern keine persönlichen Daten wie dein Alter oder Sternzeichen, deshalb können wir deine Karte nicht für dich korrigieren. Dein Twin findet dich nur, wenn eure Artists genau gleich geschrieben sind. Wenn etwas nicht stimmt, gib deine Karte neu ein.",
     youEntered: "Du hast eingegeben",

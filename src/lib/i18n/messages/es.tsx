@@ -269,10 +269,10 @@ const es: Messages = {
     sendFailed: "No se pudo enviar. Inténtalo de nuevo.",
     reportIt: "Reportar",
     updateLabel: "Cambio en el emparejamiento",
-    reenterTitle: "Vuelve a introducir tu tarjeta.",
+    reenterTitle: "Actualiza tu tarjeta.",
     reenterBody:
-      "Hicimos el emparejamiento más simple y exacto para que tu twin te encuentre enseguida. Vuelve a introducir tu tarjeta una vez para seguir esperando. Usa la edad que tenías el 2 de diciembre, aunque hayas cumplido años después.",
-    reenter: "Volver a introducir mi tarjeta",
+      "Cambiamos cómo funciona el emparejamiento para encontrar a tu twin más rápido, y añadimos el emparejamiento por gustos: conoce a tu twin de top 5 y a gente con tus gustos. Vuelve a subir tus pantallas de Audio Twin una vez para mantener tu lugar. Tu tarjeta y tus chats se quedan como están.",
+    reenter: "Actualizar mi tarjeta",
     spellingCheckBody:
       "No guardamos tus datos personales, como tu edad o tu signo, así que no podemos corregir tu tarjeta por ti. Tu twin solo puede encontrarte si tus artistas están escritos exactamente igual que en su tarjeta. Si algo no está bien, vuelve a introducir tu tarjeta.",
     youEntered: "Escribiste",
