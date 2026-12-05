@@ -117,7 +117,7 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
             buffer.width,
             buffer.height,
             green ? [38, 74, 40] : [62, 43, 87],
-            [5, 7, 10],
+            [0, 0, 0],
             1,
           ),
         );
@@ -125,7 +125,7 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
         cachedStep = step;
       }
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#05070a";
+      ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, width, height);
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(buffer, 0, 0, width, height);
@@ -276,7 +276,7 @@ export default function DitherMap({ self, twin, state, className }: DitherMapPro
             const by = Math.max(8, Math.min(height - h - 8, y - h / 2));
             ctx.beginPath();
             ctx.roundRect(bx + 0.5, by + 0.5, w - 1, h - 1, (h - 1) / 2);
-            ctx.fillStyle = "rgba(5, 7, 10, 0.75)";
+            ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
             ctx.fill();
             ctx.lineWidth = 1;
             ctx.strokeStyle = accent;

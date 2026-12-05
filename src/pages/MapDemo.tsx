@@ -4,7 +4,7 @@ import DitherMap, { type DitherMapProps } from "@/components/map/DitherMap";
 export default function MapDemo() {
   const [state, setState] = useState<DitherMapProps["state"]>("idle");
   return (
-    <main className="relative isolate min-h-dvh overflow-hidden bg-[#05070a] text-white">
+    <main className="relative isolate min-h-dvh overflow-hidden bg-black text-white">
       <DitherMap
         self={{ lat: 30.27, lng: -97.74, label: "Austin" }}
         twin={{ lat: 38.72, lng: -9.14, label: "Lisbon" }}
