@@ -327,6 +327,22 @@ const es: Messages = {
     nudgeBody: "Si quieres un emparejamiento más rápido, vuelve a subir tu tarjeta una última vez.",
     nudgeCta: "Volver a subir mi tarjeta",
   },
+  profile: {
+    title: "Tu perfil",
+    twinTitle: "Match de Audio Twin",
+    updateBadge: "Actualizar",
+    twinOld:
+      "Vuelve a subirlas para un emparejamiento más rápido. Las pequeñas erratas y las ciudades cercanas siguen coincidiendo.",
+    twinSaved: "Guardadas para el emparejamiento. Actualízalas si algo no está bien.",
+    twinLocked: "Tu twin te encontró, así que son definitivas.",
+    matched: "Emparejado",
+    update: "Actualizar",
+    tasteTitle: "Match de gustos top 5",
+    tasteSaved: "Te emparejamos con tu twin de top 5 y con grupos de tus gustos.",
+    add: "Añadir",
+    change: "Cambiar",
+    startOver: "Empezar de cero",
+  },
   banner: {
     taste: "Lo pedisteis: ya llegó el match por gustos.",
     tasteMore: "Es totalmente nuevo, así que tened paciencia.",

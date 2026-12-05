@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { Link, Navigate } from "react-router";
+import { Navigate } from "react-router";
 import { toast } from "sonner";
 import Connecting from "@/components/Connecting";
 import Page from "@/components/Page";
+import BackLink from "@/components/BackLink";
 import ScreenshotUpload from "@/components/submit/ScreenshotUpload";
 import TasteFields from "@/components/taste/TasteFields";
 import { topListsReader, topListsToDraft } from "@/lib/taste/ocr";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -22,7 +23,7 @@ import { deleteTasteProfile, saveTasteProfile, useTasteProfile } from "@/lib/tas
 import { tasteInputSchema } from "@/lib/taste/schema";
 import { draftToInput, emptyDraft, type TasteDraft } from "@/lib/taste/draft";
 import { t } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
+import { limePill } from "@/lib/utils";
 
 export default function Taste() {
   const { user } = useAuth();
@@ -35,18 +36,12 @@ export default function Taste() {
 
   return (
     <Page>
-      <p className="mt-6 font-mono text-sm font-semibold text-primary">{t.taste.label}</p>
+      <BackLink label={t.profile.tasteTitle} />
       {profile.data ? (
         <Saved uid={uid} artists={profile.data.topArtists} />
       ) : (
         <NewProfile uid={uid} />
       )}
-      <Link
-        to="/me"
-        className={cn(buttonVariants({ variant: "ghost" }), "mt-4 mb-8 min-h-11 self-start")}
-      >
-        {t.taste.back}
-      </Link>
     </Page>
   );
 }
@@ -95,14 +90,16 @@ function Saved({ uid, artists }: { uid: string; artists: string[] }) {
           </li>
         ))}
       </ol>
-      <Button
-        variant="outline"
-        className="mt-5 min-h-11"
-        disabled={removing}
-        onClick={() => setConfirming(true)}
-      >
-        {removing ? t.taste.removing : t.taste.remove}
-      </Button>
+      <div className="mt-5 mb-8 flex justify-end">
+        <Button
+          variant="ghost"
+          className={limePill}
+          disabled={removing}
+          onClick={() => setConfirming(true)}
+        >
+          {removing ? t.taste.removing : t.taste.remove}
+        </Button>
+      </div>
       <Dialog open={confirming} onOpenChange={(open) => !removing && setConfirming(open)}>
         <DialogContent>
           <DialogHeader>

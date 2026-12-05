@@ -4,6 +4,7 @@ import Connecting from "@/components/Connecting";
 import { ArrowRight, Lock } from "lucide-react";
 import { toast } from "sonner";
 import Page from "@/components/Page";
+import BackLink from "@/components/BackLink";
 import ScreenshotUpload, { type ScreenshotReader } from "@/components/submit/ScreenshotUpload";
 import TasteFields from "@/components/taste/TasteFields";
 import CityPicker from "@/components/CityPicker";
@@ -271,7 +272,8 @@ export default function Submit() {
   if (step === "upload") {
     return (
       <Page>
-        <h1 className="mt-6 mb-2 text-3xl font-black">
+        {upgrade && <BackLink label={t.profile.twinTitle} />}
+        <h1 className={cn("mb-2 text-3xl font-black", upgrade ? "mt-3" : "mt-6")}>
           {upgrade ? t.onboard.upgradeTitle : t.upload.pageTitle}
         </h1>
         {upgrade && (
@@ -529,7 +531,12 @@ export default function Submit() {
         <Button size="lg" className="h-12 rounded-full font-bold" onClick={review}>
           {upgrade ? t.onboard.upgradeReview : t.submit.review}
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => setStep("upload")}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="justify-self-end"
+          onClick={() => setStep("upload")}
+        >
           {t.submit.useScreenshot}
         </Button>
       </div>
@@ -618,17 +625,19 @@ function TasteSection({
 }) {
   if (!draft)
     return (
-      <div className="mt-3 rounded-2xl border border-border p-4 text-sm">
-        <SectionTitle>{t.onboard.tasteTitle}</SectionTitle>
-        <p className="mt-1 text-muted-foreground">{t.onboard.tasteBody}</p>
+      <div className="mt-3 flex items-start justify-between gap-3 rounded-2xl border border-border bg-card/50 p-4 text-sm backdrop-blur">
+        <div>
+          <SectionTitle>{t.onboard.tasteTitle}</SectionTitle>
+          <p className="mt-1 text-muted-foreground">{t.onboard.tasteBody}</p>
+        </div>
         <Button
           type="button"
-          variant="outline"
+          variant="ghost"
           size="sm"
-          className="mt-3"
+          className="shrink-0 text-primary"
           onClick={() => setDraft(emptyDraft())}
         >
-          {t.onboard.tasteAdd}
+          {t.profile.add}
         </Button>
       </div>
     );

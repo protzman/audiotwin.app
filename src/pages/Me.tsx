@@ -25,11 +25,13 @@ import { usePair, useUserCard } from "@/lib/live";
 import TellFriends from "@/components/TellFriends";
 import { useTasteMatches } from "@/lib/taste/matches";
 import { useTwinProfile } from "@/lib/match/twinProfile";
+import { useTasteProfile } from "@/lib/taste/profile";
+import ProfileSection from "@/components/ProfileSection";
 import { useUnreadRooms } from "@/lib/chat-read";
 import UnreadDot from "@/components/UnreadDot";
 import { tasteRoom } from "@/lib/chat";
 import { t } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
+import { cn, limePill } from "@/lib/utils";
 
 export default function Me() {
   const { user } = useAuth();
@@ -41,7 +43,7 @@ export default function Me() {
   const taste = useTasteMatches(card.data ? uid : null);
   const hasTasteMatch = !!taste.one || taste.groups.length > 0;
   const twinProfile = useTwinProfile(card.data ? uid : null);
-  const needsReupload = !twinProfile.loading && !twinProfile.data;
+  const tasteProfile = useTasteProfile(card.data ? uid : null);
 
   const pairKey = card.data?.pairKey;
   const twinUid = pair.data
@@ -82,7 +84,8 @@ export default function Me() {
 
   // Wait for the pair (and the twin's card once matched): otherwise the waiting screen flashes
   // for a moment before "your twin is here".
-  if (card.loading || pair.loading || twin.loading || twinProfile.loading) return <Connecting />;
+  if (card.loading || pair.loading || twin.loading || twinProfile.loading || tasteProfile.loading)
+    return <Connecting />;
   if (!card.data) return <Navigate to="/submit" replace />;
 
   const c = card.data;
@@ -91,6 +94,27 @@ export default function Me() {
   // Waiting cards from before the one-row change can't be found by new twins: these have to
   // update once. It's the re-upload page, so the card, its place and any top 5 are kept.
   if (!connected && needsReentry(c.createdAt) && !twinProfile.data) return <MustUpdate />;
+
+  const profile = (footer?: React.ReactNode) => (
+    <ProfileSection
+      twin={
+        twinProfile.data ??
+        (pair.data
+          ? {
+              artistA: pair.data.artistA,
+              artistB: pair.data.artistB,
+              listeningDecade: pair.data.listeningDecade,
+              selfCity: c.selfGeo,
+              twinCity: c.twinGeo,
+            }
+          : null)
+      }
+      upgraded={!!twinProfile.data}
+      matched={connected}
+      topArtists={tasteProfile.data?.topArtists ?? null}
+      footer={footer}
+    />
+  );
 
   if (connected) {
     const revealed = twin.data?.revealName ? twin.data.displayName : undefined;
@@ -118,8 +142,10 @@ export default function Me() {
             />
           )}
         </section>
-        {!taste.loading && !taste.profile && <TasteLink />}
-        <NameSettings uid={uid} card={c} />
+        <div className="grid gap-4">
+          {profile()}
+          <NameSettings uid={uid} card={c} />
+        </div>
       </Page>
     );
   }
@@ -155,48 +181,18 @@ export default function Me() {
       </section>
 
       <div className="grid gap-4">
-        {needsReupload && <Reupload />}
-        {/* Re-uploading also offers the top 5, so one card is enough. */}
-        {!needsReupload && !taste.loading && !taste.profile && <TasteLink />}
+        {profile(<StartOverLink />)}
         <NameSettings uid={uid} card={c} />
-        <StartOver />
         <TipLink variant="card" />
       </div>
     </Page>
   );
 }
 
-/** Highlighted until the user saves a taste profile (then it's hidden). */
-function TasteLink() {
-  return (
-    <Link
-      to="/taste"
-      className="mb-4 block rounded-2xl border border-primary bg-card/70 p-4 text-sm shadow-[0_0_24px_-6px] shadow-primary/60 backdrop-blur focus-visible:outline-2 focus-visible:outline-primary"
-    >
-      <span className="flex items-center gap-2 font-semibold">
-        <Badge className="rounded-full">
-          <Sparkles /> {t.taste.badge}
-        </Badge>
-        {t.taste.entry}
-      </span>
-      <span className="mt-1 block text-muted-foreground">{t.taste.entryBody}</span>
-      <span className="mt-3 inline-flex h-8 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground">
-        {t.taste.entryCta}
-      </span>
-    </Link>
-  );
-}
-
 /** Shown once there is at least one match to open. */
 function ChatsLink({ unread }: { unread: boolean }) {
   return (
-    <Link
-      to="/chat"
-      className={cn(
-        buttonVariants({ variant: "outline", size: "lg" }),
-        "mt-3 h-12 w-full rounded-full font-bold",
-      )}
-    >
+    <Link to="/chat" className={cn(limePill, "mt-3 flex w-full")}>
       <MessageCircle />
       {t.inbox.title}
       {unread && <UnreadDot />}
@@ -269,27 +265,6 @@ function MustUpdate() {
   );
 }
 
-/**
- * Cards from before server-side matching: re-adding the slides saves them to twinProfiles, where
- * the server matches with typo, age and city tolerance (and then drops the card's old age hashes).
- */
-function Reupload() {
-  return (
-    <div className="rounded-2xl border-2 border-lime-300 bg-card/70 p-4 text-sm shadow-[0_0_24px_-6px] shadow-lime-300/60 backdrop-blur">
-      <p className="font-mono text-xs font-semibold text-lime-300">{t.me.updateLabel}</p>
-      <p className="mt-1 font-semibold">{t.onboard.nudgeTitle}</p>
-      <p className="mt-1 text-muted-foreground">{t.onboard.nudgeBody}</p>
-      <Link
-        to="/submit?upgrade"
-        onClick={() => track("reupload_opened")}
-        className={cn(buttonVariants({ size: "sm" }), "mt-3")}
-      >
-        {t.onboard.nudgeCta}
-      </Link>
-    </div>
-  );
-}
-
 /** Delete my waiting card so I can enter it again (typo fixes, or moving to the new match key). */
 function StartOver() {
   const [open, setOpen] = useState(false);
@@ -298,10 +273,29 @@ function StartOver() {
       <div className="rounded-2xl border border-border bg-card/70 p-4 text-sm backdrop-blur">
         <p className="font-semibold">{t.me.mistakeTitle}</p>
         <p className="mt-1 text-muted-foreground">{t.me.mistakeBody}</p>
-        <Button variant="outline" size="sm" className="mt-3" onClick={() => setOpen(true)}>
-          {t.me.startOver}
-        </Button>
+        <div className="mt-2 flex justify-end">
+          <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
+            {t.me.startOver}
+          </Button>
+        </div>
       </div>
+      <StartOverDialog open={open} onOpenChange={setOpen} />
+    </>
+  );
+}
+
+/** A quiet way out for a fresh card; updating the slides is the usual fix now. */
+function StartOverLink() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button
+        variant="ghost"
+        className={cn(limePill, "justify-self-end")}
+        onClick={() => setOpen(true)}
+      >
+        {t.profile.startOver}
+      </Button>
       <StartOverDialog open={open} onOpenChange={setOpen} />
     </>
   );
@@ -352,10 +346,7 @@ function StartOverDialog({
 /** On the matched screen: the twin is the headline, taste chats a second, quieter line. */
 function TasteMatchesNote({ count, unread }: { count: number; unread: boolean }) {
   return (
-    <Link
-      to="/chat"
-      className="mt-3 flex items-center justify-center gap-2 rounded-full border border-primary/40 px-4 py-3 text-sm font-semibold hover:border-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary"
-    >
+    <Link to="/chat" className={cn(limePill, "mt-3 flex")}>
       <Sparkles className="size-4 text-primary" aria-hidden="true" />
       {t.me.tasteMatches(count)}
       {unread && <UnreadDot />}

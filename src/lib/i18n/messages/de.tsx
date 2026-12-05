@@ -328,6 +328,22 @@ const de: Messages = {
     nudgeBody: "Wenn du schneller ein Match willst, lade deine Karte noch ein letztes Mal hoch.",
     nudgeCta: "Karte neu hochladen",
   },
+  profile: {
+    title: "Dein Profil",
+    twinTitle: "Audio-Twin-Match",
+    updateBadge: "Update",
+    twinOld:
+      "Lade sie neu hoch für schnelleres Matching. Kleine Tippfehler und Städte in der Nähe passen trotzdem.",
+    twinSaved: "Fürs Matching gespeichert. Aktualisiere sie, wenn etwas nicht stimmt.",
+    twinLocked: "Dein Twin hat dich gefunden, deshalb sind sie final.",
+    matched: "Gematcht",
+    update: "Aktualisieren",
+    tasteTitle: "Top-5-Geschmacks-Match",
+    tasteSaved: "Wir matchen dich mit deinem Top-5-Twin und Geschmacksgruppen.",
+    add: "Hinzufügen",
+    change: "Ändern",
+    startOver: "Ganz von vorn anfangen",
+  },
   banner: {
     taste: "Ihr wolltet es: Geschmacks-Matching ist da.",
     tasteMore: "Es ist ganz neu, also habt etwas Geduld mit uns.",
