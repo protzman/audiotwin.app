@@ -30,6 +30,7 @@ import ProfileSection from "@/components/ProfileSection";
 import { useUnreadRooms } from "@/lib/chat-read";
 import UnreadDot from "@/components/UnreadDot";
 import { tasteRoom } from "@/lib/chat";
+import { WithArrows } from "@/components/Arrows";
 import { t } from "@/lib/i18n";
 import { cn, limePill } from "@/lib/utils";
 
@@ -122,7 +123,7 @@ export default function Me() {
       <Page map={{ state: "connected", self: c.selfGeo, twin: c.twinGeo }}>
         <section className="flex min-h-[55dvh] flex-col justify-end pb-6">
           <p className="font-mono text-sm font-semibold text-primary">
-            {t.me.match(c.selfGeo.name, c.twinGeo.name)}
+            <WithArrows text={t.me.match(c.selfGeo.name, c.twinGeo.name)} />
           </p>
           <h1 className="mt-3 text-4xl leading-tight font-black text-balance">
             {revealed ? t.me.namedHere(revealed) : t.me.twinHere(c.twinGeo.name)}

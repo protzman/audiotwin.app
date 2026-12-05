@@ -22,6 +22,7 @@ import { TIP_URL } from "@/lib/tip";
 import { Composer } from "./Composer";
 import { markRead } from "@/lib/chat-read";
 import { MessageList } from "./MessageList";
+import { WithArrows } from "@/components/Arrows";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -160,7 +161,11 @@ function Room({
         {headerStart}
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-base font-semibold">{twinName}</h1>
-          {subtitle && <p className="truncate text-sm text-lime-300">{subtitle}</p>}
+          {subtitle && (
+            <p className="truncate text-sm text-lime-300">
+              <WithArrows text={subtitle} />
+            </p>
+          )}
         </div>
         {headerActions}
         <Button
@@ -224,10 +229,11 @@ function Room({
             {t.chat.icebreakers.map((text) => (
               <Button
                 key={text}
-                variant="outline"
+                variant="secondary"
                 disabled={disabled}
                 onClick={() => setDraft(text)}
-                className="h-auto min-h-12 rounded-xl border-lime-300/20 px-4 py-3 whitespace-normal text-lime-200 hover:bg-lime-300/10 hover:text-lime-100"
+                // Plain shadcn secondary; only wraps long suggestions onto a second line.
+                className="h-auto min-h-10 py-2 whitespace-normal"
               >
                 {text}
               </Button>
@@ -246,7 +252,7 @@ function Room({
           if (!open && !busy) setDialog(null);
         }}
       >
-        <DialogContent className="border border-zinc-700 bg-zinc-950 text-zinc-100">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>
               {dialog === "menu"

@@ -9,6 +9,7 @@ import { db } from "@/lib/db";
 import { PREVIEW, previewUpdate } from "@/lib/preview";
 import type { UserDoc } from "@/lib/match/types";
 import { t } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 /** The name lives on this device until it's revealed; only then is it written to the card. */
 export const NAME_KEY = "audiotwin-name";
@@ -24,7 +25,16 @@ async function save(uid: string, patch: Patch) {
 const clean = (v: string) => v.trim().slice(0, 40);
 
 /** Display name (autosaves) + "show it to my twin" toggle. The only part of a card that can change. */
-export default function NameSettings({ uid, card }: { uid: string; card: UserDoc }) {
+export default function NameSettings({
+  uid,
+  card,
+  bare,
+}: {
+  uid: string;
+  card: UserDoc;
+  /** Inside a dialog: no card of its own (the dialog is already the frosted surface). */
+  bare?: boolean;
+}) {
   const [name, setName] = useState(card.displayName || localStorage.getItem(NAME_KEY) || "");
   const [saved, setSaved] = useState(false);
   const lastSaved = useRef(clean(name));
@@ -54,7 +64,12 @@ export default function NameSettings({ uid, card }: { uid: string; card: UserDoc
     );
 
   return (
-    <div className="grid gap-3 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur">
+    <div
+      className={cn(
+        "grid gap-3",
+        !bare && "rounded-2xl border border-border bg-card/70 p-4 backdrop-blur",
+      )}
+    >
       <div className="flex items-center justify-between gap-4">
         <Label htmlFor="reveal">{t.name.show}</Label>
         <Switch id="reveal" checked={card.revealName} onCheckedChange={toggle} />

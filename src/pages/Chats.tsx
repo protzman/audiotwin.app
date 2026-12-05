@@ -15,6 +15,7 @@ import { buildChatSlots, type ChatSlot } from "@/lib/chat-slots";
 import { pairRoom, tasteRoom } from "@/lib/chat";
 import { useTasteMatches } from "@/lib/taste/matches";
 import { usePair, useUserCard } from "@/lib/live";
+import { WithArrows } from "@/components/Arrows";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import "./chats.css";
@@ -188,7 +189,13 @@ export default function Chats() {
                     : t.inbox.emptyTitle}
                 </h2>
                 <p className="max-w-xs text-sm text-muted-foreground">
-                  {chatId ? (loading || failed ? null : selected?.subtitle) : t.inbox.emptyBody}
+                  {chatId ? (
+                    loading || failed ? null : (
+                      <WithArrows text={selected?.subtitle} />
+                    )
+                  ) : (
+                    t.inbox.emptyBody
+                  )}
                 </p>
               </div>
             </>
@@ -200,7 +207,7 @@ export default function Chats() {
           <DialogHeader>
             <DialogTitle>{t.inbox.settings}</DialogTitle>
           </DialogHeader>
-          {card.data && <NameSettings uid={uid} card={card.data} />}
+          {card.data && <NameSettings uid={uid} card={card.data} bare />}
           <TipLink variant="card" />
         </DialogContent>
       </Dialog>
@@ -249,7 +256,9 @@ function SlotRow({
           {slot.title}
           {unread && <UnreadDot />}
         </span>
-        <span className="mt-1 block text-sm text-muted-foreground">{slot.subtitle}</span>
+        <span className="mt-1 block text-sm text-muted-foreground">
+          <WithArrows text={slot.subtitle} />
+        </span>
       </span>
       {slot.state === "active" && (
         <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />

@@ -8,6 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { track } from "@/lib/analytics";
 import type { City } from "@/lib/match/schema";
+import { CityArrow } from "@/components/Arrows";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -101,7 +102,9 @@ export default function ProfileSection({
                   {t.submit.decade(twin.listeningDecade)}
                 </Badge>
                 <Badge variant="outline" className="rounded-full">
-                  {twin.selfCity.name} ⟷ {twin.twinCity.name}
+                  {twin.selfCity.name}
+                  <CityArrow />
+                  {twin.twinCity.name}
                 </Badge>
               </BadgeRow>
             </CardContent>
