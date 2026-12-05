@@ -120,8 +120,6 @@ export default function Me() {
     );
   }
 
-  if (needsReentry(c.createdAt)) return <Reenter />;
-
   return (
     <Page map={{ state: "waiting", self: c.selfGeo, twin: c.twinGeo }}>
       <section className="flex min-h-[55dvh] flex-col justify-end pb-6">
@@ -240,31 +238,12 @@ function Conflict({ uid, pairKey }: { uid: string; pairKey: string }) {
   );
 }
 
-/** Matching moved to one exact row per twin pair (no age or old-format variations) at this
- *  time. Waiting cards from before it must be entered again so new twins land on the same row. */
+/** Matching moved to one exact row per twin pair at this time. Older waiting cards aren't found
+ *  by new twins' cards, so they skip the share prompt; the lime re-upload card (a twin profile,
+ *  matched by the server) is how they become findable again. Nobody is forced to re-enter. */
 const ONE_ROW_LIVE_MS = Date.parse("2026-12-02T22:18:00Z");
 const needsReentry = (createdAt?: { toMillis(): number } | null) =>
   !!createdAt && createdAt.toMillis() < ONE_ROW_LIVE_MS;
-
-/** Blocks the waiting screen for older cards until they're entered again. */
-function Reenter() {
-  const [open, setOpen] = useState(false);
-  return (
-    <Page center>
-      <p className="font-mono text-sm font-semibold text-primary">{t.me.updateLabel}</p>
-      <h1 className="mt-3 text-3xl font-black text-balance">{t.me.reenterTitle}</h1>
-      <p className="mt-3 text-muted-foreground">{t.me.reenterBody}</p>
-      <Button
-        size="lg"
-        className="mt-6 h-12 w-full rounded-full font-bold"
-        onClick={() => setOpen(true)}
-      >
-        {t.me.reenter}
-      </Button>
-      <StartOverDialog open={open} onOpenChange={setOpen} />
-    </Page>
-  );
-}
 
 /**
  * Cards from before server-side matching: re-adding the slides saves them to twinProfiles, where

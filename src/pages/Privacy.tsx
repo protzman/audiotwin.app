@@ -50,7 +50,7 @@ export default function Privacy() {
       </nav>
       <h2 id="controller">Who we are</h2>
       <p>
-        The data controller is AudioTwin (audiotwin.app), operated by [OPERATOR NAME]. Contact us at{" "}
+        The data controller is AudioTwin (audiotwin.app). Contact us at{" "}
         <a href="mailto:privacy@audiotwin.app">privacy@audiotwin.app</a> about your personal data or
         this notice.
       </p>
