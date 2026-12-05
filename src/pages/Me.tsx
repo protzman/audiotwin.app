@@ -24,6 +24,7 @@ import { track } from "@/lib/analytics";
 import { usePair, useUserCard } from "@/lib/live";
 import TellFriends from "@/components/TellFriends";
 import { useTasteMatches } from "@/lib/taste/matches";
+import { useTwinProfile } from "@/lib/match/twinProfile";
 import { useUnreadRooms } from "@/lib/chat-read";
 import UnreadDot from "@/components/UnreadDot";
 import { tasteRoom } from "@/lib/chat";
@@ -39,6 +40,8 @@ export default function Me() {
   // Taste matching is for anyone with a card, "conflict" cards included (same rule as /chat).
   const taste = useTasteMatches(card.data ? uid : null);
   const hasTasteMatch = !!taste.one || taste.groups.length > 0;
+  const twinProfile = useTwinProfile(card.data ? uid : null);
+  const needsReupload = !twinProfile.loading && !twinProfile.data;
 
   const pairKey = card.data?.pairKey;
   const twinUid = pair.data
@@ -150,14 +153,9 @@ export default function Me() {
       </section>
 
       <div className="grid gap-4">
-        {!taste.loading && !taste.profile && <TasteLink />}
-        {pair.data && predatesSpellingFix(c.createdAt) && (
-          <SpellingCheck
-            pairKey={c.pairKey}
-            artistA={pair.data.artistA}
-            artistB={pair.data.artistB}
-          />
-        )}
+        {needsReupload && <Reupload />}
+        {/* Re-uploading also offers the top 5, so one card is enough. */}
+        {!needsReupload && !taste.loading && !taste.profile && <TasteLink />}
         <NameSettings uid={uid} card={c} />
         <StartOver />
         <TipLink variant="card" />
@@ -268,52 +266,23 @@ function Reenter() {
   );
 }
 
-/** v6.1 (artist names compared without spaces) went live at this time. Older waiting cards get a
- *  spelling check: re-entering is optional, since the old key is still joined. */
-const SPELLING_FIX_MS = Date.parse("2026-12-03T05:09:00Z");
-const predatesSpellingFix = (createdAt?: { toMillis(): number } | null) =>
-  !!createdAt && createdAt.toMillis() < SPELLING_FIX_MS;
-
-/** Shows the artists as entered, so a typo is easy to spot, with a way to re-enter. */
-function SpellingCheck({
-  pairKey,
-  artistA,
-  artistB,
-}: {
-  pairKey: string;
-  artistA: string;
-  artistB: string;
-}) {
-  const dismissKey = `audiotwin-spelling-ok:${pairKey}`;
-  const [dismissed, setDismissed] = useState(() => localStorage.getItem(dismissKey) === "1");
-  const [open, setOpen] = useState(false);
-  if (dismissed) return null;
+/**
+ * Cards from before server-side matching: re-adding the slides saves them to twinProfiles, where
+ * the server matches with typo, age and city tolerance (and then drops the card's old age hashes).
+ */
+function Reupload() {
   return (
-    <div className="rounded-2xl border border-primary/50 bg-card/70 p-4 text-sm backdrop-blur">
-      <p className="font-mono text-xs font-semibold text-primary">{t.me.updateLabel}</p>
-      <p className="mt-1 font-semibold">{t.submit.spellingTitle}</p>
-      <p className="mt-2 text-muted-foreground">{t.me.youEntered}</p>
-      <p className="text-base font-bold">
-        {artistA} → {artistB}
-      </p>
-      <p className="mt-2 text-muted-foreground">{t.me.spellingCheckBody}</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button size="sm" onClick={() => setOpen(true)}>
-          {t.me.reenter}
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            localStorage.setItem(dismissKey, "1");
-            setDismissed(true);
-            track("spelling_ok");
-          }}
-        >
-          {t.me.spellingLooksRight}
-        </Button>
-      </div>
-      <StartOverDialog open={open} onOpenChange={setOpen} />
+    <div className="rounded-2xl border-2 border-lime-300 bg-card/70 p-4 text-sm shadow-[0_0_24px_-6px] shadow-lime-300/60 backdrop-blur">
+      <p className="font-mono text-xs font-semibold text-lime-300">{t.me.updateLabel}</p>
+      <p className="mt-1 font-semibold">{t.onboard.nudgeTitle}</p>
+      <p className="mt-1 text-muted-foreground">{t.onboard.nudgeBody}</p>
+      <Link
+        to="/submit?upgrade"
+        onClick={() => track("reupload_opened")}
+        className={cn(buttonVariants({ size: "sm" }), "mt-3")}
+      >
+        {t.onboard.nudgeCta}
+      </Link>
     </div>
   );
 }

@@ -133,20 +133,20 @@ const es: Messages = {
     cta: "¿Eres tú? Encuentra a tu twin en",
   },
   upload: {
-    pageTitle: "Tu pantalla de Audio Twin",
-    title: "Sube tus capturas de Audio Twin",
+    pageTitle: "Tus pantallas de Wrapped",
+    title: "Sube tus capturas de Wrapped",
     slide1: "La pantalla de tu Audio Twin (su ciudad, edad y signo)",
     slide2: "La pantalla de cómo están conectados (los dos artistas)",
     languages:
       "Las capturas pueden estar en español, inglés o alemán. También puedes tocar «Escribirlo a mano» abajo.",
-    chooseLabel: "Elegir capturas de Audio Twin",
+    chooseLabel: "Elegir capturas de Wrapped",
     tap: "Toca para subir capturas",
     tapAgain: "Elegir otras capturas",
     reading: (n: number, pct: number) =>
       `Leyendo ${n} ${n > 1 ? "capturas" : "captura"} en tu dispositivo… ${pct}%`,
     readingLabel: "Leyendo capturas",
     firstTime: "La primera vez tarda un poco más mientras se descarga el lector.",
-    notImages: "Elige capturas de tus pantallas de Audio Twin.",
+    notImages: "Elige capturas de tus pantallas de Wrapped.",
     unreadable:
       "No pudimos leer esa captura. Escribe los datos a mano. El emparejamiento funciona igual.",
     failed: "No pudimos leer estas imágenes. Inténtalo de nuevo o escríbelo a mano.",
@@ -184,7 +184,7 @@ const es: Messages = {
     theirSign: "Su signo",
     aboutYou: "Sobre ti",
     ageHint:
-      "Usa la edad que tenías el 2 de diciembre, aunque hayas cumplido años después. Nunca se guarda.",
+      "Usa la edad que tenías el 2 de diciembre, aunque hayas cumplido años después. Solo nuestro servidor de emparejamiento puede leerla.",
     yourAge: "Tu edad el 2 de dic.",
     yourSign: "Tu signo",
     spotifyBirthdayHint:
@@ -299,6 +299,33 @@ const es: Messages = {
     saved: "Guardado",
     saveFailed: "No se pudo guardar tu nombre. Revisa tu conexión.",
     toggleFailed: "No se pudo guardar. Inténtalo de nuevo.",
+  },
+  onboard: {
+    slide3: "«Mis artistas top» (opcional, para el emparejamiento por gustos)",
+    slide4: "«Tus canciones top» (opcional)",
+    tasteTitle: "Tu top 5",
+    tasteBody:
+      "Opcional. Añade tus artistas y canciones top para conocer también a tu twin de top 5 y a grupos con tus gustos.",
+    tasteAdd: "Añadir mi top 5 ahora",
+    addLater: "Más tarde",
+    stored:
+      "Guardamos los datos de arriba para que nuestro servidor de emparejamiento encuentre a tu twin, aunque alguno de los dos haya cometido una pequeña errata. Solo el servidor puede leerlos, y puedes borrarlos cuando quieras. Tus capturas nunca salen de tu dispositivo.",
+    upgradeTitle: "Vuelve a subir tu tarjeta",
+    upgradeBody:
+      "Añade otra vez tus dos pantallas de Audio Twin. Tu tarjeta y tu lugar se quedan como están, y el emparejamiento se vuelve más flexible: una pequeña errata o una ciudad cercana siguen coincidiendo.",
+    upgradeTasteBody:
+      "Si quieres, añade también tus artistas y canciones top para conseguir emparejamientos por gustos.",
+    upgradeReview: "Revisar y guardar",
+    upgradeLockTitle: "¿Guardar tus pantallas?",
+    upgradeLockBody:
+      "Comprueba que todo coincide con tu pantalla. Puedes volver a subirlas más tarde.",
+    upgradeSave: "Guardar",
+    upgradeSaving: "Guardando…",
+    upgradeSaved: "Guardado. Estamos buscando a tu twin.",
+    upgradeFailed: "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.",
+    nudgeTitle: "Hicimos algunos cambios.",
+    nudgeBody: "Si quieres un emparejamiento más rápido, vuelve a subir tu tarjeta una última vez.",
+    nudgeCta: "Volver a subir mi tarjeta",
   },
   banner: {
     taste: "Lo pedisteis: ya llegó el match por gustos.",
@@ -518,10 +545,14 @@ const es: Messages = {
           <>
             <p>Todo tiene que coincidir entre tu tarjeta y la de tu twin:</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>Los dos artistas entre los que «saltan» (en cualquier orden)</li>
+              <li>
+                Los dos artistas entre los que «saltan» (en cualquier orden; una pequeña errata en
+                uno de ellos no importa)
+              </li>
               <li>Su edad musical (la década)</li>
-              <li>Tu edad y tu signo, y los de tu twin</li>
-              <li>Sus países, y sus ciudades a menos de unos 100 km</li>
+              <li>Tu signo y el de tu twin</li>
+              <li>Tu edad y la de tu twin, con un año de margen</li>
+              <li>Sus ciudades, a menos de unos 100 km</li>
             </ul>
             <p className="mt-2">
               Tu pantalla describe a tu twin y la suya te describe a ti, así que cada uno introduce
@@ -545,13 +576,13 @@ const es: Messages = {
         q: "¿Se guardan mi edad y mi signo?",
         a: (
           <>
-            No. Tu móvil mezcla tus datos en un <em>código de emparejamiento</em>, una cadena larga
-            y revuelta, antes de enviar nada. El código no contiene tu edad ni tu signo de forma
-            legible, y solo tú y tu twin pueden verlo. El móvil de tu twin genera el mismo código
-            desde su lado, y así detectamos la coincidencia. Tus artistas, edad musical, género y
-            ciudades se guardan con tu tarjeta; otras personas no pueden verlos, solo tu twin
-            emparejado. Consulta la <Link to="/privacy">política de privacidad</Link> (en inglés)
-            para más detalles.
+            Sí, para las tarjetas añadidas o subidas de nuevo desde el 4 de diciembre de 2026: los
+            artistas, la edad musical, el género, las edades, los signos y las ciudades de tus
+            pantallas se guardan para que nuestro servidor de emparejamiento encuentre a tu twin,
+            aunque haya una pequeña errata. Solo el servidor puede leerlos. Tu twin nunca ve tu edad
+            ni tu signo, nadie puede buscar nada, y puedes borrarlo todo cuando quieras con{" "}
+            <strong>Borrar mis datos</strong>. Tus capturas nunca salen de tu dispositivo. Consulta
+            la <Link to="/privacy">política de privacidad</Link> (en inglés) para más detalles.
           </>
         ),
       },

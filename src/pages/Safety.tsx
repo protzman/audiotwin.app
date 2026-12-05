@@ -39,7 +39,7 @@ const OURS: { title: string; body: string }[] = [
   },
   {
     title: "Your screenshots never leave your device",
-    body: "AudioTwin reads your Wrapped screenshots on your phone or computer. The images are never uploaded; only the details you confirm are saved.",
+    body: "AudioTwin reads your Wrapped screenshots on your phone or computer. The images are never uploaded; only the details you confirm are saved, readable only by our matching server.",
   },
   {
     title: "Sign in through Google's own window",

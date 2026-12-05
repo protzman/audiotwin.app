@@ -98,6 +98,9 @@ vi.mock("firebase/firestore", async () => {
 });
 
 const { submitCard } = await import("./submit");
+const { matchesOldPair } = await import("./server");
+type OldPair = import("./server").OldPair;
+type TwinProfile = import("./server").TwinProfile;
 
 const fallsChurch: City = { id: 4758390, name: "Falls Church", cc: "US", lat: 38.88, lng: -77.17 };
 const washington: City = { id: 4140963, name: "Washington", cc: "US", lat: 38.9, lng: -77.04 };
@@ -338,5 +341,46 @@ describe("submitCard", () => {
   it("rejects invalid input before touching the database", async () => {
     await expect(submitCard(db, "me", { ...me, listeningDecade: 25 })).rejects.toThrow();
     expect(store.size).toBe(0);
+  });
+});
+
+describe("matchesOldPair (a new profile against a card submitCard made)", () => {
+  beforeEach(() => store.clear());
+
+  const oldPair = async (input: typeof me) => {
+    const r = await submitCard(db, "old", input);
+    return { id: r.pairKey, ...store.get(`pairs/${r.pairKey}`) } as unknown as OldPair;
+  };
+  const asProfile = (c: typeof twin): TwinProfile => ({ ...c, selfStarSign: c.selfStarSign });
+
+  it("finds my twin's old card from my side", async () => {
+    expect(await matchesOldPair(asProfile(twin), await oldPair(me))).toBe(true);
+  });
+
+  it("allows ages within one year, like the rules", async () => {
+    const pair = await oldPair(me);
+    expect(await matchesOldPair({ ...asProfile(twin), selfAge: 31 }, pair)).toBe(true);
+    expect(await matchesOldPair({ ...asProfile(twin), selfAge: 32 }, pair)).toBe(false);
+    expect(await matchesOldPair({ ...asProfile(twin), twinAge: 28 }, pair)).toBe(false);
+  });
+
+  it("forgives a typo in one artist on either side", async () => {
+    const pair = await oldPair({ ...me, artistA: "The Weekend" });
+    expect(await matchesOldPair(asProfile(twin), pair)).toBe(true);
+  });
+
+  it("needs mirrored star signs", async () => {
+    const pair = await oldPair({ ...me, twinStarSign: "virgo" as "leo" });
+    expect(await matchesOldPair(asProfile(twin), pair)).toBe(false);
+  });
+
+  it("needs nearby cities", async () => {
+    const pair = await oldPair(me);
+    expect(await matchesOldPair({ ...asProfile(twin), selfCity: seattle }, pair)).toBe(false);
+  });
+
+  it("ignores cards without age hashes", async () => {
+    const pair = await oldPair(me);
+    expect(await matchesOldPair(asProfile(twin), { ...pair, aSelfAgeH: undefined })).toBe(false);
   });
 });

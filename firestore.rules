@@ -1,6 +1,8 @@
 rules_version = '2';
 
-// AudioTwin security rules. There is no backend: these rules ARE the matching engine.
+// AudioTwin security rules. The old hashed cards are matched by these rules on the client's
+// writes; twin profiles and taste profiles are matched by Cloud Functions (functions/src), which
+// also join pairs and drop old age hashes server-side (the admin SDK bypasses these rules).
 // Invariants:
 //  - Each account creates exactly one users/{uid} card, in the same batch as creating or
 //    joining its pair (or as a "conflict" card). Cards are never edited (except name/reveal); they can only be deleted outright ("Delete my data").
@@ -273,6 +275,43 @@ service cloud.firestore {
       // Taste matching is for people with a twin card (also "conflict" cards).
       allow create: if signedIn() && userId == me() && validProfile() && exists(userPath(me()));
       allow update: if false;
+      allow delete: if signedIn() && userId == me();
+    }
+
+    // ---------- twinProfiles/{uid}: Audio Twin slide values for server-side matching ----------
+    // Plain values, read only by the owner and the matching function (admin SDK). Nobody can list.
+    // The client writes the whole document (create or full overwrite); artistKeys, processedAt
+    // and matchedAt are server fields, so hasOnly keeps clients from setting them.
+    // Keep in step with cardInputSchema (src/lib/match/schema.ts).
+    match /twinProfiles/{userId} {
+      function validSign(s) {
+        return s in ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio',
+                     'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+      }
+      function validAge(n) { return n is int && n >= 1 && n <= 120; }
+      function strictAge(cc) {
+        return cc in ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU',
+                      'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO',
+                      'SK', 'SI', 'ES', 'SE', 'GB', 'CH'];
+      }
+      function validTwinProfile() {
+        let d = request.resource.data;
+        let keys = ['artistA', 'artistB', 'listeningDecade', 'topGenre', 'selfAge', 'selfStarSign',
+                    'selfCity', 'twinAge', 'twinStarSign', 'twinCity', 'createdAt'];
+        return d.keys().hasAll(keys) && d.keys().hasOnly(keys)
+          && validText(d.artistA, 120) && validText(d.artistB, 120)
+          && d.listeningDecade is int && d.listeningDecade in [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+          && d.topGenre is string && d.topGenre.size() <= 80
+          && validAge(d.selfAge) && validAge(d.twinAge)
+          && validSign(d.selfStarSign) && validSign(d.twinStarSign)
+          && validGeo(d.selfCity) && validGeo(d.twinCity)
+          && d.selfAge >= (strictAge(d.selfCity.cc) ? 16 : 13)
+          && d.createdAt == request.time;
+      }
+      allow get: if signedIn() && userId == me();
+      allow list: if false;
+      allow create, update: if signedIn() && userId == me() && validTwinProfile()
+        && exists(userPath(me()));
       allow delete: if signedIn() && userId == me();
     }
 

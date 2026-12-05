@@ -57,9 +57,19 @@ export default function Privacy() {
       <h2 id="collection">What we collect</h2>
       <ul>
         <li>
-          Your account's user record contains an opaque pair id derived from a SHA-256 hash, your
-          own city and your twin's city (name, country code, rounded latitude and longitude), an
-          optional display name and whether you choose to reveal it, and timestamps.
+          Your account's user record contains a pair id, your own city and your twin's city (name,
+          country code, rounded latitude and longitude), an optional display name and whether you
+          choose to reveal it, and timestamps. Cards created before December 4, 2026 may also hold
+          one-way hashes of ages (see below); these are deleted when you re-upload your slides.
+        </li>
+        <li>
+          Your twin profile, for cards added or re-uploaded from December 4, 2026: the two artists,
+          listening-age decade, top genre, your age, star sign and city, and your twin's age, star
+          sign and city, as you confirm them from your Audio Twin slides, plus your user id and
+          timestamps. Only our matching server reads it, to find your twin (it tolerates a small
+          artist typo, an age off by one year, and cities within about 100 km). Your twin and other
+          users never see it, and nobody can browse it. You can replace it by re-uploading, and
+          &ldquo;Start over&rdquo; and &ldquo;Delete my data&rdquo; remove it.
         </li>
         <li>
           A pair record contains the two user ids, both cities, shared Wrapped facts (two artist
@@ -125,9 +135,10 @@ export default function Privacy() {
       <h2 id="excluded">What we don't collect</h2>
       <p>
         Screenshots never leave your device: OCR runs on your device and the image files are never
-        uploaded. Ages and star signs only feed the matching hash and are not stored as values; a
-        listening-age decade is stored as a shared Wrapped fact. We do not access your Spotify
-        account or ask for Spotify credentials.
+        uploaded. We do not access your Spotify account or ask for Spotify credentials. For cards
+        created before December 4, 2026 that have not been re-uploaded, ages and star signs were
+        only used to compute one-way hashes on your device and are not stored as values; we do not
+        try to reverse those hashes.
       </p>
       <h2 id="purposes">Purposes and legal bases</h2>
       <ul>
@@ -214,8 +225,9 @@ export default function Privacy() {
       </p>
       <h2 id="automation">Automated decisions</h2>
       <p>
-        Matching is automatic and compares the facts you submit using a hash and city matching. It
-        has no legal or similarly significant effect. A match is not guaranteed.
+        Matching is automatic: our server compares the facts in twin profiles (and, for older cards,
+        checks them against their one-way hashes) together with city proximity. It has no legal or
+        similarly significant effect. A match is not guaranteed.
       </p>
       <h2 id="security">Security</h2>
       <p>

@@ -133,20 +133,20 @@ const de: Messages = {
     cta: "Bist du es? Finde deinen Twin auf",
   },
   upload: {
-    pageTitle: "Deine Audio-Twin-Seite",
-    title: "Füge deine Audio-Twin-Screenshots hinzu",
+    pageTitle: "Deine Wrapped-Seiten",
+    title: "Füge deine Wrapped-Screenshots hinzu",
     slide1: "Die Seite mit deinem Audio Twin (Stadt, Alter, Sternzeichen)",
     slide2: "Die Seite, wie ihr verbunden seid (die zwei Artists)",
     languages:
       "Screenshots können auf Deutsch, Englisch oder Spanisch sein. Du kannst auch unten auf „Selbst eintippen“ tippen.",
-    chooseLabel: "Audio-Twin-Screenshots auswählen",
+    chooseLabel: "Wrapped-Screenshots auswählen",
     tap: "Tippen, um Screenshots hochzuladen",
     tapAgain: "Andere Screenshots auswählen",
     reading: (n: number, pct: number) =>
       `${n} Screenshot${n > 1 ? "s werden" : " wird"} auf deinem Gerät gelesen… ${pct}%`,
     readingLabel: "Screenshots werden gelesen",
     firstTime: "Beim ersten Mal dauert es etwas länger, weil der Leser heruntergeladen wird.",
-    notImages: "Wähle Screenshots deiner Audio-Twin-Seiten aus.",
+    notImages: "Wähle Screenshots deiner Wrapped-Seiten aus.",
     unreadable:
       "Wir konnten den Screenshot nicht lesen. Tipp die Angaben stattdessen selbst ein. Das Match funktioniert trotzdem.",
     failed: "Wir konnten diese Bilder nicht lesen. Versuch es nochmal oder tipp es selbst ein.",
@@ -185,7 +185,7 @@ const de: Messages = {
     theirSign: "Sternzeichen",
     aboutYou: "Über dich",
     ageHint:
-      "Gib dein Alter am 2. Dezember an, auch wenn du seitdem Geburtstag hattest. Wird nie gespeichert.",
+      "Gib dein Alter am 2. Dezember an, auch wenn du seitdem Geburtstag hattest. Nur unser Matching-Server kann es lesen.",
     yourAge: "Dein Alter am 2.12.",
     yourSign: "Dein Sternzeichen",
     spotifyBirthdayHint: "Hat dein Spotify-Konto ein anderes Geburtsdatum, nimm das von Spotify.",
@@ -300,6 +300,33 @@ const de: Messages = {
     saved: "Gespeichert",
     saveFailed: "Dein Name konnte nicht gespeichert werden. Prüf deine Verbindung.",
     toggleFailed: "Speichern hat nicht geklappt. Versuch es nochmal.",
+  },
+  onboard: {
+    slide3: "„Meine Top-Künstler:innen“ (optional, fürs Geschmacks-Matching)",
+    slide4: "„Deine Top-Songs“ (optional)",
+    tasteTitle: "Deine Top 5",
+    tasteBody:
+      "Optional. Füge deine Top-Artists und Top-Songs hinzu, um auch deinen Top-5-Twin und Geschmacksgruppen zu treffen.",
+    tasteAdd: "Meine Top 5 jetzt hinzufügen",
+    addLater: "Später",
+    stored:
+      "Wir speichern die Angaben oben, damit unser Matching-Server deinen Twin findet, auch wenn einer von euch sich leicht vertippt hat. Nur der Server kann sie lesen, und du kannst sie jederzeit löschen. Deine Screenshots verlassen nie dein Gerät.",
+    upgradeTitle: "Lade deine Karte neu hoch",
+    upgradeBody:
+      "Füge deine zwei Audio-Twin-Seiten nochmal hinzu. Deine Karte und dein Platz bleiben, und das Matching wird nachsichtiger: Kleine Tippfehler und eine Stadt in der Nähe passen trotzdem.",
+    upgradeTasteBody:
+      "Wenn du magst, füge auch deine Top-Artists und Top-Songs hinzu, um Geschmacks-Matches zu bekommen.",
+    upgradeReview: "Prüfen & speichern",
+    upgradeLockTitle: "Seiten speichern?",
+    upgradeLockBody:
+      "Prüf, ob alles zu deiner Seite passt. Du kannst sie später nochmal hochladen.",
+    upgradeSave: "Speichern",
+    upgradeSaving: "Wird gespeichert…",
+    upgradeSaved: "Gespeichert. Wir suchen deinen Twin.",
+    upgradeFailed: "Speichern fehlgeschlagen. Prüf deine Verbindung und versuch es nochmal.",
+    nudgeTitle: "Wir haben einiges verbessert.",
+    nudgeBody: "Wenn du schneller ein Match willst, lade deine Karte noch ein letztes Mal hoch.",
+    nudgeCta: "Karte neu hochladen",
   },
   banner: {
     taste: "Ihr wolltet es: Geschmacks-Matching ist da.",
@@ -526,10 +553,14 @@ const de: Messages = {
           <>
             <p>Alles muss zwischen deiner Karte und der deines Twins übereinstimmen:</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>Die zwei Artists, zwischen denen ihr „springt“ (egal in welcher Reihenfolge)</li>
+              <li>
+                Die zwei Artists, zwischen denen ihr „springt“ (egal in welcher Reihenfolge; ein
+                kleiner Tippfehler bei einem ist okay)
+              </li>
               <li>Euer Höralter (das Jahrzehnt)</li>
-              <li>Dein Alter und Sternzeichen und die deines Twins</li>
-              <li>Eure Länder, und eure Städte im Umkreis von etwa 100 km</li>
+              <li>Dein Sternzeichen und das deines Twins</li>
+              <li>Dein Alter und das deines Twins, auf ein Jahr genau</li>
+              <li>Eure Städte, im Umkreis von etwa 100 km</li>
             </ul>
             <p className="mt-2">
               Deine Seite beschreibt deinen Twin und seine beschreibt dich. Deshalb gibt jeder seine
@@ -553,13 +584,13 @@ const de: Messages = {
         q: "Werden mein Alter und Sternzeichen gespeichert?",
         a: (
           <>
-            Nein. Dein Handy mischt deine Angaben zu einem <em>Match-Code</em>, einer langen,
-            verwürfelten Zeichenfolge, bevor irgendetwas gesendet wird. Der Code enthält dein Alter
-            oder Sternzeichen nicht in lesbarer Form, und nur du und dein Twin können ihn sehen. Das
-            Handy deines Twins erzeugt von seiner Seite denselben Code, und so erkennen wir das
-            Match. Deine Artists, dein Höralter, Genre und Städte werden mit deiner Karte
-            gespeichert; andere können sie nicht durchsuchen, nur dein gematchter Twin sieht sie.
-            Details findest du in der <Link to="/privacy">Datenschutzerklärung</Link> (auf
+            Ja, für Karten, die ab dem 4. Dezember 2026 hinzugefügt oder neu hochgeladen wurden: Die
+            Artists, das Höralter, Genre, Alter, Sternzeichen und Städte von deinen Seiten werden
+            gespeichert, damit unser Matching-Server deinen Twin findet, auch bei einem kleinen
+            Tippfehler. Nur der Server kann sie lesen. Dein Twin sieht dein Alter und Sternzeichen
+            nie, niemand kann etwas durchsuchen, und du kannst alles jederzeit mit{" "}
+            <strong>Meine Daten löschen</strong> entfernen. Deine Screenshots verlassen nie dein
+            Gerät. Details findest du in der <Link to="/privacy">Datenschutzerklärung</Link> (auf
             Englisch).
           </>
         ),

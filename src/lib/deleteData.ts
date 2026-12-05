@@ -21,6 +21,7 @@ import { PREVIEW, previewReset, previewSignOut, previewStartOver } from "@/lib/p
 import type { PairDoc, UserDoc } from "@/lib/match/types";
 import { NAME_KEY } from "@/components/NameSettings";
 import { deleteTasteProfile } from "@/lib/taste/profile";
+import { deleteTwinProfile } from "@/lib/match/twinProfile";
 import { deleteAllNotices } from "@/lib/notices";
 
 /** Thrown by startOver() when a twin joined before the card could be removed. */
@@ -31,7 +32,8 @@ export class AlreadyMatchedError extends Error {
 }
 
 /**
- * "Start over": while still waiting, remove my card, my waiting pair and my taste profile (one
+ * "Start over": while still waiting, remove my card, my waiting pair, my twin profile and my taste
+ * profile (one
  * atomic batch) so I
  * can submit a fresh card — e.g. to fix a typo, or to move an old-format card onto the current
  * match key. The sign-in account stays. If my twin joins in the meantime, the rules reject the
@@ -65,6 +67,7 @@ export async function startOver() {
   // Taste matching needs a card: without one the person could neither see nor post in their
   // taste chats. Removing the profile takes them out of those chats (the server cleans up).
   batch.delete(doc(db, "tasteProfiles", uid));
+  batch.delete(doc(db, "twinProfiles", uid));
   try {
     await batch.commit();
   } catch (e) {
@@ -110,6 +113,7 @@ export async function deleteMyData() {
   }
 
   await deleteTasteProfile(db, uid);
+  await deleteTwinProfile(db, uid);
   await deleteDoc(doc(db, "matchPoll", uid));
   await deleteAllNotices(uid);
   if (card) await deleteDoc(doc(db, "users", uid));

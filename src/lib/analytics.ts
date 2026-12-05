@@ -14,7 +14,9 @@ export type TrackEvent =
   | "message_sent"
   | "share"
   | "tip_click"
-  | "spelling_ok"
+  | "reupload_opened"
+  | "twin_profile_upgraded"
+  | "taste_saved"
   | "artist_suggestion"
   | "poll_open"
   | "poll_vote";

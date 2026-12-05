@@ -175,7 +175,7 @@ export function previewConflict() {
   if (me) previewUpdate(`users/${ME}`, { role: "conflict" });
 }
 
-/** "Start over": drop my card, my waiting pair and my taste profile, keep me signed in. */
+/** "Start over": drop my card, my waiting pair and my twin and taste profiles, keep me signed in. */
 export function previewStartOver() {
   const me = state.docs[`users/${ME}`] as UserDoc | undefined;
   if (!me) return;
@@ -185,6 +185,7 @@ export function previewStartOver() {
   const docs = { ...state.docs };
   delete docs[`users/${ME}`];
   delete docs[`tasteProfiles/${ME}`];
+  delete docs[`twinProfiles/${ME}`];
   if (pair?.memberA === ME) delete docs[`pairs/${me.pairKey}`];
   commit({ docs });
 }

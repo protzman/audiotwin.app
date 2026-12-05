@@ -17,7 +17,7 @@ export type ScreenshotReader<T> = {
 type Copy = Pick<
   typeof t.upload,
   "title" | "slide1" | "slide2" | "languages" | "chooseLabel" | "notImages"
->;
+> & { slide3?: string; slide4?: string };
 
 export type ScreenshotUploadProps<T> = {
   /** previewUrls are owned by the caller (revoke when done). */
@@ -27,9 +27,9 @@ export type ScreenshotUploadProps<T> = {
   reader?: ScreenshotReader<T>;
   /** Overrides for the instructions; defaults to the Audio Twin slides. */
   copy?: Partial<Copy>;
+  /** How many screenshots one upload reads. */
+  maxFiles?: number;
 };
-
-const MAX_FILES = 3;
 
 const twinReader: ScreenshotReader<OcrResult> = {
   read: runOcr,
@@ -41,6 +41,7 @@ export default function ScreenshotUpload<T = OcrResult>({
   onManual,
   reader = twinReader as unknown as ScreenshotReader<T>,
   copy: overrides,
+  maxFiles = 3,
 }: ScreenshotUploadProps<T>) {
   const copy: Copy = { ...t.upload, ...overrides };
   const input = useRef<HTMLInputElement>(null);
@@ -58,7 +59,7 @@ export default function ScreenshotUpload<T = OcrResult>({
   }, []);
 
   async function read(chosen: File[]) {
-    const images = chosen.filter((f) => f.type.startsWith("image/")).slice(0, MAX_FILES);
+    const images = chosen.filter((f) => f.type.startsWith("image/")).slice(0, maxFiles);
     if (!images.length) {
       setError(copy.notImages);
       return;
@@ -95,12 +96,13 @@ export default function ScreenshotUpload<T = OcrResult>({
         <div>
           <h2 className="text-xl font-bold">{copy.title}</h2>
           <ol className="mt-3 space-y-3 text-sm text-zinc-300">
-            <li>
-              <span className="font-mono text-lime-300">1.</span> {copy.slide1}
-            </li>
-            <li>
-              <span className="font-mono text-lime-300">2.</span> {copy.slide2}
-            </li>
+            {[copy.slide1, copy.slide2, copy.slide3, copy.slide4]
+              .filter((slide): slide is string => !!slide)
+              .map((slide, i) => (
+                <li key={i}>
+                  <span className="font-mono text-lime-300">{i + 1}.</span> {slide}
+                </li>
+              ))}
           </ol>
           <p className="mt-2 text-sm text-zinc-400">{copy.languages}</p>
         </div>

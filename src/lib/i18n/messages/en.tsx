@@ -134,20 +134,20 @@ const en = {
     cta: "Is it you? Find your twin at",
   },
   upload: {
-    pageTitle: "Your Audio Twin slide",
-    title: "Add your Audio Twin screenshots",
+    pageTitle: "Your Wrapped slides",
+    title: "Add your Wrapped screenshots",
     slide1: `"Your audio twin is close to…"`,
     slide2: `"How you're connected"`,
     languages:
       'Screenshots can be in English, Spanish or German. You can also tap "Type it in instead" below.',
-    chooseLabel: "Choose Audio Twin screenshots",
+    chooseLabel: "Choose Wrapped screenshots",
     tap: "Tap to upload screenshots",
     tapAgain: "Choose different screenshots",
     reading: (n: number, pct: number) =>
       `Reading ${n} screenshot${n > 1 ? "s" : ""} on your device… ${pct}%`,
     readingLabel: "Reading screenshots",
     firstTime: "First time takes a little longer while the reader downloads.",
-    notImages: "Choose screenshots of your Audio Twin slides.",
+    notImages: "Choose screenshots of your Wrapped slides.",
     unreadable:
       "We couldn't read that screenshot. Type the details in instead. Your match will still work.",
     failed: "We couldn't read these images. Try again or type it in.",
@@ -182,7 +182,8 @@ const en = {
     theirAge: "Their age",
     theirSign: "Their star sign",
     aboutYou: "About you",
-    ageHint: "Use your age on Dec 2, even if you've had a birthday since. Never stored.",
+    ageHint:
+      "Use your age on Dec 2, even if you've had a birthday since. Only our matching server can read it.",
     yourAge: "Your age on Dec 2",
     yourSign: "Your star sign",
     spotifyBirthdayHint:
@@ -292,6 +293,32 @@ const en = {
     saved: "Saved",
     saveFailed: "Couldn't save your name. Check your connection.",
     toggleFailed: "Couldn't save. Try again.",
+  },
+  onboard: {
+    slide3: `"My Top Artists" (optional, for taste matching)`,
+    slide4: `"Your top songs" (optional)`,
+    tasteTitle: "Your top 5",
+    tasteBody:
+      "Optional. Add your Top artists and Top songs to also meet your Top-5 twin and taste groups.",
+    tasteAdd: "Add my top 5 now",
+    addLater: "Add later",
+    stored:
+      "We save the details above so our matching server can find your twin, even if one of you made a small typo. Only the server can read them, and you can delete them anytime. Your screenshots never leave your device.",
+    upgradeTitle: "Re-upload your card",
+    upgradeBody:
+      "Add your two Audio Twin slides again. Your card and your place stay as they are, and matching gets more forgiving: small typos and a nearby city still match.",
+    upgradeTasteBody:
+      "Add your Top artists and Top songs too, if you like, to also get taste matches.",
+    upgradeReview: "Review & save",
+    upgradeLockTitle: "Save your slides?",
+    upgradeLockBody: "Check that everything matches your slide. You can re-upload again later.",
+    upgradeSave: "Save",
+    upgradeSaving: "Saving…",
+    upgradeSaved: "Saved. We're looking for your twin.",
+    upgradeFailed: "Couldn't save. Check your connection and try again.",
+    nudgeTitle: "We made some changes.",
+    nudgeBody: "If you want a quicker match, re-upload your card one more time.",
+    nudgeCta: "Re-upload my card",
   },
   banner: {
     taste: "You spoke, we listened: taste matching is here.",
@@ -506,10 +533,14 @@ const en = {
           <>
             <p>Everything has to line up between your card and your twin's:</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
-              <li>The two artists you "hop" between (in either order)</li>
+              <li>
+                The two artists you "hop" between (in either order; a small typo in one of them is
+                fine)
+              </li>
               <li>Your listening age (the decade)</li>
-              <li>Your age and star sign, and your twin's</li>
-              <li>Your countries, and your cities within about 100 km of each other</li>
+              <li>Your star sign and your twin's</li>
+              <li>Your age and your twin's, within a year</li>
+              <li>Your cities, within about 100 km of each other</li>
             </ul>
             <p className="mt-2">
               Your slide describes your twin, and theirs describes you, so each of you enters your
@@ -533,12 +564,12 @@ const en = {
         q: "Is my age and star sign stored anywhere?",
         a: (
           <>
-            No. Your phone mixes your details into a <em>match code</em>, a long scrambled string,
-            before anything is sent. The code doesn't contain your age or sign in readable form, and
-            only you and your twin can ever see it. Your twin's phone builds the same code from
-            their side, and that's how we spot the match. Your artists, listening age, genre and
-            cities are saved with your card; other users can't browse them, and only your matched
-            twin sees them. See the <Link to="/privacy">privacy policy</Link> for the details.
+            Yes, for cards added or re-uploaded from Dec 4, 2026: the artists, listening age, genre,
+            ages, star signs and cities from your slides are saved so our matching server can find
+            your twin, even if one of you made a small typo. Only the server can read them. Your
+            twin never sees your age or sign, other users can't browse anything, and you can delete
+            it all anytime with <strong>Delete my data</strong>. Your screenshots never leave your
+            device. See the <Link to="/privacy">privacy policy</Link> for the details.
           </>
         ),
       },

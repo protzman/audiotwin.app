@@ -13,6 +13,8 @@
     "src",
     "../src/lib/taste/score.ts",
     "../src/lib/taste/assemble.ts",
-    "../src/lib/taste/key.ts"
+    "../src/lib/taste/key.ts",
+    "../src/lib/match/server.ts",
+    "../src/lib/match/pairKey.ts"
   ]
 }
